@@ -4,8 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Discover useful apps and websites with OneHub.">
+
   <title>App Details — OneHub</title>
+
+  <meta name="description" content="Discover useful apps and websites with OneHub.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://bnwjtdkfwh-bot.github.io/onehub/app.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneHub">
+  <meta property="og:title" content="App Details — OneHub">
+  <meta property="og:description" content="Discover useful apps and websites with OneHub.">
+  <meta property="og:url" content="https://bnwjtdkfwh-bot.github.io/onehub/app.html">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="App Details — OneHub">
+  <meta name="twitter:description" content="Discover useful apps and websites with OneHub.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -242,7 +260,7 @@
     <p>OneHub is an independent discovery and shortcut directory. We are not affiliated with the services listed.</p>
 
     <span class="copyright">
-      © <span id="year"></span> OneHub. Built to make your digital life simpler.
+      ©️ <span id="year"></span> OneHub. Built to make your digital life simpler.
     </span>
   </footer>
 
@@ -265,6 +283,46 @@
         }[character]));
       }
 
+      // Update SEO metadata dynamically
+      function updateMeta(selector, content) {
+        const element = document.querySelector(selector);
+
+        if (element) {
+          element.setAttribute("content", content);
+        }
+      }
+
+      function updateSEO(app) {
+        const pageTitle = `${app.name} — OneHub`;
+        const pageDescription =
+          `${app.description} Discover ${app.name} on OneHub.`;
+
+        const canonicalURL = window.location.origin +
+          window.location.pathname +
+          window.location.search;
+
+        document.title = pageTitle;
+
+        updateMeta('meta[name="description"]', pageDescription);
+
+        updateMeta('meta[name="robots"]', "index, follow");
+
+        updateMeta('meta[property="og:title"]', pageTitle);
+        updateMeta('meta[property="og:description"]', pageDescription);
+        updateMeta('meta[property="og:url"]', canonicalURL);
+
+        updateMeta('meta[name="twitter:title"]', pageTitle);
+        updateMeta('meta[name="twitter:description"]', pageDescription);
+
+        const canonical = document.querySelector(
+          'link[rel="canonical"]'
+        );
+
+        if (canonical) {
+          canonical.setAttribute("href", canonicalURL);
+        }
+      }
+
       const params = new URLSearchParams(window.location.search);
       const appId = params.get("app");
 
@@ -276,6 +334,11 @@
 
       if (!app) {
         document.title = "App Not Found — OneHub";
+
+        updateMeta(
+          'meta[name="robots"]',
+          "noindex, follow"
+        );
 
         container.innerHTML = `
           <div class="detail-card detail-error">
@@ -291,10 +354,8 @@
         return;
       }
 
-      document.title = `${app.name} — OneHub`;
-
-      document.querySelector('meta[name="description"]').content =
-        `${app.description} Discover ${app.name} on OneHub.`;
+      // Apply unique SEO information for this app
+      updateSEO(app);
 
       const relatedApps = apps
         .filter(item =>
@@ -335,7 +396,7 @@
               href="${escapeHTML(app.url)}"
               target="_blank"
               rel="noopener noreferrer">
-              Open ${escapeHTML(app.name)} ↗
+              Open ${escapeHTML(app.name)} ↗️
             </a>
 
             <button class="detail-button secondary"
