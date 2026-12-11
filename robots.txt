@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bnwjtdkfwh-bot.github.io/onehub/sitemap.xml
