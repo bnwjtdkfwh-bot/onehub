@@ -376,9 +376,9 @@
     ];
 
     const topApps = topNames
-      .map(name => apps.find(app =>
-        app.name.toLowerCase() === name.toLowerCase()
-      ))
+     .map(name => apps.filter(app =>
+  app.name.toLowerCase() === name.toLowerCase()
+)[0])
       .filter(Boolean);
 
     $("topAppsGrid").innerHTML = topApps.map(app => `
