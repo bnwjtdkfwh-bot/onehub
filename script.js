@@ -369,3 +369,41 @@
   renderApps();
   renderFavorites();
 })();
+function renderTopApps() {
+  const topNames = [
+    "YouTube",
+    "WhatsApp",
+    "Instagram",
+    "ChatGPT",
+    "Spotify",
+    "Google Maps"
+  ];
+
+  const topApps = topNames
+    .map(name => apps.find(app =>
+      app.name.toLowerCase() === name.toLowerCase()
+    ))
+    .filter(Boolean);
+
+  $("topAppsGrid").innerHTML = topApps.map(app => `
+    <a class="top-app-card"
+       href="${escapeHTML(app.url)}"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-open="${escapeHTML(app.id)}">
+
+      <span class="top-app-logo"
+        style="background:${escapeHTML(app.color)}">
+        ${escapeHTML(app.initials)}
+      </span>
+
+      <span class="top-app-name">
+        ${escapeHTML(app.name)}
+      </span>
+
+      <span style="margin-left:auto;color:#a99dff">↗</span>
+    </a>
+  `).join("");
+}
+
+renderTopApps();
