@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Discover useful apps and websites with OneHub.">
+  <title>App Details — OneHub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .detail-page {
+      width: min(100% - 40px, 1050px);
+      margin: 70px auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #aaa9c3;
+      text-decoration: none;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      color: white;
+    }
+
+    .detail-card {
+      background: rgba(18, 27, 46, .9);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 24px;
+      padding: 38px;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .detail-logo {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 29px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .detail-title {
+      font-family: Manrope, sans-serif;
+      font-size: clamp(28px, 5vw, 42px);
+      color: white;
+      margin: 0 0 8px;
+    }
+
+    .detail-category {
+      color: #aaa0ff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .detail-description {
+      color: #b6bfd1;
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 30px 0;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .detail-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 23px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      background: #8875ff;
+      color: white;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .detail-button:hover {
+      background: #7460f0;
+    }
+
+    .detail-button.secondary {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .detail-section {
+      margin-top: 38px;
+    }
+
+    .detail-section h2 {
+      font-family: Manrope, sans-serif;
+      font-size: 21px;
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    .detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .detail-tag {
+      padding: 8px 13px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.07);
+      color: #c3c8d6;
+      font-size: 12px;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .related-card {
+      padding: 17px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,.09);
+      background: rgba(18,27,46,.8);
+      color: white;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .related-card:hover {
+      transform: translateY(-3px);
+      border-color: #8875ff;
+    }
+
+    .related-card strong {
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .related-card span {
+      color: #aab2c5;
+      font-size: 12px;
+    }
+
+    .detail-error {
+      text-align: center;
+      padding: 65px 20px;
+      color: #c4c9d7;
+    }
+
+    .detail-error h1 {
+      color: white;
+      font-family: Manrope, sans-serif;
+    }
+
+    @media(max-width:600px) {
+      .detail-page {
+        width: min(100% - 24px, 1050px);
+        margin: 35px auto;
+      }
+
+      .detail-card {
+        padding: 23px;
+      }
+
+      .detail-logo {
+        width: 65px;
+        height: 65px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="OneHub home">
+      <span class="brand-mark">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span>one<span class="brand-accent">hub</span></span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a class="nav-link" href="index.html">Explore</a>
+      <a class="nav-link" href="index.html#categories">Categories</a>
+    </nav>
+
+    <div class="header-right">
+      <span class="online-dot"></span>
+      <span class="header-note">Your internet, organised.</span>
+    </div>
+  </header>
+
+  <main class="detail-page">
+    <a href="index.html" class="back-link">← Back to OneHub</a>
+
+    <div id="detailContent">
+      <div class="detail-error">
+        <h1>Loading app...</h1>
+        <p>Please wait.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span>one<span class="brand-accent">hub</span></span>
+    </a>
+
+    <p>OneHub is an independent discovery and shortcut directory. We are not affiliated with the services listed.</p>
+
+    <span class="copyright">
+      © <span id="year"></span> OneHub. Built to make your digital life simpler.
+    </span>
+  </footer>
+
+  <script src="apps.js"></script>
+
+  <script>
+    (() => {
+      const container = document.getElementById("detailContent");
+
+      document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+      function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[character]));
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const appId = params.get("app");
+
+      const apps = Array.isArray(window.ONEHUB_APPS)
+        ? window.ONEHUB_APPS
+        : [];
+
+      const app = apps.find(item => item.id === appId);
+
+      if (!app) {
+        document.title = "App Not Found — OneHub";
+
+        container.innerHTML = `
+          <div class="detail-card detail-error">
+            <h1>App not found</h1>
+            <p>We couldn't find this app in the OneHub directory.</p>
+            <br>
+            <a class="detail-button" href="index.html">
+              Return to OneHub
+            </a>
+          </div>
+        `;
+
+        return;
+      }
+
+      document.title = `${app.name} — OneHub`;
+
+      document.querySelector('meta[name="description"]').content =
+        `${app.description} Discover ${app.name} on OneHub.`;
+
+      const relatedApps = apps
+        .filter(item =>
+          item.category === app.category && item.id !== app.id
+        )
+        .slice(0, 4);
+
+      const tags = (app.tags || "")
+        .split(" ")
+        .filter(Boolean);
+
+      container.innerHTML = `
+        <article class="detail-card">
+
+          <div class="detail-header">
+            <div class="detail-logo"
+              style="background:${escapeHTML(app.color)}">
+              ${escapeHTML(app.initials)}
+            </div>
+
+            <div>
+              <h1 class="detail-title">
+                ${escapeHTML(app.name)}
+              </h1>
+
+              <div class="detail-category">
+                ${escapeHTML(app.category)}
+              </div>
+            </div>
+          </div>
+
+          <p class="detail-description">
+            ${escapeHTML(app.description)}
+          </p>
+
+          <div class="detail-actions">
+            <a class="detail-button"
+              href="${escapeHTML(app.url)}"
+              target="_blank"
+              rel="noopener noreferrer">
+              Open ${escapeHTML(app.name)} ↗
+            </a>
+
+            <button class="detail-button secondary"
+              id="shareButton">
+              Share this page
+            </button>
+          </div>
+
+          <section class="detail-section">
+            <h2>About ${escapeHTML(app.name)}</h2>
+            <p class="detail-description">
+              ${escapeHTML(app.description)}
+              Find ${escapeHTML(app.name)} through OneHub and visit its official website whenever you need it.
+            </p>
+          </section>
+
+          <section class="detail-section">
+            <h2>Explore tags</h2>
+            <div class="detail-tags">
+              ${tags.map(tag => `
+                <span class="detail-tag">
+                  ${escapeHTML(tag)}
+                </span>
+              `).join("")}
+            </div>
+          </section>
+
+          ${relatedApps.length ? `
+            <section class="detail-section">
+              <h2>Related apps</h2>
+
+              <div class="related-grid">
+                ${relatedApps.map(item => `
+                  <a class="related-card"
+                    href="app.html?app=${encodeURIComponent(item.id)}">
+
+                    <strong>${escapeHTML(item.name)}</strong>
+                    <span>${escapeHTML(item.description)}</span>
+                  </a>
+                `).join("")}
+              </div>
+            </section>
+          ` : ""}
+
+        </article>
+      `;
+
+      document.getElementById("shareButton")
+        .addEventListener("click", async () => {
+          const shareData = {
+            title: `${app.name} — OneHub`,
+            text: `Discover ${app.name} on OneHub.`,
+            url: window.location.href
+          };
+
+          try {
+            if (navigator.share) {
+              await navigator.share(shareData);
+            } else if (navigator.clipboard) {
+              await navigator.clipboard.writeText(window.location.href);
+              alert("Page link copied!");
+            } else {
+              alert("Copy this page's address from your browser.");
+            }
+          } catch (error) {
+            if (error.name !== "AbortError") {
+              alert("Unable to share this page right now.");
+            }
+          }
+        });
+
+    })();
+  </script>
+</body>
+</html>
