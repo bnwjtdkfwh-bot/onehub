@@ -31,7 +31,6 @@ window.ONEHUB_APPS = [
   {id:"swiggy",name:"Swiggy",category:"Food",description:"Order food and explore local favourites.",url:"https://www.swiggy.com/",initials:"S",color:"#ed8a24",tags:"food delivery india"},
   {id:"linkedin",name:"LinkedIn",category:"Work",description:"Build professional connections and explore careers.",url:"https://www.linkedin.com/",initials:"in",color:"#0a75b9",tags:"jobs career professional"},
   {id:"github",name:"GitHub",category:"Work",description:"Collaborate on code and software projects.",url:"https://github.com/",initials:"⌘",color:"#68748a",tags:"coding developer programming"}
-];
 {id:"jiohotstar",name:"JioHotstar",category:"Video",description:"Stream movies, sports and entertainment.",url:"https://www.hotstar.com/",initials:"J",color:"#1769e0",tags:"video streaming sports india"},
   {id:"apple-music",name:"Apple Music",category:"Music",description:"Discover music, albums and playlists.",url:"https://music.apple.com/",initials:"♪",color:"#fa354e",tags:"music songs streaming"},
   {id:"soundcloud",name:"SoundCloud",category:"Music",description:"Discover music and independent artists.",url:"https://soundcloud.com/",initials:"☁",color:"#ff7700",tags:"music audio artists"},
@@ -42,3 +41,4 @@ window.ONEHUB_APPS = [
   {id:"outlook",name:"Microsoft Outlook",category:"Productivity",description:"Manage your email and calendar.",url:"https://outlook.live.com/",initials:"O",color:"#087bd5",tags:"email calendar microsoft"},
   {id:"onedrive",name:"Microsoft OneDrive",category:"Productivity",description:"Store and access files in the cloud.",url:"https://onedrive.live.com/",initials:"☁",color:"#1689df",tags:"cloud storage files microsoft"},
   {id:"trello",name:"Trello",category:"Productivity",description:"Organise tasks and manage projects.",url:"https://trello.com/",initials:"T",color:"#1675df",tags:"tasks projects productivity"}
+];
