@@ -1,5 +1,13 @@
 (() => {
-  const apps = window.ONEHUB_APPS || [];
+  const source = window.ONEHUB_APPS;
+
+const apps = Array.isArray(source)
+  ? source
+  : Array.isArray(source?.apps)
+    ? source.apps
+    : Object.values(source || {}).filter(
+        item => item && typeof item === "object" && item.name
+      );
   const $ = (id) => document.getElementById(id);
 
   const categories = [
