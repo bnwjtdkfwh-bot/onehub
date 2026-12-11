@@ -1,13 +1,15 @@
 (() => {
+  // Load app data safely
   const source = window.ONEHUB_APPS;
 
-const apps = Array.isArray(source)
-  ? source
-  : Array.isArray(source?.apps)
-    ? source.apps
-    : Object.values(source || {}).filter(
-        item => item && typeof item === "object" && item.name
-      );
+  const apps = Array.isArray(source)
+    ? source
+    : Array.isArray(source?.apps)
+      ? source.apps
+      : Object.values(source || {}).filter(
+          item => item && typeof item === "object" && item.name
+        );
+
   const $ = (id) => document.getElementById(id);
 
   const categories = [
@@ -49,13 +51,18 @@ const apps = Array.isArray(source)
 
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, c => ({
-      "&":"&amp;", "<":"&lt;", ">":"&gt;",
-      '"':"&quot;", "'":"&#39;"
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
     }[c]));
   }
 
   function showToast(message) {
     const toast = $("toast");
+    if (!toast) return;
+
     toast.textContent = message;
     toast.classList.add("show");
 
@@ -84,6 +91,7 @@ const apps = Array.isArray(source)
           <div class="app-logo" style="background:${escapeHTML(app.color)}">
             ${escapeHTML(app.initials)}
           </div>
+
           <button class="fav-button ${saved ? "saved" : ""}"
             data-favorite="${escapeHTML(app.id)}"
             aria-label="${saved ? "Remove from" : "Add to"} favourites"
@@ -91,10 +99,13 @@ const apps = Array.isArray(source)
             ${saved ? "★" : "☆"}
           </button>
         </div>
+
         <h3>${escapeHTML(app.name)}</h3>
         <p>${escapeHTML(app.description)}</p>
+
         <div class="card-bottom">
           <span class="app-category">${escapeHTML(app.category)}</span>
+
           <a class="open-link" href="${escapeHTML(app.url)}"
             target="_blank" rel="noopener noreferrer"
             data-open="${escapeHTML(app.id)}">
@@ -119,10 +130,12 @@ const apps = Array.isArray(source)
     });
   }
 
-  // NEW: Display compact search results below the search bar
+  // Search suggestions
   function renderSearchSuggestions() {
     const panel = $("searchSuggestions");
     const term = searchTerm.trim();
+
+    if (!panel) return;
 
     if (!term) {
       panel.innerHTML = "";
@@ -156,7 +169,7 @@ const apps = Array.isArray(source)
             <span>${escapeHTML(app.category)} · ${escapeHTML(app.description)}</span>
           </span>
 
-          <span class="search-result-arrow">↗</span>
+          <span class="search-result-arrow">↗️</span>
         </a>
       `).join("");
     }
@@ -164,6 +177,7 @@ const apps = Array.isArray(source)
     panel.hidden = false;
   }
 
+  // Main app grid
   function renderApps() {
     const results = filteredApps();
 
@@ -181,12 +195,12 @@ const apps = Array.isArray(source)
 
     $("clearSearch").hidden = !searchTerm;
 
-    // Keep search results near the search bar, not down the page
     $("apps").hidden = Boolean(searchTerm.trim());
 
     renderCategories();
   }
 
+  // Favourites
   function renderFavorites() {
     const savedApps = favorites
       .map(id => apps.find(app => app.id === id))
@@ -209,18 +223,22 @@ const apps = Array.isArray(source)
 
     const app = apps.find(item => item.id === id);
 
-    showToast(
-      favorites.includes(id)
-        ? `${app.name} added to favourites`
-        : `${app.name} removed from favourites`
-    );
+    if (app) {
+      showToast(
+        favorites.includes(id)
+          ? `${app.name} added to favourites`
+          : `${app.name} removed from favourites`
+      );
+    }
   }
 
+  // Recently opened tracking
   function openApp(id) {
     recent = [id, ...recent.filter(item => item !== id)].slice(0, 8);
     writeStore("onehub-recent", recent);
   }
 
+  // Search
   function setSearch(value) {
     searchTerm = value;
     favoritesMode = false;
@@ -229,6 +247,47 @@ const apps = Array.isArray(source)
 
     renderApps();
     renderSearchSuggestions();
+  }
+
+  // Top Apps
+  function renderTopApps() {
+    const topNames = [
+      "YouTube",
+      "WhatsApp",
+      "Instagram",
+      "ChatGPT",
+      "Spotify"
+    ];
+
+    const topApps = topNames
+      .map(name => apps.find(app =>
+        app.name?.toLowerCase() === name.toLowerCase()
+      ))
+      .filter(Boolean);
+
+    const grid = $("topAppsGrid");
+
+    if (!grid) return;
+
+    grid.innerHTML = topApps.map(app => `
+      <a class="top-app-card"
+         href="${escapeHTML(app.url)}"
+         target="_blank"
+         rel="noopener noreferrer"
+         data-open="${escapeHTML(app.id)}">
+
+        <span class="top-app-logo"
+          style="background:${escapeHTML(app.color)}">
+          ${escapeHTML(app.initials)}
+        </span>
+
+        <span class="top-app-name">
+          ${escapeHTML(app.name)}
+        </span>
+
+        <span style="margin-left:auto;color:#a99dff">↗️</span>
+      </a>
+    `).join("");
   }
 
   // Category selection
@@ -261,7 +320,6 @@ const apps = Array.isArray(source)
       return;
     }
 
-    // Close search dropdown when clicking outside it
     if (!e.target.closest(".search-area")) {
       $("searchSuggestions").hidden = true;
     }
@@ -278,7 +336,6 @@ const apps = Array.isArray(source)
     renderSearchSuggestions();
   });
 
-  // Show suggestions again when search field gets focus
   $("searchInput").addEventListener("focus", () => {
     renderSearchSuggestions();
   });
@@ -371,85 +428,12 @@ const apps = Array.isArray(source)
     }
   });
 
+  // Current year
   $("year").textContent = new Date().getFullYear();
-
- // Render Top Apps
-  function renderTopApps() {
-    const topNames = [
-      "YouTube",
-      "WhatsApp",
-      "Instagram",
-      "ChatGPT",
-      "Spotify"
-    ];
-
-    const topApps = topNames
-     .map(name => apps.filter(app =>
-  app.name.toLowerCase() === name.toLowerCase()
-)[0])
-      .filter(Boolean);
-
-    $("topAppsGrid").innerHTML = topApps.map(app => `
-      <a class="top-app-card"
-         href="${escapeHTML(app.url)}"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-open="${escapeHTML(app.id)}">
-
-        <span class="top-app-logo"
-          style="background:${escapeHTML(app.color)}">
-          ${escapeHTML(app.initials)}
-        </span>
-
-        <span class="top-app-name">
-          ${escapeHTML(app.name)}
-        </span>
-
-        <span style="margin-left:auto;color:#a99dff">↗</span>
-      </a>
-    `).join("");
-  }
 
   // Initial page setup
   renderApps();
   renderFavorites();
   renderTopApps();
+
 })();
-function renderTopApps() {
-  const topNames = [
-    "YouTube",
-    "WhatsApp",
-    "Instagram",
-    "ChatGPT",
-    "Spotify",
-    "Google Maps"
-  ];
-
-  const topApps = topNames
-    .map(name => apps.find(app =>
-      app.name.toLowerCase() === name.toLowerCase()
-    ))
-    .filter(Boolean);
-
-  $("topAppsGrid").innerHTML = topApps.map(app => `
-    <a class="top-app-card"
-       href="${escapeHTML(app.url)}"
-       target="_blank"
-       rel="noopener noreferrer"
-       data-open="${escapeHTML(app.id)}">
-
-      <span class="top-app-logo"
-        style="background:${escapeHTML(app.color)}">
-        ${escapeHTML(app.initials)}
-      </span>
-
-      <span class="top-app-name">
-        ${escapeHTML(app.name)}
-      </span>
-
-      <span style="margin-left:auto;color:#a99dff">↗</span>
-    </a>
-  `).join("");
-}
-
-renderTopApps();
