@@ -59,6 +59,11 @@
     }[c]));
   }
 
+  // Generate an individual detail-page URL
+  function detailUrl(app) {
+    return `app.html?app=${encodeURIComponent(app.id)}`;
+  }
+
   function showToast(message) {
     const toast = $("toast");
     if (!toast) return;
@@ -72,6 +77,7 @@
     );
   }
 
+  // Categories
   function renderCategories() {
     $("categoryList").innerHTML = categories.map(cat => `
       <button class="category-button ${activeCategory === cat ? "selected" : ""}"
@@ -82,15 +88,21 @@
     `).join("");
   }
 
+  // App card
   function card(app) {
     const saved = favorites.includes(app.id);
 
     return `
       <article class="app-card">
+
         <div class="card-top">
-          <div class="app-logo" style="background:${escapeHTML(app.color)}">
+
+          <a href="${detailUrl(app)}"
+             class="app-logo"
+             style="background:${escapeHTML(app.color)};text-decoration:none;"
+             aria-label="View ${escapeHTML(app.name)} details">
             ${escapeHTML(app.initials)}
-          </div>
+          </a>
 
           <button class="fav-button ${saved ? "saved" : ""}"
             data-favorite="${escapeHTML(app.id)}"
@@ -98,24 +110,38 @@
             title="${saved ? "Remove favourite" : "Add favourite"}">
             ${saved ? "★" : "☆"}
           </button>
+
         </div>
 
-        <h3>${escapeHTML(app.name)}</h3>
+        <h3>
+          <a href="${detailUrl(app)}"
+             style="color:inherit;text-decoration:none;">
+            ${escapeHTML(app.name)}
+          </a>
+        </h3>
+
         <p>${escapeHTML(app.description)}</p>
 
         <div class="card-bottom">
-          <span class="app-category">${escapeHTML(app.category)}</span>
 
-          <a class="open-link" href="${escapeHTML(app.url)}"
-            target="_blank" rel="noopener noreferrer"
+          <span class="app-category">
+            ${escapeHTML(app.category)}
+          </span>
+
+          <a class="open-link"
+            href="${escapeHTML(app.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
             data-open="${escapeHTML(app.id)}">
             Open <span>↗️</span>
           </a>
+
         </div>
       </article>
     `;
   }
 
+  // Filter apps
   function filteredApps() {
     const term = searchTerm.trim().toLowerCase();
 
