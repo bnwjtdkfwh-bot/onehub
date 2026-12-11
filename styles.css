@@ -93,3 +93,61 @@ main{max-width:1200px;margin:auto;padding:0 28px}.hero{min-height:490px;display:
   color: #9aa8c2;
   font-size: 12px;
 }
+/* OneHub Top Apps section */
+.top-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.top-app-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 12px;
+  background: rgba(18,27,46,.85);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--text);
+  transition: .2s;
+}
+
+.top-app-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(151,135,255,.6);
+  background: var(--panel2);
+}
+
+.top-app-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.top-app-name {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@media(max-width:900px) {
+  .top-apps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:650px) {
+  .top-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .top-app-card {
+    padding: 12px 9px;
+  }
+}
