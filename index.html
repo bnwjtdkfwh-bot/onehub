@@ -12,19 +12,24 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
   <header class="topbar">
-    <a class="brand" href="#" aria-label="OneHub home">
+    <a class="brand" href="index.html" aria-label="OneHub home">
       <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
       <span>one<span class="brand-accent">hub</span></span>
     </a>
+
     <nav class="desktop-nav" aria-label="Main navigation">
       <a class="nav-link active" href="#explore">Explore</a>
       <a class="nav-link" href="#categories">Categories</a>
       <a class="nav-link" href="#favorites">My favourites</a>
     </nav>
+
     <div class="header-right">
-      <span class="online-dot"></span><span class="header-note">Your internet, organised.</span>
+      <span class="online-dot"></span>
+      <span class="header-note">Your internet, organised.</span>
       <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
     </div>
   </header>
@@ -33,27 +38,47 @@
     <section class="hero" id="explore">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-spark">✦</span> YOUR DIGITAL WORLD, SIMPLIFIED</div>
-        <h1>Everything starts<br> <span>here.</span></h1>
-        <p class="hero-description">Discover the apps, websites and tools you love. One simple place to find them all.</p>
-      <div class="search-area">
-  <div class="search-wrap">
-    <span class="search-icon" aria-hidden="true">⌕</span>
-    <input id="searchInput" type="search" placeholder="Search apps, tools and websites..." autocomplete="off" aria-label="Search apps and websites">
-    <kbd>/</kbd>
-    <button id="clearSearch" class="clear-search" aria-label="Clear search" hidden>×</button>
-  </div>
-  <div class="search-suggestions" id="searchSuggestions" hidden></div>
-</div
-        <div class="quick-search"><span>Popular:</span>
-          <button data-query="youtube">YouTube</button><button data-query="ai">AI tools</button><button data-query="shopping">Shopping</button>
+
+        <h1>Everything starts<br><span>here.</span></h1>
+
+        <p class="hero-description">
+          Discover the apps, websites and tools you love. One simple place to find them all.
+        </p>
+
+        <div class="search-area">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search apps, tools and websites..."
+              autocomplete="off"
+              aria-label="Search apps and websites"
+            >
+            <kbd>/</kbd>
+            <button id="clearSearch" class="clear-search" aria-label="Clear search" hidden>×</button>
+          </div>
+
+          <div class="search-suggestions" id="searchSuggestions" hidden></div>
+        </div>
+
+        <div class="quick-search">
+          <span>Popular:</span>
+          <button data-query="youtube">YouTube</button>
+          <button data-query="ai">AI tools</button>
+          <button data-query="shopping">Shopping</button>
         </div>
       </div>
+
       <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="orbit-core"><div class="core-grid"><i></i><i></i><i></i><i></i></div></div>
-        <div class="float-tile tile-youtube"><span class="tile-icon red">▶</span><b>YouTube</b></div>
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="orbit-core">
+          <div class="core-grid"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="float-tile tile-youtube"><span class="tile-icon red">▶️</span><b>YouTube</b></div>
         <div class="float-tile tile-chat"><span class="tile-icon green">✳</span><b>Connect</b></div>
-        <div class="float-tile tile-shop"><span class="tile-icon orange">↗</span><b>Shopping</b></div>
+        <div class="float-tile tile-shop"><span class="tile-icon orange">↗️</span><b>Shopping</b></div>
         <div class="float-tile tile-ai"><span class="tile-icon purple">✦</span><b>AI tools</b></div>
         <div class="hero-glow"></div>
       </div>
@@ -66,19 +91,22 @@
     </section>
 
     <section class="content-section top-apps-section" id="topApps">
-  <div class="section-heading">
-    <div>
-      <div class="section-kicker">YOUR EVERYDAY ESSENTIALS</div>
-      <h2>Top Apps</h2>
-    </div>
-    <p>Quick access to your favourite destinations.</p>
-  </div>
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">YOUR EVERYDAY ESSENTIALS</div>
+          <h2>Top Apps</h2>
+        </div>
+        <p>Quick access to your favourite destinations.</p>
+      </div>
+      <div class="top-apps-grid" id="topAppsGrid"></div>
+    </section>
 
-  <div class="top-apps-grid" id="topAppsGrid"></div>
-</section>
     <section class="content-section" id="categories">
       <div class="section-heading">
-        <div><div class="section-kicker">BROWSE YOUR WAY</div><h2>Explore categories</h2></div>
+        <div>
+          <div class="section-kicker">BROWSE YOUR WAY</div>
+          <h2>Explore categories</h2>
+        </div>
         <p>Find the right destination for whatever you want to do.</p>
       </div>
       <div class="category-list" id="categoryList" aria-label="Filter by category"></div>
@@ -86,42 +114,79 @@
 
     <section class="content-section apps-section" id="apps">
       <div class="section-heading app-heading">
-        <div><div class="section-kicker">THE GOOD STUFF</div><h2 id="resultsTitle">Popular destinations</h2><p class="results-count" id="resultsCount"></p></div>
-        <div class="view-controls"><button class="view-button active" aria-label="Grid view">▦</button><button class="view-button" aria-label="List view" title="List view coming soon" disabled>☷</button></div>
+        <div>
+          <div class="section-kicker">THE GOOD STUFF</div>
+          <h2 id="resultsTitle">Popular destinations</h2>
+          <p class="results-count" id="resultsCount"></p>
+        </div>
+        <div class="view-controls">
+          <button class="view-button active" aria-label="Grid view">▦</button>
+          <button class="view-button" aria-label="List view" title="List view coming soon" disabled>☷</button>
+        </div>
       </div>
+
       <div class="app-grid" id="appGrid"></div>
+
       <div class="empty-state" id="emptyState" hidden>
-        <div class="empty-icon">⌕</div><h3>No matches found</h3><p>Try another search or choose a different category.</p>
+        <div class="empty-icon">⌕</div>
+        <h3>No matches found</h3>
+        <p>Try another search or choose a different category.</p>
         <button class="secondary-button" id="resetFilters">Clear filters</button>
       </div>
     </section>
 
     <section class="feature-banner" id="favorites">
       <div class="feature-symbol">✦</div>
-      <div class="feature-copy"><div class="section-kicker">MADE FOR YOUR ROUTINE</div><h2>Your favourites, one click away.</h2><p>Tap the bookmark on any card to build your own quick-access collection. Your favourites stay on this device.</p></div>
-      <button class="banner-button" id="showFavorites">View favourites <span>↗</span></button>
+      <div class="feature-copy">
+        <div class="section-kicker">MADE FOR YOUR ROUTINE</div>
+        <h2>Your favourites, one click away.</h2>
+        <p>Tap the bookmark on any card to build your own quick-access collection. Your favourites stay on this device.</p>
+      </div>
+      <button class="banner-button" id="showFavorites">View favourites <span>↗️</span></button>
     </section>
 
     <section class="content-section favorites-section" id="favoriteResults" hidden>
-      <div class="section-heading"><div><div class="section-kicker">YOUR PERSONAL SPACE</div><h2>Saved favourites</h2></div><button class="text-button" id="showAll">Show all apps</button></div>
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">YOUR PERSONAL SPACE</div>
+          <h2>Saved favourites</h2>
+        </div>
+        <button class="text-button" id="showAll">Show all apps</button>
+      </div>
       <div class="app-grid" id="favoriteGrid"></div>
-      <p class="small-note" id="favoriteEmpty" hidden>You haven't saved anything yet. Use the bookmark on an app card to add it here.</p>
+      <p class="small-note" id="favoriteEmpty" hidden>
+        You haven't saved anything yet. Use the bookmark on an app card to add it here.
+      </p>
     </section>
 
     <section class="bottom-cta">
-      <div><div class="section-kicker">A BETTER WAY TO BROWSE</div><h2>Make the internet feel<br><span>a little more organised.</span></h2></div>
+      <div>
+        <div class="section-kicker">A BETTER WAY TO BROWSE</div>
+        <h2>Make the internet feel<br><span>a little more organised.</span></h2>
+      </div>
       <a href="#explore" class="cta-link">Explore OneHub <span>↑</span></a>
     </section>
   </main>
 
   <footer class="footer">
-    <a class="brand footer-brand" href="#"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>one<span class="brand-accent">hub</span></span></a>
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+      <span>one<span class="brand-accent">hub</span></span>
+    </a>
+
     <p>OneHub is an independent discovery and shortcut directory. We are not affiliated with the services listed.</p>
-    <div class="footer-links"><a href="mailto:hello@yourdomain.com">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+
+    <div class="footer-links">
+      <a href="mailto:hello@yourdomain.com">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+
     <span class="copyright">© <span id="year"></span> OneHub. Built to make your digital life simpler.</span>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="apps.js"></script>
   <script src="script.js"></script>
 </body>
