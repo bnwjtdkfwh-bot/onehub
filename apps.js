@@ -30,7 +30,7 @@ window.ONEHUB_APPS = [
   {id:"zomato",name:"Zomato",category:"Food",description:"Discover restaurants and food delivery.",url:"https://www.zomato.com/",initials:"Z",color:"#e33c54",tags:"food restaurants india"},
   {id:"swiggy",name:"Swiggy",category:"Food",description:"Order food and explore local favourites.",url:"https://www.swiggy.com/",initials:"S",color:"#ed8a24",tags:"food delivery india"},
   {id:"linkedin",name:"LinkedIn",category:"Work",description:"Build professional connections and explore careers.",url:"https://www.linkedin.com/",initials:"in",color:"#0a75b9",tags:"jobs career professional"},
-  {id:"github",name:"GitHub",category:"Work",description:"Collaborate on code and software projects.",url:"https://github.com/",initials:"⌘",color:"#68748a",tags:"coding developer programming"}
+  {id:"github",name:"GitHub",category:"Work",description:"Collaborate on code and software projects.",url:"https://github.com/",initials:"⌘",color:"#68748a",tags:"coding developer programming"},
 {id:"jiohotstar",name:"JioHotstar",category:"Video",description:"Stream movies, sports and entertainment.",url:"https://www.hotstar.com/",initials:"J",color:"#1769e0",tags:"video streaming sports india"},
   {id:"apple-music",name:"Apple Music",category:"Music",description:"Discover music, albums and playlists.",url:"https://music.apple.com/",initials:"♪",color:"#fa354e",tags:"music songs streaming"},
   {id:"soundcloud",name:"SoundCloud",category:"Music",description:"Discover music and independent artists.",url:"https://soundcloud.com/",initials:"☁",color:"#ff7700",tags:"music audio artists"},
