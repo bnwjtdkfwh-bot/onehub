@@ -45,9 +45,7 @@
       font-size: 14px;
     }
 
-    .back-link:hover {
-      color: white;
-    }
+    .back-link:hover { color: white; }
 
     .detail-card {
       background: rgba(18, 27, 46, .9);
@@ -135,9 +133,7 @@
       border: 1px solid rgba(255,255,255,.12);
     }
 
-    .detail-section {
-      margin-top: 42px;
-    }
+    .detail-section { margin-top: 42px; }
 
     .detail-section h2 {
       font-family: Manrope, sans-serif;
@@ -206,9 +202,7 @@
       background: rgba(136,117,255,.05);
     }
 
-    .alternative-section h2 {
-      margin-top: 0;
-    }
+    .alternative-section h2 { margin-top: 0; }
 
     .alternative-note {
       color: #aab2c5;
@@ -240,9 +234,7 @@
         margin: 35px auto;
       }
 
-      .detail-card {
-        padding: 23px;
-      }
+      .detail-card { padding: 23px; }
 
       .detail-logo {
         width: 68px;
@@ -255,9 +247,7 @@
         height: 30px;
       }
 
-      .alternative-section {
-        padding: 16px;
-      }
+      .alternative-section { padding: 16px; }
     }
   </style>
 </head>
@@ -311,14 +301,67 @@
     </span>
   </footer>
 
+  <!-- Backup data -->
   <script src="apps.js"></script>
 
+  <!-- Supabase connection -->
   <script>
-    (() => {
+    window.ONEHUB_APPS_READY = (async function () {
+      try {
+        if (!window.supabase) {
+          await new Promise((resolve, reject) => {
+            const s = document.createElement("script");
+            s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+          });
+        }
+
+        const client = window.supabase.createClient(
+          "https://gxrxeuslzqfjtpgqprpf.supabase.co",
+          "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs"
+        );
+
+        const { data, error } = await client
+          .from("apps")
+          .select("*");
+
+        if (error) throw error;
+
+        if (data && data.length) {
+          window.ONEHUB_APPS = data.map(app => ({
+            id: app.id,
+            name: app.name,
+            category: app.category,
+            description: app.description,
+            url: app.url,
+            initials: app.initials,
+            color: app.color,
+            tags: app.tags || "",
+            alternatives: app.alternatives || []
+          }));
+        }
+
+        console.log("OneHub detail apps loaded:", window.ONEHUB_APPS.length);
+
+      } catch (error) {
+        console.error("Using backup app data:", error);
+      }
+
+      return window.ONEHUB_APPS || [];
+    })();
+  </script>
+
+  <!-- App detail page -->
+  <script>
+    (async () => {
       const container = document.getElementById("detailContent");
 
       document.getElementById("year").textContent =
         new Date().getFullYear();
+
+      await window.ONEHUB_APPS_READY;
 
       function escapeHTML(value) {
         return String(value).replace(/[&<>"']/g, character => ({
@@ -332,10 +375,7 @@
 
       function updateMeta(selector, content) {
         const element = document.querySelector(selector);
-
-        if (element) {
-          element.setAttribute("content", content);
-        }
+        if (element) element.setAttribute("content", content);
       }
 
       const logoSlugs = {
@@ -388,7 +428,6 @@
 
       function getLogo(app) {
         const slug = logoSlugs[app.name];
-
         return slug
           ? `https://cdn.simpleicons.org/${slug}/FFFFFF`
           : "";
@@ -396,7 +435,6 @@
 
       function updateSEO(app) {
         const pageTitle = `${app.name} — OneHub`;
-
         const pageDescription =
           `${app.description} Discover ${app.name} on OneHub.`;
 
@@ -409,21 +447,14 @@
 
         updateMeta('meta[name="description"]', pageDescription);
         updateMeta('meta[name="robots"]', "index, follow");
-
         updateMeta('meta[property="og:title"]', pageTitle);
         updateMeta('meta[property="og:description"]', pageDescription);
         updateMeta('meta[property="og:url"]', canonicalURL);
-
         updateMeta('meta[name="twitter:title"]', pageTitle);
         updateMeta('meta[name="twitter:description"]', pageDescription);
 
-        const canonical = document.querySelector(
-          'link[rel="canonical"]'
-        );
-
-        if (canonical) {
-          canonical.setAttribute("href", canonicalURL);
-        }
+        const canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.setAttribute("href", canonicalURL);
       }
 
       const params = new URLSearchParams(window.location.search);
@@ -437,7 +468,6 @@
 
       if (!app) {
         document.title = "App Not Found — OneHub";
-
         updateMeta('meta[name="robots"]', "noindex, follow");
 
         container.innerHTML = `
@@ -450,7 +480,6 @@
             </a>
           </div>
         `;
-
         return;
       }
 
@@ -466,10 +495,7 @@
         .map(id => apps.find(item => item.id === id))
         .filter(item => item && item.id !== app.id);
 
-      const tags = (app.tags || "")
-        .split(" ")
-        .filter(Boolean);
-
+      const tags = (app.tags || "").split(" ").filter(Boolean);
       const logo = getLogo(app);
 
       container.innerHTML = `
@@ -521,7 +547,6 @@
 
           <section class="detail-section">
             <h2>About ${escapeHTML(app.name)}</h2>
-
             <p>
               ${escapeHTML(app.description)}
               Discover ${escapeHTML(app.name)} through OneHub and visit its official website whenever you need it.
@@ -531,12 +556,9 @@
           ${tags.length ? `
             <section class="detail-section">
               <h2>Explore tags</h2>
-
               <div class="detail-tags">
                 ${tags.map(tag => `
-                  <span class="detail-tag">
-                    ${escapeHTML(tag)}
-                  </span>
+                  <span class="detail-tag">${escapeHTML(tag)}</span>
                 `).join("")}
               </div>
             </section>
@@ -544,40 +566,31 @@
 
           ${alternatives.length ? `
             <section class="detail-section alternative-section">
-
               <h2>Alternatives to ${escapeHTML(app.name)}</h2>
-
               <p class="alternative-note">
                 Looking for something similar? Explore these alternatives.
               </p>
-
               <div class="related-grid">
                 ${alternatives.map(item => `
                   <a class="related-card"
                     href="app.html?app=${encodeURIComponent(item.id)}">
-
                     <strong>${escapeHTML(item.name)}</strong>
                     <span>${escapeHTML(item.description)}</span>
-
                   </a>
                 `).join("")}
               </div>
-
             </section>
           ` : ""}
 
           ${relatedApps.length ? `
             <section class="detail-section">
               <h2>Related apps</h2>
-
               <div class="related-grid">
                 ${relatedApps.map(item => `
                   <a class="related-card"
                     href="app.html?app=${encodeURIComponent(item.id)}">
-
                     <strong>${escapeHTML(item.name)}</strong>
                     <span>${escapeHTML(item.description)}</span>
-
                   </a>
                 `).join("")}
               </div>
@@ -610,6 +623,11 @@
             }
           }
         });
+
+    })();
+  </script>
+</body>
+</html>
 
     })();
   </script>
