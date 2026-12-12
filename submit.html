@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Suggest an app for the OneHub directory.">
+  <meta name="robots" content="index, follow">
+  <title>Submit Your App | OneHub</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .submit-page {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 45px 20px 70px;
+    }
+
+    .submit-card {
+      margin-top: 28px;
+      padding: 28px;
+      border: 1px solid rgba(150, 170, 210, .18);
+      border-radius: 18px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .submit-card label {
+      display: block;
+      margin: 18px 0 7px;
+      font-weight: 600;
+    }
+
+    .submit-card input,
+    .submit-card textarea,
+    .submit-card select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid rgba(150,170,210,.25);
+      border-radius: 10px;
+      background: #101a2d;
+      color: #fff;
+      font: inherit;
+    }
+
+    .submit-card textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .submit-card button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #6685ff;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-card button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .submit-note {
+      color: #9aa8c2;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    #formMessage {
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+
+    .success-message { color: #65d99a; }
+    .error-message { color: #ff8585; }
+
+    @media (max-width: 480px) {
+      .submit-card { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="submit-page">
+    <a class="brand" href="index.html">
+      one<span class="brand-accent">hub</span>
+    </a>
+
+    <h1 style="margin-top:35px;">Submit Your App</h1>
+
+    <p class="submit-note">
+      Know a useful website or app that should be on OneHub?
+      Suggest it below. Our team will review your submission
+      before it appears in the directory.
+    </p>
+
+    <form class="submit-card" id="submissionForm">
+      <label for="appName">App name *</label>
+      <input
+        id="appName"
+        type="text"
+        maxlength="80"
+        placeholder="e.g. Notion"
+        required
+      >
+
+      <label for="category">Category *</label>
+      <select id="category" required>
+        <option value="">Choose a category</option>
+        <option>AI & Technology</option>
+        <option>Entertainment</option>
+        <option>Music</option>
+        <option>Social Media</option>
+        <option>Shopping</option>
+        <option>Education</option>
+        <option>Productivity</option>
+        <option>Design & Creativity</option>
+        <option>Travel</option>
+        <option>Food & Lifestyle</option>
+        <option>Other</option>
+      </select>
+
+      <label for="description">Short description *</label>
+      <textarea
+        id="description"
+        maxlength="500"
+        placeholder="What does this app do?"
+        required
+      ></textarea>
+
+      <label for="websiteUrl">Official website URL *</label>
+      <input
+        id="websiteUrl"
+        type="url"
+        maxlength="500"
+        placeholder="https://example.com"
+        required
+      >
+
+      <label for="logoUrl">Logo image URL (optional)</label>
+      <input
+        id="logoUrl"
+        type="url"
+        maxlength="500"
+        placeholder="https://example.com/logo.png"
+      >
+
+      <p class="submit-note">
+        Submissions are reviewed before publication.
+        Please submit only genuine apps and official website links.
+      </p>
+
+      <button id="submitButton" type="submit">
+        Submit App for Review
+      </button>
+
+      <div id="formMessage" role="status" aria-live="polite"></div>
+    </form>
+
+    <p style="margin-top:25px;">
+      <a href="index.html">← Back to OneHub</a>
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById("submissionForm");
+    const button = document.getElementById("submitButton");
+    const message = document.getElementById("formMessage");
+
+    function validHttpsUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:";
+      } catch {
+        return false;
+      }
+    }
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      message.textContent = "";
+      message.className = "";
+
+      const appName = document.getElementById("appName").value.trim();
+      const category = document.getElementById("category").value;
+      const description = document.getElementById("description").value.trim();
+      const websiteUrl = document.getElementById("websiteUrl").value.trim();
+      const logoUrl = document.getElementById("logoUrl").value.trim();
+
+      if (!validHttpsUrl(websiteUrl)) {
+        message.textContent = "Please enter a valid HTTPS website URL.";
+        message.className = "error-message";
+        return;
+      }
+
+      if (logoUrl && !validHttpsUrl(logoUrl)) {
+        message.textContent = "The logo URL must use HTTPS.";
+        message.className = "error-message";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Submitting...";
+
+      try {
+        const { error } = await db
+          .from("app_submissions")
+          .insert([{
+            app_name: appName,
+            category: category,
+            description: description,
+            website_url: websiteUrl,
+            logo_url: logoUrl || null,
+            status: "pending"
+          }]);
+
+        if (error) throw error;
+
+        message.textContent =
+          "Thank you! Your app has been submitted for review.";
+        message.className = "success-message";
+        form.reset();
+
+      } catch (error) {
+        console.error("Submission error:", error);
+        message.textContent =
+          "Sorry, your submission could not be sent. Please try again later.";
+        message.className = "error-message";
+
+      } finally {
+        button.disabled = false;
+        button.textContent = "Submit App for Review";
+      }
+    });
+  </script>
+</body>
+</html>
