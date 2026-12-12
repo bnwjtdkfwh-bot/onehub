@@ -62,7 +62,15 @@
   function detailUrl(app) {
     return `app.html?app=${encodeURIComponent(app.id)}`;
   }
+function getAppLogo(app) {
+  try {
+    const domain = new URL(app.url).hostname;
 
+    return `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+  } catch {
+    return "";
+  }
+}
   function showToast(message) {
     const toast = $("toast");
     if (!toast) return;
