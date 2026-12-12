@@ -2,9 +2,18 @@
   const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
   const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
 
+  function loadMainScript() {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "script.js";
+      script.onload = resolve;
+      script.onerror = reject;
+      document.body.appendChild(script);
+    });
+  }
+
   window.ONEHUB_APPS_READY = (async function () {
     try {
-      // Load Supabase library if it isn't already loaded
       if (!window.supabase) {
         await new Promise((resolve, reject) => {
           const script = document.createElement("script");
@@ -22,10 +31,10 @@
 
       const { data, error } = await client
         .from("apps")
-        .select("*");
+        .select("*")
+        .order("name");
 
       if (error) throw error;
-
       if (!data || data.length === 0) {
         throw new Error("No apps found in database.");
       }
@@ -42,14 +51,16 @@
         alternatives: app.alternatives || []
       }));
 
-      console.log("OneHub: Apps loaded from Supabase:", data.length);
-
-      return window.ONEHUB_APPS;
+      console.log("OneHub: Loaded", data.length, "apps from Supabase.");
 
     } catch (error) {
-      console.error("OneHub database connection failed:", error);
+      console.error("OneHub database connection failed. Using backup apps.js:", error);
 
-      throw error;
+      if (!window.ONEHUB_APPS || !window.ONEHUB_APPS.length) {
+        console.error("No backup app data available.");
+      }
     }
+
+    await loadMainScript();
   })();
 })();
