@@ -25,6 +25,140 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* OneHub rating and review section */
+    .onehub-feedback {
+      max-width: 900px;
+      margin: 90px auto;
+      padding: 42px 28px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .feedback-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .feedback-heading h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(25px, 4vw, 34px);
+      margin: 10px 0;
+    }
+
+    .feedback-heading p {
+      opacity: 0.7;
+      line-height: 1.7;
+    }
+
+    .feedback-rating {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    .feedback-stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .feedback-star {
+      background: none;
+      border: none;
+      padding: 3px;
+      font-size: 36px;
+      color: #687080;
+      cursor: pointer;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .feedback-star:hover {
+      transform: scale(1.15);
+    }
+
+    .feedback-star.selected,
+    .feedback-star.active {
+      color: #f5b942;
+    }
+
+    .feedback-label {
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    .feedback-form {
+      max-width: 580px;
+      margin: 30px auto 0;
+    }
+
+    .feedback-form label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .feedback-form textarea {
+      width: 100%;
+      min-height: 125px;
+      resize: vertical;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.055);
+      color: inherit;
+      font: inherit;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .feedback-form textarea:focus {
+      border-color: #7c8cff;
+    }
+
+    .feedback-form textarea::placeholder {
+      color: #999;
+    }
+
+    .feedback-submit {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6675f5, #8b5cf6);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .feedback-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .feedback-status {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      .onehub-feedback {
+        margin: 55px 16px;
+        padding: 30px 18px;
+      }
+
+      .feedback-star {
+        font-size: 32px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -118,7 +252,6 @@
       <div class="top-apps-grid" id="topAppsGrid"></div>
     </section>
 
-    <!-- Recently Opened -->
     <section class="content-section recently-opened-section" id="recentlyOpenedSection" hidden>
       <div class="section-heading">
         <div>
@@ -204,6 +337,46 @@
 
       <a href="#explore" class="cta-link">Explore OneHub <span>↑</span></a>
     </section>
+
+    <!-- OneHub Rating and Review Section -->
+    <section class="onehub-feedback" id="rateOneHub">
+      <div class="feedback-heading">
+        <div class="section-kicker">YOUR VOICE MATTERS</div>
+        <h2>Rate & Review OneHub</h2>
+        <p>Enjoying OneHub? Share your experience and help us make it better.</p>
+      </div>
+
+      <div class="feedback-rating">
+        <strong>How would you rate us?</strong>
+
+        <div class="feedback-stars" role="group" aria-label="Choose a rating from 1 to 5 stars">
+          <button type="button" class="feedback-star" data-rating="1" aria-label="1 star">★</button>
+          <button type="button" class="feedback-star" data-rating="2" aria-label="2 stars">★</button>
+          <button type="button" class="feedback-star" data-rating="3" aria-label="3 stars">★</button>
+          <button type="button" class="feedback-star" data-rating="4" aria-label="4 stars">★</button>
+          <button type="button" class="feedback-star" data-rating="5" aria-label="5 stars">★</button>
+        </div>
+
+        <p class="feedback-label" id="ratingLabel">Select your rating</p>
+      </div>
+
+      <form class="feedback-form" id="feedbackForm">
+        <label for="feedbackMessage">Write your review or suggestion (optional)</label>
+        <textarea
+          id="feedbackMessage"
+          maxlength="1000"
+          placeholder="Tell us what you like about OneHub or what we can improve..."
+        ></textarea>
+
+        <button class="feedback-submit" id="feedbackSubmit" type="submit" disabled>
+          Submit Feedback
+        </button>
+
+        <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite">
+          Choose a star rating to continue.
+        </p>
+      </form>
+    </section>
   </main>
 
   <footer class="footer">
@@ -224,6 +397,65 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Front-end preview only. No ratings are saved or transmitted.
+    (() => {
+      const stars = document.querySelectorAll(".feedback-star");
+      const label = document.getElementById("ratingLabel");
+      const submit = document.getElementById("feedbackSubmit");
+      const form = document.getElementById("feedbackForm");
+      const status = document.getElementById("feedbackStatus");
+      const message = document.getElementById("feedbackMessage");
+
+      let selectedRating = 0;
+
+      const labels = [
+        "",
+        "Poor",
+        "Fair",
+        "Good",
+        "Very good",
+        "Excellent"
+      ];
+
+      function updateStars() {
+        stars.forEach((star) => {
+          const value = Number(star.dataset.rating);
+          const selected = value <= selectedRating;
+          star.classList.toggle("selected", selected);
+          star.setAttribute("aria-pressed", String(value === selectedRating));
+        });
+
+        label.textContent = selectedRating
+          ? `${selectedRating} out of 5 — ${labels[selectedRating]}`
+          : "Select your rating";
+
+        submit.disabled = selectedRating === 0;
+      }
+
+      stars.forEach((star) => {
+        star.addEventListener("click", () => {
+          selectedRating = Number(star.dataset.rating);
+          updateStars();
+          status.textContent = "You can now submit your feedback.";
+        });
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!selectedRating) return;
+
+        status.textContent =
+          "Thanks for trying the OneHub feedback preview! Your feedback has not been saved yet. Database connection will be added later.";
+
+        message.value = "";
+        selectedRating = 0;
+        updateStars();
+      });
+    })();
+  </script>
 
   <script src="apps.js"></script>
   <script src="script.js"></script>
