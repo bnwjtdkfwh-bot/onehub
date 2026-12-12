@@ -59,7 +59,6 @@
     }[c]));
   }
 
-  // Generate an individual detail-page URL
   function detailUrl(app) {
     return `app.html?app=${encodeURIComponent(app.id)}`;
   }
@@ -94,9 +93,7 @@
 
     return `
       <article class="app-card">
-
         <div class="card-top">
-
           <a href="${detailUrl(app)}"
              class="app-logo"
              style="background:${escapeHTML(app.color)};text-decoration:none;"
@@ -110,7 +107,6 @@
             title="${saved ? "Remove favourite" : "Add favourite"}">
             ${saved ? "★" : "☆"}
           </button>
-
         </div>
 
         <h3>
@@ -123,7 +119,6 @@
         <p>${escapeHTML(app.description)}</p>
 
         <div class="card-bottom">
-
           <span class="app-category">
             ${escapeHTML(app.category)}
           </span>
@@ -135,10 +130,43 @@
             data-open="${escapeHTML(app.id)}">
             Open <span>↗️</span>
           </a>
-
         </div>
       </article>
     `;
+  }
+
+  // Recently opened section
+  function renderRecentlyOpened() {
+    const section = $("recentlyOpenedSection");
+    const grid = $("recentlyOpenedGrid");
+
+    if (!section || !grid) return;
+
+    const recentApps = recent
+      .map(id => apps.find(app => app.id === id))
+      .filter(Boolean);
+
+    section.hidden = recentApps.length === 0;
+
+    grid.innerHTML = recentApps.map(app => `
+      <a class="top-app-card"
+         href="${escapeHTML(app.url)}"
+         target="_blank"
+         rel="noopener noreferrer"
+         data-open="${escapeHTML(app.id)}">
+
+        <span class="top-app-logo"
+          style="background:${escapeHTML(app.color)}">
+          ${escapeHTML(app.initials)}
+        </span>
+
+        <span class="top-app-name">
+          ${escapeHTML(app.name)}
+        </span>
+
+        <span style="margin-left:auto;color:#a99dff">↗️</span>
+      </a>
+    `).join("");
   }
 
   // Filter apps
@@ -220,7 +248,6 @@
       `${results.length} ${results.length === 1 ? "destination" : "destinations"}`;
 
     $("clearSearch").hidden = !searchTerm;
-
     $("apps").hidden = Boolean(searchTerm.trim());
 
     renderCategories();
@@ -258,10 +285,12 @@
     }
   }
 
-  // Recently opened tracking
+  // Track opened apps
   function openApp(id) {
     recent = [id, ...recent.filter(item => item !== id)].slice(0, 8);
+
     writeStore("onehub-recent", recent);
+    renderRecentlyOpened();
   }
 
   // Search
@@ -461,5 +490,6 @@
   renderApps();
   renderFavorites();
   renderTopApps();
+  renderRecentlyOpened();
 
 })();
