@@ -3,66 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OneHub Admin Login</title>
+  <meta name="robots" content="noindex, nofollow">
+  <title>OneHub Admin Dashboard</title>
+
   <style>
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
       background: #080d19;
       color: #fff;
       font-family: Arial, sans-serif;
     }
 
     .container {
-      width: 100%;
-      max-width: 410px;
-      padding: 32px;
-      border: 1px solid #29344b;
-      border-radius: 20px;
-      background: #111a2b;
+      width: min(1100px, 94%);
+      margin: 35px auto;
     }
 
-    h1 { margin: 0 0 8px; font-size: 28px; }
-    .subtitle { color: #aab5c8; margin-bottom: 28px; }
+    .header, .panel {
+      background: #111a2b;
+      border: 1px solid #29344b;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    h1 { margin: 0 0 7px; }
+    h2 { margin-top: 0; }
+    .subtitle, .muted { color: #aab5c8; }
 
     label {
       display: block;
-      margin: 16px 0 8px;
+      margin: 15px 0 7px;
       color: #dce4f2;
     }
 
-    input {
+    input, textarea, select {
       width: 100%;
-      padding: 14px;
+      padding: 12px;
       border: 1px solid #394761;
-      border-radius: 10px;
+      border-radius: 9px;
       background: #0b1322;
       color: white;
-      font-size: 16px;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
     }
 
     button {
-      width: 100%;
-      margin-top: 20px;
-      padding: 14px;
       border: 0;
-      border-radius: 10px;
+      border-radius: 9px;
+      padding: 12px 17px;
       background: #6c63ff;
       color: white;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    button:disabled { opacity: .6; cursor: wait; }
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .secondary { background: #34435d; }
+    .danger { background: #c64252; }
+    .small { padding: 8px 12px; }
+
+    .actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 18px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .hidden { display: none !important; }
 
     #status {
-      margin-top: 18px;
+      margin: 15px 0;
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
@@ -70,44 +109,184 @@
     .success { color: #65e6a1; }
     .error { color: #ff8d8d; }
 
-    .hidden { display: none; }
+    .app-list {
+      display: grid;
+      gap: 12px;
+    }
 
-    a { color: #a9a3ff; }
-    .home { display: block; margin-top: 24px; text-align: center; }
+    .app-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      padding: 15px;
+      background: #0b1322;
+      border: 1px solid #29344b;
+      border-radius: 11px;
+    }
+
+    .app-name { font-weight: bold; }
+    .app-meta {
+      color: #aab5c8;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .app-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .login-box {
+      max-width: 420px;
+      margin: 10vh auto;
+    }
+
+    a { color: #aaa4ff; }
+
+    @media (max-width: 650px) {
+      .container { margin: 15px auto; }
+      .header, .panel { padding: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .full { grid-column: auto; }
+      .app-item { align-items: flex-start; }
+    }
   </style>
 </head>
 
 <body>
+
   <main class="container">
-    <h1>OneHub Admin</h1>
-    <p class="subtitle">Sign in to access your administration area.</p>
 
-    <form id="loginForm">
-      <label for="email">Email address</label>
-      <input id="email" type="email" autocomplete="username" required>
+    <!-- LOGIN -->
+    <section id="loginSection" class="panel login-box">
+      <h1>OneHub Admin</h1>
+      <p class="subtitle">Sign in to manage OneHub apps.</p>
 
-      <label for="password">Password</label>
-      <input id="password" type="password"
-             autocomplete="current-password" required>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username" required>
 
-      <button id="loginButton" type="submit">Log In</button>
-    </form>
+        <label for="password">Password</label>
+        <input id="password" type="password"
+          autocomplete="current-password" required>
 
-    <div id="dashboard" class="hidden">
-      <h2>Welcome, Admin!</h2>
-      <p class="success">Your admin permission has been verified.</p>
-      <p id="adminEmail"></p>
-      <p>Admin dashboard access is ready. App management will be added next.</p>
-      <button id="logoutButton" type="button">Log Out</button>
-    </div>
+        <div class="actions">
+          <button id="loginButton" type="submit">Log In</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="hidden">
+
+      <header class="header">
+        <div>
+          <h1>OneHub Admin</h1>
+          <p class="subtitle">Manage your app directory</p>
+          <p id="adminEmail" class="muted"></p>
+        </div>
+
+        <button id="logoutButton" class="secondary">Log Out</button>
+      </header>
+
+      <div class="panel">
+        <h2 id="formTitle">Add a New App</h2>
+        <p class="subtitle">
+          Enter the app details below. All required fields must be completed.
+        </p>
+
+        <form id="appForm">
+          <div class="form-grid">
+
+            <div>
+              <label for="appName">App Name *</label>
+              <input id="appName" required maxlength="80"
+                placeholder="Example: WhatsApp">
+            </div>
+
+            <div>
+              <label for="appCategory">Category *</label>
+              <input id="appCategory" required maxlength="50"
+                placeholder="Example: Social">
+            </div>
+
+            <div class="full">
+              <label for="appUrl">App Website URL *</label>
+              <input id="appUrl" type="url" required
+                placeholder="https://example.com">
+            </div>
+
+            <div class="full">
+              <label for="appDescription">Description *</label>
+              <textarea id="appDescription" required maxlength="500"
+                placeholder="Write a short description..."></textarea>
+            </div>
+
+            <div>
+              <label for="appInitials">Logo Initials *</label>
+              <input id="appInitials" required maxlength="4"
+                placeholder="Example: WA">
+            </div>
+
+            <div>
+              <label for="appColor">Logo Background Colour *</label>
+              <input id="appColor" type="color" value="#6c63ff">
+            </div>
+
+            <div class="full">
+              <label for="appTags">Search Tags</label>
+              <input id="appTags"
+                placeholder="social messaging chat communication">
+            </div>
+
+            <div class="full">
+              <label for="appAlternatives">Alternative App IDs</label>
+              <input id="appAlternatives"
+                placeholder="telegram, discord">
+              <p class="muted">
+                Separate IDs with commas. Use IDs of apps already in OneHub.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="actions">
+            <button id="saveButton" type="submit">Add App</button>
+            <button id="cancelButton" type="button"
+              class="secondary hidden">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>App Directory</h2>
+        <p class="subtitle">
+          Total apps: <strong id="appCount">0</strong>
+        </p>
+
+        <input id="listSearch" type="search"
+          placeholder="Search apps by name or category...">
+
+        <div id="appList" class="app-list" style="margin-top:18px">
+          <p class="muted">Loading apps...</p>
+        </div>
+      </div>
+
+    </section>
 
     <p id="status" role="status"></p>
-    <a class="home" href="./index.html">← Back to OneHub</a>
+    <p><a href="./index.html">← Back to OneHub website</a></p>
+
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
-    const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+    const SUPABASE_URL =
+      "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+
     const SUPABASE_PUBLISHABLE_KEY =
       "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
 
@@ -116,18 +295,42 @@
       SUPABASE_PUBLISHABLE_KEY
     );
 
+    const loginSection = document.getElementById("loginSection");
     const loginForm = document.getElementById("loginForm");
-    const loginButton = document.getElementById("loginButton");
     const dashboard = document.getElementById("dashboard");
     const statusBox = document.getElementById("status");
+    const appForm = document.getElementById("appForm");
+    const appList = document.getElementById("appList");
 
-    function showStatus(message, type) {
+    let editingId = null;
+    let allApps = [];
+    let currentUser = null;
+
+    function showStatus(message, type = "") {
       statusBox.textContent = message;
-      statusBox.className = type || "";
+      statusBox.className = type;
+    }
+
+    function makeId(name) {
+      return name
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 70);
+    }
+
+    function safeWebsiteUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" || url.protocol === "http:";
+      } catch {
+        return false;
+      }
     }
 
     async function verifyAdmin(user) {
-      showStatus("Checking admin permission...", "");
+      showStatus("Checking admin permission...");
 
       const { data, error } = await supabaseClient
         .from("admin_users")
@@ -146,17 +349,23 @@
         return false;
       }
 
-      loginForm.classList.add("hidden");
+      currentUser = user;
+      loginSection.classList.add("hidden");
       dashboard.classList.remove("hidden");
-      document.getElementById("adminEmail").textContent = user.email || "";
+      document.getElementById("adminEmail").textContent =
+        "Signed in as: " + (user.email || "");
+
       showStatus("Admin login successful.", "success");
+      await loadApps();
       return true;
     }
 
     loginForm.addEventListener("submit", async function(event) {
       event.preventDefault();
-      loginButton.disabled = true;
-      showStatus("Signing in...", "");
+
+      const button = document.getElementById("loginButton");
+      button.disabled = true;
+      showStatus("Signing in...");
 
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
@@ -168,26 +377,267 @@
 
       if (error) {
         showStatus("Login failed: " + error.message, "error");
-        loginButton.disabled = false;
+      } else {
+        await verifyAdmin(data.user);
+      }
+
+      button.disabled = false;
+    });
+
+    async function loadApps() {
+      appList.textContent = "Loading apps...";
+
+      const { data, error } = await supabaseClient
+        .from("apps")
+        .select("*")
+        .order("name");
+
+      if (error) {
+        appList.textContent = "Could not load apps.";
+        showStatus("Loading error: " + error.message, "error");
         return;
       }
 
-      await verifyAdmin(data.user);
-      loginButton.disabled = false;
+      allApps = data || [];
+      document.getElementById("appCount").textContent = allApps.length;
+      renderApps();
+    }
+
+    function renderApps() {
+      const search = document.getElementById("listSearch")
+        .value.trim().toLowerCase();
+
+      const filtered = allApps.filter(app =>
+        app.name.toLowerCase().includes(search) ||
+        app.category.toLowerCase().includes(search) ||
+        app.id.toLowerCase().includes(search)
+      );
+
+      appList.replaceChildren();
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "No apps found.";
+        appList.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(app => {
+        const item = document.createElement("div");
+        item.className = "app-item";
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("div");
+        name.className = "app-name";
+        name.textContent = app.name;
+
+        const meta = document.createElement("div");
+        meta.className = "app-meta";
+        meta.textContent = app.category + " • ID: " + app.id;
+
+        details.append(name, meta);
+
+        const actions = document.createElement("div");
+        actions.className = "app-actions";
+
+        const editButton = document.createElement("button");
+        editButton.className = "small secondary";
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", () => editApp(app.id));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "small danger";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => deleteApp(app.id));
+
+        actions.append(editButton, deleteButton);
+        item.append(details, actions);
+        appList.appendChild(item);
+      });
+    }
+
+    document.getElementById("listSearch")
+      .addEventListener("input", renderApps);
+
+    function resetForm() {
+      appForm.reset();
+      editingId = null;
+
+      document.getElementById("formTitle").textContent = "Add a New App";
+      document.getElementById("saveButton").textContent = "Add App";
+      document.getElementById("cancelButton").classList.add("hidden");
+      document.getElementById("appColor").value = "#6c63ff";
+      document.getElementById("appName").disabled = false;
+    }
+
+    function editApp(id) {
+      const app = allApps.find(item => item.id === id);
+      if (!app) return;
+
+      editingId = id;
+
+      document.getElementById("formTitle").textContent = "Edit App";
+      document.getElementById("saveButton").textContent = "Save Changes";
+      document.getElementById("cancelButton").classList.remove("hidden");
+
+      document.getElementById("appName").value = app.name;
+      document.getElementById("appName").disabled = true;
+      document.getElementById("appCategory").value = app.category;
+      document.getElementById("appUrl").value = app.url;
+      document.getElementById("appDescription").value = app.description;
+      document.getElementById("appInitials").value = app.initials;
+      document.getElementById("appColor").value = app.color || "#6c63ff";
+      document.getElementById("appTags").value = app.tags || "";
+      document.getElementById("appAlternatives").value =
+        (app.alternatives || []).join(", ");
+
+      document.getElementById("appForm").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      showStatus("Editing " + app.name, "success");
+    }
+
+    document.getElementById("cancelButton")
+      .addEventListener("click", resetForm);
+
+    appForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      if (!currentUser) {
+        showStatus("Please sign in again.", "error");
+        return;
+      }
+
+      const name = document.getElementById("appName").value.trim();
+      const category = document.getElementById("appCategory").value.trim();
+      const url = document.getElementById("appUrl").value.trim();
+      const description = document.getElementById("appDescription").value.trim();
+      const initials = document.getElementById("appInitials").value.trim();
+      const color = document.getElementById("appColor").value;
+      const tags = document.getElementById("appTags").value.trim();
+
+      const alternatives = document.getElementById("appAlternatives")
+        .value.split(",")
+        .map(value => value.trim())
+        .filter(Boolean);
+
+      if (!name || !category || !url || !description || !initials) {
+        showStatus("Please complete all required fields.", "error");
+        return;
+      }
+
+      if (!safeWebsiteUrl(url)) {
+        showStatus("Please enter a valid website URL beginning with http:// or https://.", "error");
+        return;
+      }
+
+      if (alternatives.some(id => !/^[a-z0-9-]+$/.test(id))) {
+        showStatus("Alternative IDs should contain only lowercase letters, numbers and hyphens.", "error");
+        return;
+      }
+
+      const appData = {
+        name,
+        category,
+        description,
+        url,
+        initials: initials.toUpperCase(),
+        color,
+        tags,
+        alternatives
+      };
+
+      const saveButton = document.getElementById("saveButton");
+      saveButton.disabled = true;
+      showStatus(editingId ? "Saving changes..." : "Adding app...");
+
+      let result;
+
+      if (editingId) {
+        result = await supabaseClient
+          .from("apps")
+          .update(appData)
+          .eq("id", editingId);
+      } else {
+        const id = makeId(name);
+
+        if (!id) {
+          showStatus("Please enter a valid app name.", "error");
+          saveButton.disabled = false;
+          return;
+        }
+
+        if (allApps.some(app => app.id === id)) {
+          showStatus("An app with this ID already exists. Check the app name.", "error");
+          saveButton.disabled = false;
+          return;
+        }
+
+        result = await supabaseClient
+          .from("apps")
+          .insert([{ id, ...appData }]);
+      }
+
+      saveButton.disabled = false;
+
+      if (result.error) {
+        showStatus("Save failed: " + result.error.message, "error");
+        return;
+      }
+
+      showStatus(editingId ? "App updated successfully!" : "App added successfully!", "success");
+
+      resetForm();
+      await loadApps();
     });
 
-    document.getElementById("logoutButton").addEventListener("click", async function() {
-      const { error } = await supabaseClient.auth.signOut();
+    async function deleteApp(id) {
+      const app = allApps.find(item => item.id === id);
+      if (!app) return;
 
-      dashboard.classList.add("hidden");
-      loginForm.classList.remove("hidden");
+      const confirmed = confirm(
+        'Are you sure you want to delete "' + app.name +
+        '" from OneHub? This action cannot be undone.'
+      );
+
+      if (!confirmed) return;
+
+      showStatus("Deleting " + app.name + "...");
+
+      const { error } = await supabaseClient
+        .from("apps")
+        .delete()
+        .eq("id", id);
 
       if (error) {
-        showStatus("Logout issue: " + error.message, "error");
-      } else {
-        showStatus("You have logged out.", "success");
+        showStatus("Delete failed: " + error.message, "error");
+        return;
       }
-    });
+
+      if (editingId === id) resetForm();
+
+      showStatus("App deleted successfully.", "success");
+      await loadApps();
+    }
+
+    document.getElementById("logoutButton")
+      .addEventListener("click", async function() {
+        const { error } = await supabaseClient.auth.signOut();
+
+        currentUser = null;
+        dashboard.classList.add("hidden");
+        loginSection.classList.remove("hidden");
+        resetForm();
+
+        showStatus(
+          error ? "Logout issue: " + error.message : "You have logged out.",
+          error ? "error" : "success"
+        );
+      });
 
     async function checkExistingSession() {
       const { data, error } = await supabaseClient.auth.getSession();
@@ -204,5 +654,6 @@
 
     checkExistingSession();
   </script>
+
 </body>
 </html>
