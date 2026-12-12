@@ -31,33 +31,34 @@
       max-width: 900px;
       margin: 90px auto;
       padding: 42px 28px;
-      border: 1px solid rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,.10);
       border-radius: 24px;
-      background: rgba(255,255,255,0.035);
+      background: rgba(255,255,255,.035);
     }
 
-    .feedback-heading {
+    .feedback-heading, .feedback-summary,
+    .feedback-rating {
       text-align: center;
-      margin-bottom: 30px;
     }
+
+    .feedback-heading { margin-bottom: 30px; }
 
     .feedback-heading h2 {
       font-family: 'Manrope', sans-serif;
-      font-size: clamp(25px, 4vw, 34px);
+      font-size: clamp(25px,4vw,34px);
       margin: 10px 0;
     }
 
     .feedback-heading p {
-      opacity: 0.7;
+      opacity: .7;
       line-height: 1.7;
     }
 
     .feedback-summary {
-      text-align: center;
       margin: 25px 0;
       padding: 20px;
       border-radius: 16px;
-      background: rgba(255,255,255,0.04);
+      background: rgba(255,255,255,.04);
     }
 
     .feedback-average {
@@ -74,14 +75,11 @@
 
     .feedback-total {
       font-size: 13px;
-      opacity: 0.7;
+      opacity: .7;
       margin-top: 5px;
     }
 
-    .feedback-rating {
-      text-align: center;
-      margin: 25px 0;
-    }
+    .feedback-rating { margin: 25px 0; }
 
     .feedback-stars {
       display: flex;
@@ -97,20 +95,15 @@
       font-size: 36px;
       color: #687080;
       cursor: pointer;
-      transition: transform 0.2s, color 0.2s;
+      transition: transform .2s,color .2s;
     }
 
-    .feedback-star:hover {
-      transform: scale(1.15);
-    }
-
-    .feedback-star.selected {
-      color: #f5b942;
-    }
+    .feedback-star:hover { transform: scale(1.15); }
+    .feedback-star.selected { color: #f5b942; }
 
     .feedback-label {
       font-size: 14px;
-      opacity: 0.7;
+      opacity: .7;
     }
 
     .feedback-form {
@@ -131,21 +124,16 @@
       resize: vertical;
       padding: 16px;
       border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.15);
-      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.055);
       color: inherit;
       font: inherit;
       outline: none;
       box-sizing: border-box;
     }
 
-    .feedback-form textarea:focus {
-      border-color: #7c8cff;
-    }
-
-    .feedback-form textarea::placeholder {
-      color: #999;
-    }
+    .feedback-form textarea:focus { border-color: #7c8cff; }
+    .feedback-form textarea::placeholder { color: #999; }
 
     .feedback-submit {
       width: 100%;
@@ -153,7 +141,7 @@
       padding: 14px 20px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, #6675f5, #8b5cf6);
+      background: linear-gradient(135deg,#6675f5,#8b5cf6);
       color: white;
       font: inherit;
       font-weight: 700;
@@ -161,7 +149,7 @@
     }
 
     .feedback-submit:disabled {
-      opacity: 0.5;
+      opacity: .5;
       cursor: not-allowed;
     }
 
@@ -169,7 +157,7 @@
       text-align: center;
       margin-top: 14px;
       font-size: 13px;
-      opacity: 0.8;
+      opacity: .8;
     }
 
     .feedback-reviews {
@@ -185,9 +173,9 @@
     .feedback-review {
       padding: 16px;
       margin-bottom: 12px;
-      border: 1px solid rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,.09);
       border-radius: 12px;
-      background: rgba(255,255,255,0.025);
+      background: rgba(255,255,255,.025);
     }
 
     .feedback-review-stars {
@@ -204,19 +192,16 @@
 
     .feedback-review-date {
       font-size: 11px;
-      opacity: 0.55;
+      opacity: .55;
       margin-top: 9px;
     }
 
-    @media (max-width: 600px) {
+    @media(max-width:600px) {
       .onehub-feedback {
         margin: 55px 16px;
         padding: 30px 18px;
       }
-
-      .feedback-star {
-        font-size: 32px;
-      }
+      .feedback-star { font-size: 32px; }
     }
   </style>
 </head>
@@ -248,9 +233,7 @@
     <section class="hero" id="explore">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-spark">✦</span> YOUR DIGITAL WORLD, SIMPLIFIED</div>
-
         <h1>Everything starts<br><span>here.</span></h1>
-
         <p class="hero-description">
           Discover the apps, websites and tools you love. One simple place to find them all.
         </p>
@@ -265,7 +248,6 @@
             <button id="clearSearch" class="clear-search"
               aria-label="Clear search" hidden>×</button>
           </div>
-
           <div class="search-suggestions" id="searchSuggestions" hidden></div>
         </div>
 
@@ -338,7 +320,6 @@
           <h2 id="resultsTitle">Popular destinations</h2>
           <p class="results-count" id="resultsCount"></p>
         </div>
-
         <div class="view-controls">
           <button class="view-button active" aria-label="Grid view">▦</button>
           <button class="view-button" aria-label="List view"
@@ -358,13 +339,11 @@
 
     <section class="feature-banner" id="favorites">
       <div class="feature-symbol">✦</div>
-
       <div class="feature-copy">
         <div class="section-kicker">MADE FOR YOUR ROUTINE</div>
         <h2>Your favourites, one click away.</h2>
         <p>Tap the bookmark on any card to build your own quick-access collection. Your favourites stay on this device.</p>
       </div>
-
       <button class="banner-button" id="showFavorites">View favourites <span>↗️</span></button>
     </section>
 
@@ -376,9 +355,7 @@
         </div>
         <button class="text-button" id="showAll">Show all apps</button>
       </div>
-
       <div class="app-grid" id="favoriteGrid"></div>
-
       <p class="small-note" id="favoriteEmpty" hidden>
         You haven't saved anything yet. Use the bookmark on an app card to add it here.
       </p>
@@ -392,7 +369,6 @@
       <a href="#explore" class="cta-link">Explore OneHub <span>↑</span></a>
     </section>
 
-    <!-- OneHub Rating and Review Section -->
     <section class="onehub-feedback" id="rateOneHub">
       <div class="feedback-heading">
         <div class="section-kicker">YOUR VOICE MATTERS</div>
@@ -408,16 +384,13 @@
 
       <div class="feedback-rating">
         <strong>How would you rate us?</strong>
-
-        <div class="feedback-stars" role="group"
-          aria-label="Choose a rating from 1 to 5 stars">
+        <div class="feedback-stars" role="group" aria-label="Choose a rating from 1 to 5 stars">
           <button type="button" class="feedback-star" data-rating="1" aria-label="1 star">★</button>
           <button type="button" class="feedback-star" data-rating="2" aria-label="2 stars">★</button>
           <button type="button" class="feedback-star" data-rating="3" aria-label="3 stars">★</button>
           <button type="button" class="feedback-star" data-rating="4" aria-label="4 stars">★</button>
           <button type="button" class="feedback-star" data-rating="5" aria-label="5 stars">★</button>
         </div>
-
         <p class="feedback-label" id="ratingLabel">Select your rating</p>
       </div>
 
@@ -425,11 +398,9 @@
         <label for="feedbackMessage">Write your review or suggestion (optional)</label>
         <textarea id="feedbackMessage" maxlength="1000"
           placeholder="Tell us what you like about OneHub or what we can improve..."></textarea>
-
         <button class="feedback-submit" id="feedbackSubmit" type="submit" disabled>
           Submit Feedback
         </button>
-
         <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite">
           Choose a star rating to continue.
         </p>
@@ -449,15 +420,12 @@
       <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
       <span>one<span class="brand-accent">hub</span></span>
     </a>
-
     <p>OneHub is an independent discovery and shortcut directory. We are not affiliated with the services listed.</p>
-
     <div class="footer-links">
       <a href="mailto:hello@yourdomain.com">Contact</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </div>
-
     <span class="copyright">©️ <span id="year"></span> OneHub. Built to make your digital life simpler.</span>
   </footer>
 
@@ -468,9 +436,8 @@
 
   <script>
     (() => {
-      // Replace these two placeholders with your own Supabase details.
-      const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-      const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+      const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
 
       const stars = document.querySelectorAll(".feedback-star");
       const label = document.getElementById("ratingLabel");
@@ -487,21 +454,12 @@
       let selectedRating = 0;
       let supabaseClient = null;
 
-      const ratingLabels = [
-        "",
-        "Poor",
-        "Fair",
-        "Good",
-        "Very good",
-        "Excellent"
-      ];
+      const ratingLabels = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
 
       function updateStars() {
-        stars.forEach((star) => {
+        stars.forEach(star => {
           const value = Number(star.dataset.rating);
-          const selected = value <= selectedRating;
-
-          star.classList.toggle("selected", selected);
+          star.classList.toggle("selected", value <= selectedRating);
           star.setAttribute("aria-pressed", String(value === selectedRating));
         });
 
@@ -512,15 +470,11 @@
         submit.disabled = selectedRating === 0;
       }
 
-      function showError(messageText) {
-        status.textContent = messageText;
-      }
-
       function renderReviews(reviews) {
         reviewsElement.replaceChildren();
 
-        const writtenReviews = reviews.filter(
-          (item) => item.review && item.review.trim()
+        const writtenReviews = reviews.filter(item =>
+          item.review && item.review.trim()
         );
 
         if (!writtenReviews.length) {
@@ -531,7 +485,7 @@
           return;
         }
 
-        writtenReviews.forEach((item) => {
+        writtenReviews.slice(0, 20).forEach(item => {
           const card = document.createElement("article");
           card.className = "feedback-review";
 
@@ -539,9 +493,9 @@
           rating.className = "feedback-review-stars";
           rating.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
 
-          const reviewText = document.createElement("p");
-          reviewText.className = "feedback-review-text";
-          reviewText.textContent = item.review;
+          const review = document.createElement("p");
+          review.className = "feedback-review-text";
+          review.textContent = item.review;
 
           const date = document.createElement("div");
           date.className = "feedback-review-date";
@@ -549,19 +503,12 @@
             ? new Date(item.created_at).toLocaleDateString()
             : "";
 
-          card.append(rating, reviewText, date);
+          card.append(rating, review, date);
           reviewsElement.appendChild(card);
         });
       }
 
       async function loadFeedback() {
-        if (!supabaseClient) {
-          averageElement.textContent = "—";
-          totalElement.textContent = "Database connection not configured.";
-          reviewsElement.textContent = "Feedback is temporarily unavailable.";
-          return;
-        }
-
         const { data, error } = await supabaseClient
           .from("feedback")
           .select("rating, review, created_at")
@@ -569,7 +516,7 @@
 
         if (error) {
           console.error("Feedback loading error:", error);
-          totalElement.textContent = "Unable to load ratings right now.";
+          totalElement.textContent = "Unable to load ratings.";
           reviewsElement.textContent = "Reviews could not be loaded.";
           return;
         }
@@ -577,7 +524,7 @@
         const ratings = data || [];
         const count = ratings.length;
 
-        if (count === 0) {
+        if (!count) {
           averageElement.textContent = "—";
           averageStarsElement.textContent = "☆☆☆☆☆";
           totalElement.textContent = "Be the first to rate OneHub!";
@@ -586,8 +533,7 @@
         }
 
         const average = ratings.reduce(
-          (sum, item) => sum + Number(item.rating),
-          0
+          (sum, item) => sum + Number(item.rating), 0
         ) / count;
 
         averageElement.textContent = average.toFixed(1);
@@ -598,7 +544,7 @@
         totalElement.textContent =
           `${count} ${count === 1 ? "rating" : "ratings"}`;
 
-        renderReviews(ratings.slice(0, 20));
+        renderReviews(ratings);
       }
 
       async function getAnonymousUser() {
@@ -615,11 +561,12 @@
           await supabaseClient.auth.signInAnonymously();
 
         if (error) throw error;
+        if (!data.user) throw new Error("Anonymous sign-in did not return a user.");
 
         return data.user;
       }
 
-      stars.forEach((star) => {
+      stars.forEach(star => {
         star.addEventListener("click", () => {
           selectedRating = Number(star.dataset.rating);
           updateStars();
@@ -627,67 +574,68 @@
         });
       });
 
-      form.addEventListener("submit", async (event) => {
+      form.addEventListener("submit", async event => {
         event.preventDefault();
 
-        if (!selectedRating || !supabaseClient) return;
+        if (!selectedRating) {
+          status.textContent = "Please select a star rating first.";
+          return;
+        }
 
         submit.disabled = true;
         status.textContent = "Submitting your feedback...";
 
         try {
           const user = await getAnonymousUser();
-
           const reviewText = message.value.trim();
 
           const { error } = await supabaseClient
             .from("feedback")
-            .upsert(
-              {
-                user_id: user.id,
-                rating: selectedRating,
-                review: reviewText || null
-              },
-              {
-                onConflict: "user_id"
-              }
-            );
+            .upsert({
+              user_id: user.id,
+              rating: selectedRating,
+              review: reviewText || null
+            }, {
+              onConflict: "user_id"
+            });
 
           if (error) throw error;
 
-          status.textContent = "Thank you! Your feedback has been saved.";
           message.value = "";
           selectedRating = 0;
           updateStars();
+
+          status.textContent = "Thank you! Your feedback has been saved.";
 
           await loadFeedback();
 
         } catch (error) {
           console.error("Feedback submission error:", error);
-          showError(
-            "We couldn't submit your feedback. Please try again later."
-          );
+          status.textContent =
+            "Submission failed: " + (error.message || "Please try again.");
           submit.disabled = selectedRating === 0;
         }
       });
 
       updateStars();
 
-      if (
-        window.supabase &&
-        SUPABASE_URL !== "https://gxrxeuslzqfjtpgqprpf.supabase.co" &&
-        SUPABASE_PUBLISHABLE_KEY !== "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs"
-      ) {
-        const { createClient } = window.supabase;
+      if (!window.supabase) {
+        totalElement.textContent = "Supabase library could not load.";
+        status.textContent = "Please refresh the page and try again.";
+        return;
+      }
 
-        supabaseClient = createClient(
+      try {
+        supabaseClient = window.supabase.createClient(
           SUPABASE_URL,
           SUPABASE_PUBLISHABLE_KEY
         );
 
         loadFeedback();
-      } else {
-        loadFeedback();
+      } catch (error) {
+        console.error("Supabase initialization error:", error);
+        totalElement.textContent = "Database connection failed.";
+        status.textContent = "Please try again later.";
       }
     })();
   </script>
