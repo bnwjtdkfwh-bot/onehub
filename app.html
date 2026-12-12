@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#0b1020">
 
   <title>App Details — OneHub</title>
-
   <meta name="description" content="Discover useful apps and websites with OneHub.">
   <meta name="robots" content="index, follow">
 
@@ -31,7 +30,7 @@
   <style>
     .detail-page {
       width: min(100% - 40px, 1050px);
-      margin: 70px auto;
+      margin: 65px auto;
       position: relative;
       z-index: 1;
     }
@@ -42,7 +41,7 @@
       gap: 9px;
       color: #aaa9c3;
       text-decoration: none;
-      margin-bottom: 30px;
+      margin-bottom: 25px;
       font-size: 14px;
     }
 
@@ -53,34 +52,41 @@
     .detail-card {
       background: rgba(18, 27, 46, .9);
       border: 1px solid rgba(255,255,255,.09);
-      border-radius: 24px;
-      padding: 38px;
+      border-radius: 26px;
+      padding: 40px;
     }
 
-    .detail-header {
+    .detail-hero {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 25px;
       flex-wrap: wrap;
     }
 
     .detail-logo {
-      width: 82px;
-      height: 82px;
-      border-radius: 22px;
+      width: 88px;
+      height: 88px;
+      border-radius: 23px;
       display: grid;
       place-items: center;
-      color: white;
-      font-size: 29px;
-      font-weight: 800;
       flex-shrink: 0;
+      overflow: hidden;
+      color: white;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .detail-logo img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
     }
 
     .detail-title {
       font-family: Manrope, sans-serif;
-      font-size: clamp(28px, 5vw, 42px);
+      font-size: clamp(29px, 5vw, 43px);
       color: white;
-      margin: 0 0 8px;
+      margin: 0 0 9px;
     }
 
     .detail-category {
@@ -92,7 +98,7 @@
     .detail-description {
       color: #b6bfd1;
       font-size: 16px;
-      line-height: 1.8;
+      line-height: 1.85;
       margin: 30px 0;
     }
 
@@ -116,10 +122,12 @@
       color: white;
       border: 0;
       cursor: pointer;
+      transition: .2s;
     }
 
     .detail-button:hover {
       background: #7460f0;
+      transform: translateY(-2px);
     }
 
     .detail-button.secondary {
@@ -128,14 +136,20 @@
     }
 
     .detail-section {
-      margin-top: 38px;
+      margin-top: 42px;
     }
 
     .detail-section h2 {
       font-family: Manrope, sans-serif;
       font-size: 21px;
       color: white;
-      margin-bottom: 14px;
+      margin-bottom: 15px;
+    }
+
+    .detail-section > p {
+      color: #aeb8ca;
+      line-height: 1.8;
+      font-size: 14px;
     }
 
     .detail-tags {
@@ -159,8 +173,8 @@
     }
 
     .related-card {
-      padding: 17px;
-      border-radius: 15px;
+      padding: 19px;
+      border-radius: 16px;
       border: 1px solid rgba(255,255,255,.09);
       background: rgba(18,27,46,.8);
       color: white;
@@ -176,7 +190,7 @@
 
     .related-card strong {
       display: block;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .related-card span {
@@ -186,7 +200,7 @@
     }
 
     .alternative-section {
-      padding: 22px;
+      padding: 24px;
       border: 1px solid rgba(136,117,255,.2);
       border-radius: 18px;
       background: rgba(136,117,255,.05);
@@ -214,6 +228,12 @@
       font-family: Manrope, sans-serif;
     }
 
+    .detail-divider {
+      border: 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+      margin-top: 35px;
+    }
+
     @media(max-width:600px) {
       .detail-page {
         width: min(100% - 24px, 1050px);
@@ -225,8 +245,14 @@
       }
 
       .detail-logo {
-        width: 65px;
-        height: 65px;
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+      }
+
+      .detail-logo img {
+        width: 30px;
+        height: 30px;
       }
 
       .alternative-section {
@@ -312,13 +338,70 @@
         }
       }
 
+      const logoSlugs = {
+        "YouTube":"youtube",
+        "Netflix":"netflix",
+        "Prime Video":"primevideo",
+        "Spotify":"spotify",
+        "Instagram":"instagram",
+        "WhatsApp":"whatsapp",
+        "Facebook":"facebook",
+        "X":"x",
+        "Telegram":"telegram",
+        "Amazon India":"amazon",
+        "Flipkart":"flipkart",
+        "Myntra":"myntra",
+        "Meesho":"meesho",
+        "ChatGPT":"openai",
+        "Google Gemini":"googlegemini",
+        "Canva":"canva",
+        "remove.bg":"removebg",
+        "Adobe Express":"adobeexpress",
+        "VistaCreate":"vistacreate",
+        "Figma":"figma",
+        "Google":"google",
+        "Gmail":"gmail",
+        "Google Drive":"googledrive",
+        "Notion":"notion",
+        "Coursera":"coursera",
+        "Khan Academy":"khanacademy",
+        "Wikipedia":"wikipedia",
+        "IRCTC":"irctc",
+        "MakeMyTrip":"makemytrip",
+        "Google Maps":"googlemaps",
+        "Zomato":"zomato",
+        "Swiggy":"swiggy",
+        "LinkedIn":"linkedin",
+        "GitHub":"github",
+        "JioHotstar":"jiohotstar",
+        "Apple Music":"applemusic",
+        "SoundCloud":"soundcloud",
+        "Pinterest":"pinterest",
+        "Reddit":"reddit",
+        "Discord":"discord",
+        "Snapchat":"snapchat",
+        "Microsoft Outlook":"microsoftoutlook",
+        "Microsoft OneDrive":"microsoftonedrive",
+        "Trello":"trello",
+        "Microsoft Copilot":"microsoftcopilot"
+      };
+
+      function getLogo(app) {
+        const slug = logoSlugs[app.name];
+
+        return slug
+          ? `https://cdn.simpleicons.org/${slug}/FFFFFF`
+          : "";
+      }
+
       function updateSEO(app) {
         const pageTitle = `${app.name} — OneHub`;
 
         const pageDescription =
           `${app.description} Discover ${app.name} on OneHub.`;
 
-        const canonicalURL = window.location.origin +
+        const canonicalURL =
+          window.location.origin +
           window.location.pathname +
           window.location.search;
 
@@ -355,10 +438,7 @@
       if (!app) {
         document.title = "App Not Found — OneHub";
 
-        updateMeta(
-          'meta[name="robots"]',
-          "noindex, follow"
-        );
+        updateMeta('meta[name="robots"]', "noindex, follow");
 
         container.innerHTML = `
           <div class="detail-card detail-error">
@@ -382,7 +462,6 @@
         )
         .slice(0, 4);
 
-      // Find alternatives and ignore missing app IDs.
       const alternatives = [...new Set(app.alternatives || [])]
         .map(id => apps.find(item => item.id === id))
         .filter(item => item && item.id !== app.id);
@@ -391,13 +470,22 @@
         .split(" ")
         .filter(Boolean);
 
+      const logo = getLogo(app);
+
       container.innerHTML = `
         <article class="detail-card">
 
-          <div class="detail-header">
+          <div class="detail-hero">
             <div class="detail-logo"
               style="background:${escapeHTML(app.color)}">
-              ${escapeHTML(app.initials)}
+
+              ${logo ? `
+                <img
+                  src="${logo}"
+                  alt="${escapeHTML(app.name)} logo"
+                  onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(app.initials)}';">
+              ` : escapeHTML(app.initials)}
+
             </div>
 
             <div>
@@ -429,25 +517,30 @@
             </button>
           </div>
 
+          <hr class="detail-divider">
+
           <section class="detail-section">
             <h2>About ${escapeHTML(app.name)}</h2>
-            <p class="detail-description">
+
+            <p>
               ${escapeHTML(app.description)}
-              Find ${escapeHTML(app.name)} through OneHub and visit its official website whenever you need it.
+              Discover ${escapeHTML(app.name)} through OneHub and visit its official website whenever you need it.
             </p>
           </section>
 
-          <section class="detail-section">
-            <h2>Explore tags</h2>
+          ${tags.length ? `
+            <section class="detail-section">
+              <h2>Explore tags</h2>
 
-            <div class="detail-tags">
-              ${tags.map(tag => `
-                <span class="detail-tag">
-                  ${escapeHTML(tag)}
-                </span>
-              `).join("")}
-            </div>
-          </section>
+              <div class="detail-tags">
+                ${tags.map(tag => `
+                  <span class="detail-tag">
+                    ${escapeHTML(tag)}
+                  </span>
+                `).join("")}
+              </div>
+            </section>
+          ` : ""}
 
           ${alternatives.length ? `
             <section class="detail-section alternative-section">
