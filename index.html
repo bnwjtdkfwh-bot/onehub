@@ -5,6 +5,7 @@
   <meta name="google-site-verification" content="RwXJ50lrTyqCGJSCj-n3GK12qOmo3-UaOyOpvbXYc7w">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
+
   <title>OneHub – Discover Apps, Websites & Online Tools</title>
   <meta name="description" content="Discover useful apps, popular websites and online tools in one place. Explore AI tools, shopping, entertainment, productivity and more with OneHub.">
   <meta name="robots" content="index, follow">
@@ -196,12 +197,110 @@
       margin-top: 9px;
     }
 
+    /* ABOUT AND CONTACT SECTIONS */
+
+    .info-section {
+      max-width: 1100px;
+      margin: 70px auto;
+      padding: 42px 28px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 24px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .info-section h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(26px,4vw,34px);
+      margin: 10px 0 16px;
+    }
+
+    .info-section > p {
+      line-height: 1.8;
+      opacity: .75;
+      max-width: 800px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .info-card {
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+      transition: transform .2s, border-color .2s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124,140,255,.4);
+    }
+
+    .info-card h3 {
+      font-family: 'Manrope', sans-serif;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      opacity: .7;
+      margin: 0;
+    }
+
+    .contact-coming-soon {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 11px 17px;
+      border-radius: 10px;
+      background: rgba(124,140,255,.12);
+      color: #aab5ff;
+      font-size: 14px;
+    }
+
+    .info-action {
+      display: inline-block;
+      margin-top: 20px;
+      color: #aab5ff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .info-action:hover {
+      color: white;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #aab5ff;
+    }
+
     @media(max-width:600px) {
       .onehub-feedback {
         margin: 55px 16px;
         padding: 30px 18px;
       }
+
       .feedback-star { font-size: 32px; }
+
+      .info-section {
+        margin: 45px 16px;
+        padding: 28px 20px;
+      }
     }
   </style>
 </head>
@@ -220,6 +319,8 @@
       <a class="nav-link active" href="#explore">Explore</a>
       <a class="nav-link" href="#categories">Categories</a>
       <a class="nav-link" href="#favorites">My favourites</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
     </nav>
 
     <div class="header-right">
@@ -369,6 +470,84 @@
       <a href="#explore" class="cta-link">Explore OneHub <span>↑</span></a>
     </section>
 
+    <!-- ABOUT US SECTION -->
+
+    <section class="info-section" id="about">
+      <div class="section-kicker">GET TO KNOW US</div>
+      <h2>About OneHub</h2>
+
+      <p>
+        OneHub is your digital world, all in one place.
+        We bring useful apps, popular websites and online tools
+        together in one simple destination.
+      </p>
+
+      <p>
+        Our goal is to make discovering and accessing digital
+        services easier, faster and more organised for everyone.
+        Whether you are looking for entertainment, shopping,
+        productivity or AI tools, OneHub helps you find your way.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Discover</h3>
+          <p>Explore useful apps, popular websites and digital tools from different categories.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Organise</h3>
+          <p>Find destinations by category and search for what you need with ease.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Access</h3>
+          <p>Save your favourites and quickly revisit your preferred digital services.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+
+    <section class="info-section" id="contact">
+      <div class="section-kicker">WE'D LOVE TO HEAR FROM YOU</div>
+      <h2>Contact OneHub</h2>
+
+      <p>
+        Have a suggestion, found a broken link, or want to recommend
+        an app? Your feedback helps us improve OneHub.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Suggest an App</h3>
+          <p>Tell us about a useful app or website you would like to see on OneHub.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Report an Issue</h3>
+          <p>Help us identify broken links, incorrect information or other website issues.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Share Feedback</h3>
+          <p>Tell us what you like and what we can improve through our Rate & Review section.</p>
+        </div>
+      </div>
+
+      <span class="contact-coming-soon">
+        Official contact email coming soon
+      </span>
+
+      <p>
+        <a href="#rateOneHub" class="info-action">
+          Rate & Review OneHub ↗
+        </a>
+      </p>
+    </section>
+
+    <!-- RATE AND REVIEW -->
+
     <section class="onehub-feedback" id="rateOneHub">
       <div class="feedback-heading">
         <div class="section-kicker">YOUR VOICE MATTERS</div>
@@ -384,6 +563,7 @@
 
       <div class="feedback-rating">
         <strong>How would you rate us?</strong>
+
         <div class="feedback-stars" role="group" aria-label="Choose a rating from 1 to 5 stars">
           <button type="button" class="feedback-star" data-rating="1" aria-label="1 star">★</button>
           <button type="button" class="feedback-star" data-rating="2" aria-label="2 stars">★</button>
@@ -391,16 +571,20 @@
           <button type="button" class="feedback-star" data-rating="4" aria-label="4 stars">★</button>
           <button type="button" class="feedback-star" data-rating="5" aria-label="5 stars">★</button>
         </div>
+
         <p class="feedback-label" id="ratingLabel">Select your rating</p>
       </div>
 
       <form class="feedback-form" id="feedbackForm">
         <label for="feedbackMessage">Write your review or suggestion (optional)</label>
+
         <textarea id="feedbackMessage" maxlength="1000"
           placeholder="Tell us what you like about OneHub or what we can improve..."></textarea>
+
         <button class="feedback-submit" id="feedbackSubmit" type="submit" disabled>
           Submit Feedback
         </button>
+
         <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite">
           Choose a star rating to continue.
         </p>
@@ -415,24 +599,40 @@
     </section>
   </main>
 
+  <!-- FOOTER -->
+
   <footer class="footer">
     <a class="brand footer-brand" href="index.html">
       <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
       <span>one<span class="brand-accent">hub</span></span>
     </a>
-    <p>OneHub is an independent discovery and shortcut directory. We are not affiliated with the services listed.</p>
+
+    <p>
+      OneHub is an independent discovery and shortcut directory.
+      We help you discover useful apps, websites and online tools
+      in one convenient place. We are not affiliated with the
+      services listed.
+    </p>
+
     <div class="footer-links">
-      <a href="mailto:hello@yourdomain.com">Contact</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </div>
-    <span class="copyright">©️ <span id="year"></span> OneHub. Built to make your digital life simpler.</span>
+
+    <span class="copyright">
+      © <span id="year"></span> OneHub. Built to make your digital life simpler.
+    </span>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Supabase library -->
+  <!-- SUPABASE LIBRARY -->
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- EXISTING RATE & REVIEW FUNCTIONALITY -->
 
   <script>
     (() => {
@@ -640,7 +840,16 @@
     })();
   </script>
 
- <script src="apps.js"></script>
-<script src="apps-loader.js"></script>
+  <!-- EXISTING APP DATABASE AND BACKUP LOADING -->
+
+  <script src="apps.js"></script>
+  <script src="apps-loader.js"></script>
+
+  <!-- FOOTER YEAR -->
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
