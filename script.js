@@ -62,15 +62,31 @@
   function detailUrl(app) {
     return `app.html?app=${encodeURIComponent(app.id)}`;
   }
-function getAppLogo(app) {
-  try {
-    const domain = new URL(app.url).hostname;
 
-    return `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
-  } catch {
-    return "";
+  // Get app logo
+  function getAppLogo(app) {
+    try {
+      const domain = new URL(app.url).hostname;
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+    } catch {
+      return "";
+    }
   }
-}
+
+  // Reusable logo HTML
+  function logoHTML(app, className = "app-logo") {
+    return `
+      <span class="${className}"
+        style="background:${escapeHTML(app.color)}">
+        <img
+          src="${getAppLogo(app)}"
+          alt="${escapeHTML(app.name)} logo"
+          loading="lazy"
+          onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(app.initials)}';">
+      </span>
+    `;
+  }
+
   function showToast(message) {
     const toast = $("toast");
     if (!toast) return;
@@ -106,7 +122,11 @@ function getAppLogo(app) {
              class="app-logo"
              style="background:${escapeHTML(app.color)};text-decoration:none;"
              aria-label="View ${escapeHTML(app.name)} details">
-            ${escapeHTML(app.initials)}
+            <img
+              src="${getAppLogo(app)}"
+              alt="${escapeHTML(app.name)} logo"
+              loading="lazy"
+              onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(app.initials)}';">
           </a>
 
           <button class="fav-button ${saved ? "saved" : ""}"
@@ -163,10 +183,7 @@ function getAppLogo(app) {
          rel="noopener noreferrer"
          data-open="${escapeHTML(app.id)}">
 
-        <span class="top-app-logo"
-          style="background:${escapeHTML(app.color)}">
-          ${escapeHTML(app.initials)}
-        </span>
+        ${logoHTML(app, "top-app-logo")}
 
         <span class="top-app-name">
           ${escapeHTML(app.name)}
@@ -221,10 +238,7 @@ function getAppLogo(app) {
           rel="noopener noreferrer"
           data-open="${escapeHTML(app.id)}">
 
-          <span class="search-result-logo"
-            style="background:${escapeHTML(app.color)}">
-            ${escapeHTML(app.initials)}
-          </span>
+          ${logoHTML(app, "search-result-logo")}
 
           <span class="search-result-info">
             <strong>${escapeHTML(app.name)}</strong>
@@ -339,10 +353,7 @@ function getAppLogo(app) {
          rel="noopener noreferrer"
          data-open="${escapeHTML(app.id)}">
 
-        <span class="top-app-logo"
-          style="background:${escapeHTML(app.color)}">
-          ${escapeHTML(app.initials)}
-        </span>
+        ${logoHTML(app, "top-app-logo")}
 
         <span class="top-app-name">
           ${escapeHTML(app.name)}
