@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#080d1a">
+  <meta name="description" content="The page you're looking for could not be found. Return to OneHub and explore your digital world.">
+
+  <title>404 — Page Not Found | OneHub</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .error-container {
+      width: 100%;
+      max-width: 650px;
+      padding: 40px 24px;
+    }
+
+    .error-brand {
+      display: inline-block;
+      margin-bottom: 45px;
+      font-size: 30px;
+      font-weight: 800;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .error-number {
+      font-size: clamp(100px, 25vw, 190px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -10px;
+      margin: 0;
+      background: linear-gradient(135deg, #ffffff, #6c8cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .error-title {
+      font-size: clamp(25px, 5vw, 36px);
+      margin: 22px 0 12px;
+    }
+
+    .error-description {
+      color: #9aa8c2;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 430px;
+      margin: 0 auto 30px;
+    }
+
+    .home-button {
+      display: inline-block;
+      padding: 14px 27px;
+      border-radius: 12px;
+      background: #6685ff;
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .home-button:hover {
+      transform: translateY(-3px);
+      opacity: 0.9;
+    }
+
+    .error-footer {
+      margin-top: 65px;
+      color: #75839d;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="error-container">
+
+    <a href="index.html" class="error-brand">
+      one<span class="brand-accent">hub</span>
+    </a>
+
+    <h1 class="error-number">404</h1>
+
+    <h2 class="error-title">Oops! Page Not Found</h2>
+
+    <p class="error-description">
+      Looks like you've wandered into an unknown corner
+      of the internet. The page you're looking for may
+      have been moved, deleted or never existed.
+    </p>
+
+    <a href="index.html" class="home-button">
+      ← Back to Homepage
+    </a>
+
+    <div class="error-footer">
+      Your Digital World, All in One Place.
+      <br><br>
+      © <span id="year"></span> OneHub. All rights reserved.
+    </div>
+
+  </main>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
