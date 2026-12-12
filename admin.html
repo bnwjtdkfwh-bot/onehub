@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OneHub Admin Login</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #080d19;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 410px;
+      padding: 32px;
+      border: 1px solid #29344b;
+      border-radius: 20px;
+      background: #111a2b;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .subtitle { color: #aab5c8; margin-bottom: 28px; }
+
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      color: #dce4f2;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #394761;
+      border-radius: 10px;
+      background: #0b1322;
+      color: white;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #6c63ff;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .6; cursor: wait; }
+
+    #status {
+      margin-top: 18px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .success { color: #65e6a1; }
+    .error { color: #ff8d8d; }
+
+    .hidden { display: none; }
+
+    a { color: #a9a3ff; }
+    .home { display: block; margin-top: 24px; text-align: center; }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <h1>OneHub Admin</h1>
+    <p class="subtitle">Sign in to access your administration area.</p>
+
+    <form id="loginForm">
+      <label for="email">Email address</label>
+      <input id="email" type="email" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password"
+             autocomplete="current-password" required>
+
+      <button id="loginButton" type="submit">Log In</button>
+    </form>
+
+    <div id="dashboard" class="hidden">
+      <h2>Welcome, Admin!</h2>
+      <p class="success">Your admin permission has been verified.</p>
+      <p id="adminEmail"></p>
+      <p>Admin dashboard access is ready. App management will be added next.</p>
+      <button id="logoutButton" type="button">Log Out</button>
+    </div>
+
+    <p id="status" role="status"></p>
+    <a class="home" href="./index.html">← Back to OneHub</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const dashboard = document.getElementById("dashboard");
+    const statusBox = document.getElementById("status");
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = type || "";
+    }
+
+    async function verifyAdmin(user) {
+      showStatus("Checking admin permission...", "");
+
+      const { data, error } = await supabaseClient
+        .from("admin_users")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (error) {
+        showStatus("Could not verify admin permission: " + error.message, "error");
+        return false;
+      }
+
+      if (!data) {
+        await supabaseClient.auth.signOut();
+        showStatus("Access denied. This account is not an authorised admin.", "error");
+        return false;
+      }
+
+      loginForm.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      document.getElementById("adminEmail").textContent = user.email || "";
+      showStatus("Admin login successful.", "success");
+      return true;
+    }
+
+    loginForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      loginButton.disabled = true;
+      showStatus("Signing in...", "");
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        showStatus("Login failed: " + error.message, "error");
+        loginButton.disabled = false;
+        return;
+      }
+
+      await verifyAdmin(data.user);
+      loginButton.disabled = false;
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", async function() {
+      const { error } = await supabaseClient.auth.signOut();
+
+      dashboard.classList.add("hidden");
+      loginForm.classList.remove("hidden");
+
+      if (error) {
+        showStatus("Logout issue: " + error.message, "error");
+      } else {
+        showStatus("You have logged out.", "success");
+      }
+    });
+
+    async function checkExistingSession() {
+      const { data, error } = await supabaseClient.auth.getSession();
+
+      if (error) {
+        showStatus("Session check failed: " + error.message, "error");
+        return;
+      }
+
+      if (data.session) {
+        await verifyAdmin(data.session.user);
+      }
+    }
+
+    checkExistingSession();
+  </script>
+</body>
+</html>
