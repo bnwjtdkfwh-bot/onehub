@@ -10,17 +10,14 @@
   <meta name="description" content="Discover useful apps and websites with OneHub.">
   <meta name="robots" content="index, follow">
 
-  <!-- Canonical URL -->
   <link rel="canonical" href="https://bnwjtdkfwh-bot.github.io/onehub/app.html">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OneHub">
   <meta property="og:title" content="App Details — OneHub">
   <meta property="og:description" content="Discover useful apps and websites with OneHub.">
   <meta property="og:url" content="https://bnwjtdkfwh-bot.github.io/onehub/app.html">
 
-  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="App Details — OneHub">
   <meta name="twitter:description" content="Discover useful apps and websites with OneHub.">
@@ -169,6 +166,7 @@
       color: white;
       text-decoration: none;
       transition: .2s;
+      display: block;
     }
 
     .related-card:hover {
@@ -184,6 +182,25 @@
     .related-card span {
       color: #aab2c5;
       font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .alternative-section {
+      padding: 22px;
+      border: 1px solid rgba(136,117,255,.2);
+      border-radius: 18px;
+      background: rgba(136,117,255,.05);
+    }
+
+    .alternative-section h2 {
+      margin-top: 0;
+    }
+
+    .alternative-note {
+      color: #aab2c5;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 18px;
     }
 
     .detail-error {
@@ -210,6 +227,10 @@
       .detail-logo {
         width: 65px;
         height: 65px;
+      }
+
+      .alternative-section {
+        padding: 16px;
       }
     }
   </style>
@@ -283,7 +304,6 @@
         }[character]));
       }
 
-      // Update SEO metadata dynamically
       function updateMeta(selector, content) {
         const element = document.querySelector(selector);
 
@@ -294,6 +314,7 @@
 
       function updateSEO(app) {
         const pageTitle = `${app.name} — OneHub`;
+
         const pageDescription =
           `${app.description} Discover ${app.name} on OneHub.`;
 
@@ -304,7 +325,6 @@
         document.title = pageTitle;
 
         updateMeta('meta[name="description"]', pageDescription);
-
         updateMeta('meta[name="robots"]', "index, follow");
 
         updateMeta('meta[property="og:title"]', pageTitle);
@@ -354,7 +374,6 @@
         return;
       }
 
-      // Apply unique SEO information for this app
       updateSEO(app);
 
       const relatedApps = apps
@@ -362,6 +381,11 @@
           item.category === app.category && item.id !== app.id
         )
         .slice(0, 4);
+
+      // Find alternatives and ignore missing app IDs.
+      const alternatives = [...new Set(app.alternatives || [])]
+        .map(id => apps.find(item => item.id === id))
+        .filter(item => item && item.id !== app.id);
 
       const tags = (app.tags || "")
         .split(" ")
@@ -415,6 +439,7 @@
 
           <section class="detail-section">
             <h2>Explore tags</h2>
+
             <div class="detail-tags">
               ${tags.map(tag => `
                 <span class="detail-tag">
@@ -423,6 +448,30 @@
               `).join("")}
             </div>
           </section>
+
+          ${alternatives.length ? `
+            <section class="detail-section alternative-section">
+
+              <h2>Alternatives to ${escapeHTML(app.name)}</h2>
+
+              <p class="alternative-note">
+                Looking for something similar? Explore these alternatives.
+              </p>
+
+              <div class="related-grid">
+                ${alternatives.map(item => `
+                  <a class="related-card"
+                    href="app.html?app=${encodeURIComponent(item.id)}">
+
+                    <strong>${escapeHTML(item.name)}</strong>
+                    <span>${escapeHTML(item.description)}</span>
+
+                  </a>
+                `).join("")}
+              </div>
+
+            </section>
+          ` : ""}
 
           ${relatedApps.length ? `
             <section class="detail-section">
@@ -435,6 +484,7 @@
 
                     <strong>${escapeHTML(item.name)}</strong>
                     <span>${escapeHTML(item.description)}</span>
+
                   </a>
                 `).join("")}
               </div>
