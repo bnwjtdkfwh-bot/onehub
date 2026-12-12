@@ -25,6 +25,55 @@
     "Travel":"⌖", "Food":"♨", "Work":"▣"
   };
 
+  // Brand logo identifiers for Simple Icons
+  const logoSlugs = {
+    "YouTube": "youtube",
+    "Netflix": "netflix",
+    "Prime Video": "primevideo",
+    "Spotify": "spotify",
+    "Instagram": "instagram",
+    "WhatsApp": "whatsapp",
+    "Facebook": "facebook",
+    "X": "x",
+    "Telegram": "telegram",
+    "Amazon India": "amazon",
+    "Flipkart": "flipkart",
+    "Myntra": "myntra",
+    "Meesho": "meesho",
+    "ChatGPT": "openai",
+    "Google Gemini": "googlegemini",
+    "Canva": "canva",
+    "remove.bg": "removebg",
+    "Adobe Express": "adobeexpress",
+    "VistaCreate": "vistacreate",
+    "Figma": "figma",
+    "Google": "google",
+    "Gmail": "gmail",
+    "Google Drive": "googledrive",
+    "Notion": "notion",
+    "Coursera": "coursera",
+    "Khan Academy": "khanacademy",
+    "Wikipedia": "wikipedia",
+    "IRCTC": "irctc",
+    "MakeMyTrip": "makemytrip",
+    "Google Maps": "googlemaps",
+    "Zomato": "zomato",
+    "Swiggy": "swiggy",
+    "LinkedIn": "linkedin",
+    "GitHub": "github",
+    "JioHotstar": "jiohotstar",
+    "Apple Music": "applemusic",
+    "SoundCloud": "soundcloud",
+    "Pinterest": "pinterest",
+    "Reddit": "reddit",
+    "Discord": "discord",
+    "Snapchat": "snapchat",
+    "Microsoft Outlook": "microsoftoutlook",
+    "Microsoft OneDrive": "microsoftonedrive",
+    "Trello": "trello",
+    "Microsoft Copilot": "microsoftcopilot"
+  };
+
   let activeCategory = "All";
   let searchTerm = "";
   let favorites = readStore("onehub-favorites", []);
@@ -63,26 +112,29 @@
     return `app.html?app=${encodeURIComponent(app.id)}`;
   }
 
-  // Get app logo
+  // Get app logo from Simple Icons
   function getAppLogo(app) {
-    try {
-      const domain = new URL(app.url).hostname;
-      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
-    } catch {
-      return "";
-    }
+    const slug = logoSlugs[app.name];
+
+    if (!slug) return "";
+
+    return `https://cdn.simpleicons.org/${slug}/FFFFFF`;
   }
 
   // Reusable logo HTML
   function logoHTML(app, className = "app-logo") {
+    const logo = getAppLogo(app);
+
     return `
       <span class="${className}"
         style="background:${escapeHTML(app.color)}">
-        <img
-          src="${getAppLogo(app)}"
-          alt="${escapeHTML(app.name)} logo"
-          loading="lazy"
-          onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(app.initials)}';">
+        ${logo ? `
+          <img
+            src="${logo}"
+            alt="${escapeHTML(app.name)} logo"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(app.initials)}';">
+        ` : escapeHTML(app.initials)}
       </span>
     `;
   }
@@ -114,6 +166,7 @@
   // App card
   function card(app) {
     const saved = favorites.includes(app.id);
+    const logo = getAppLogo(app);
 
     return `
       <article class="app-card">
@@ -122,11 +175,13 @@
              class="app-logo"
              style="background:${escapeHTML(app.color)};text-decoration:none;"
              aria-label="View ${escapeHTML(app.name)} details">
-            <img
-              src="${getAppLogo(app)}"
-              alt="${escapeHTML(app.name)} logo"
-              loading="lazy"
-              onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(app.initials)}';">
+            ${logo ? `
+              <img
+                src="${logo}"
+                alt="${escapeHTML(app.name)} logo"
+                loading="lazy"
+                onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(app.initials)}';">
+            ` : escapeHTML(app.initials)}
           </a>
 
           <button class="fav-button ${saved ? "saved" : ""}"
