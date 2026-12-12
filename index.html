@@ -9,48 +9,58 @@
   <meta name="description" content="Discover useful apps, popular websites and online tools in one place. Explore AI tools, shopping, entertainment, productivity and more with OneHub.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://bnwjtdkfwh-bot.github.io/onehub/">
-  <!-- Open Graph -->
+
   <meta property="og:type" content="website">
   <meta property="og:title" content="OneHub – Everything Starts Here">
   <meta property="og:description" content="Discover apps, websites and useful online tools. Your digital world, organised in one place.">
   <meta property="og:url" content="https://bnwjtdkfwh-bot.github.io/onehub/">
   <meta property="og:site_name" content="OneHub">
-  <!-- Twitter / X -->
+
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="OneHub – Everything Starts Here">
   <meta name="twitter:description" content="Discover useful apps, websites and online tools from one simple place.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
+
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="OneHub home">
       <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
       <span>one<span class="brand-accent">hub</span></span>
     </a>
+
     <nav class="desktop-nav" aria-label="Main navigation">
       <a class="nav-link active" href="#explore">Explore</a>
       <a class="nav-link" href="#categories">Categories</a>
       <a class="nav-link" href="#favorites">My favourites</a>
     </nav>
+
     <div class="header-right">
       <span class="online-dot"></span>
       <span class="header-note">Your internet, organised.</span>
       <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
     </div>
   </header>
+
   <main>
     <section class="hero" id="explore">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-spark">✦</span> YOUR DIGITAL WORLD, SIMPLIFIED</div>
+
         <h1>Everything starts<br><span>here.</span></h1>
+
         <p class="hero-description">
           Discover the apps, websites and tools you love. One simple place to find them all.
         </p>
+
         <div class="search-area">
           <div class="search-wrap">
             <span class="search-icon" aria-hidden="true">⌕</span>
@@ -64,8 +74,10 @@
             <kbd>/</kbd>
             <button id="clearSearch" class="clear-search" aria-label="Clear search" hidden>×</button>
           </div>
+
           <div class="search-suggestions" id="searchSuggestions" hidden></div>
         </div>
+
         <div class="quick-search">
           <span>Popular:</span>
           <button data-query="youtube">YouTube</button>
@@ -73,6 +85,7 @@
           <button data-query="shopping">Shopping</button>
         </div>
       </div>
+
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-a"></div>
         <div class="orbit orbit-b"></div>
@@ -86,11 +99,13 @@
         <div class="hero-glow"></div>
       </div>
     </section>
+
     <section class="stats-strip" aria-label="OneHub highlights">
       <div><strong>One place</strong><span>For your favourite links</span></div>
       <div><strong>Quick access</strong><span>Less searching, more doing</span></div>
       <div><strong>Your shortlist</strong><span>Save what you use most</span></div>
     </section>
+
     <section class="content-section top-apps-section" id="topApps">
       <div class="section-heading">
         <div>
@@ -99,8 +114,23 @@
         </div>
         <p>Quick access to your favourite destinations.</p>
       </div>
+
       <div class="top-apps-grid" id="topAppsGrid"></div>
     </section>
+
+    <!-- Recently Opened -->
+    <section class="content-section recently-opened-section" id="recentlyOpenedSection" hidden>
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">PICK UP WHERE YOU LEFT OFF</div>
+          <h2>Recently Opened</h2>
+        </div>
+        <p>Your recently visited destinations.</p>
+      </div>
+
+      <div class="top-apps-grid" id="recentlyOpenedGrid"></div>
+    </section>
+
     <section class="content-section" id="categories">
       <div class="section-heading">
         <div>
@@ -109,8 +139,10 @@
         </div>
         <p>Find the right destination for whatever you want to do.</p>
       </div>
+
       <div class="category-list" id="categoryList" aria-label="Filter by category"></div>
     </section>
+
     <section class="content-section apps-section" id="apps">
       <div class="section-heading app-heading">
         <div>
@@ -118,12 +150,15 @@
           <h2 id="resultsTitle">Popular destinations</h2>
           <p class="results-count" id="resultsCount"></p>
         </div>
+
         <div class="view-controls">
           <button class="view-button active" aria-label="Grid view">▦</button>
           <button class="view-button" aria-label="List view" title="List view coming soon" disabled>☷</button>
         </div>
       </div>
+
       <div class="app-grid" id="appGrid"></div>
+
       <div class="empty-state" id="emptyState" hidden>
         <div class="empty-icon">⌕</div>
         <h3>No matches found</h3>
@@ -131,50 +166,65 @@
         <button class="secondary-button" id="resetFilters">Clear filters</button>
       </div>
     </section>
+
     <section class="feature-banner" id="favorites">
       <div class="feature-symbol">✦</div>
+
       <div class="feature-copy">
         <div class="section-kicker">MADE FOR YOUR ROUTINE</div>
         <h2>Your favourites, one click away.</h2>
         <p>Tap the bookmark on any card to build your own quick-access collection. Your favourites stay on this device.</p>
       </div>
+
       <button class="banner-button" id="showFavorites">View favourites <span>↗️</span></button>
     </section>
+
     <section class="content-section favorites-section" id="favoriteResults" hidden>
       <div class="section-heading">
         <div>
           <div class="section-kicker">YOUR PERSONAL SPACE</div>
           <h2>Saved favourites</h2>
         </div>
+
         <button class="text-button" id="showAll">Show all apps</button>
       </div>
+
       <div class="app-grid" id="favoriteGrid"></div>
+
       <p class="small-note" id="favoriteEmpty" hidden>
         You haven't saved anything yet. Use the bookmark on an app card to add it here.
       </p>
     </section>
+
     <section class="bottom-cta">
       <div>
         <div class="section-kicker">A BETTER WAY TO BROWSE</div>
         <h2>Make the internet feel<br><span>a little more organised.</span></h2>
       </div>
+
       <a href="#explore" class="cta-link">Explore OneHub <span>↑</span></a>
     </section>
   </main>
+
   <footer class="footer">
     <a class="brand footer-brand" href="index.html">
       <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
       <span>one<span class="brand-accent">hub</span></span>
     </a>
+
     <p>OneHub is an independent discovery and shortcut directory. We are not affiliated with the services listed.</p>
+
     <div class="footer-links">
       <a href="mailto:hello@yourdomain.com">Contact</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </div>
-    <span class="copyright">© <span id="year"></span> OneHub. Built to make your digital life simpler.</span>
+
+    <span class="copyright">©️ <span id="year"></span> OneHub. Built to make your digital life simpler.</span>
   </footer>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="apps.js"></script>
   <script src="script.js"></script>
 </body>
