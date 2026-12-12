@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="google-site-verification" content="RwXJ50lrTyqCGJSCj-n3GK12qOmo3-UaOyOpvbXYc7w" />
+  <meta name="google-site-verification" content="RwXJ50lrTyqCGJSCj-n3GK12qOmo3-UaOyOpvbXYc7w">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
   <title>OneHub – Discover Apps, Websites & Online Tools</title>
@@ -27,7 +27,6 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    /* OneHub rating and review section */
     .onehub-feedback {
       max-width: 900px;
       margin: 90px auto;
@@ -51,6 +50,32 @@
     .feedback-heading p {
       opacity: 0.7;
       line-height: 1.7;
+    }
+
+    .feedback-summary {
+      text-align: center;
+      margin: 25px 0;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .feedback-average {
+      font-family: 'Manrope', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+    }
+
+    .feedback-average-stars {
+      color: #f5b942;
+      font-size: 23px;
+      letter-spacing: 3px;
+    }
+
+    .feedback-total {
+      font-size: 13px;
+      opacity: 0.7;
+      margin-top: 5px;
     }
 
     .feedback-rating {
@@ -79,8 +104,7 @@
       transform: scale(1.15);
     }
 
-    .feedback-star.selected,
-    .feedback-star.active {
+    .feedback-star.selected {
       color: #f5b942;
     }
 
@@ -148,6 +172,42 @@
       opacity: 0.8;
     }
 
+    .feedback-reviews {
+      max-width: 650px;
+      margin: 35px auto 0;
+    }
+
+    .feedback-reviews h3 {
+      margin-bottom: 18px;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .feedback-review {
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.025);
+    }
+
+    .feedback-review-stars {
+      color: #f5b942;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-review-text {
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .feedback-review-date {
+      font-size: 11px;
+      opacity: 0.55;
+      margin-top: 9px;
+    }
+
     @media (max-width: 600px) {
       .onehub-feedback {
         margin: 55px 16px;
@@ -198,15 +258,12 @@
         <div class="search-area">
           <div class="search-wrap">
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input
-              id="searchInput"
-              type="search"
+            <input id="searchInput" type="search"
               placeholder="Search apps, tools and websites..."
-              autocomplete="off"
-              aria-label="Search apps and websites"
-            >
+              autocomplete="off" aria-label="Search apps and websites">
             <kbd>/</kbd>
-            <button id="clearSearch" class="clear-search" aria-label="Clear search" hidden>×</button>
+            <button id="clearSearch" class="clear-search"
+              aria-label="Clear search" hidden>×</button>
           </div>
 
           <div class="search-suggestions" id="searchSuggestions" hidden></div>
@@ -248,11 +305,11 @@
         </div>
         <p>Quick access to your favourite destinations.</p>
       </div>
-
       <div class="top-apps-grid" id="topAppsGrid"></div>
     </section>
 
-    <section class="content-section recently-opened-section" id="recentlyOpenedSection" hidden>
+    <section class="content-section recently-opened-section"
+      id="recentlyOpenedSection" hidden>
       <div class="section-heading">
         <div>
           <div class="section-kicker">PICK UP WHERE YOU LEFT OFF</div>
@@ -260,7 +317,6 @@
         </div>
         <p>Your recently visited destinations.</p>
       </div>
-
       <div class="top-apps-grid" id="recentlyOpenedGrid"></div>
     </section>
 
@@ -272,7 +328,6 @@
         </div>
         <p>Find the right destination for whatever you want to do.</p>
       </div>
-
       <div class="category-list" id="categoryList" aria-label="Filter by category"></div>
     </section>
 
@@ -286,7 +341,8 @@
 
         <div class="view-controls">
           <button class="view-button active" aria-label="Grid view">▦</button>
-          <button class="view-button" aria-label="List view" title="List view coming soon" disabled>☷</button>
+          <button class="view-button" aria-label="List view"
+            title="List view coming soon" disabled>☷</button>
         </div>
       </div>
 
@@ -318,7 +374,6 @@
           <div class="section-kicker">YOUR PERSONAL SPACE</div>
           <h2>Saved favourites</h2>
         </div>
-
         <button class="text-button" id="showAll">Show all apps</button>
       </div>
 
@@ -334,7 +389,6 @@
         <div class="section-kicker">A BETTER WAY TO BROWSE</div>
         <h2>Make the internet feel<br><span>a little more organised.</span></h2>
       </div>
-
       <a href="#explore" class="cta-link">Explore OneHub <span>↑</span></a>
     </section>
 
@@ -346,10 +400,17 @@
         <p>Enjoying OneHub? Share your experience and help us make it better.</p>
       </div>
 
+      <div class="feedback-summary">
+        <div class="feedback-average" id="feedbackAverage">—</div>
+        <div class="feedback-average-stars" id="feedbackAverageStars">☆☆☆☆☆</div>
+        <div class="feedback-total" id="feedbackTotal">Loading ratings...</div>
+      </div>
+
       <div class="feedback-rating">
         <strong>How would you rate us?</strong>
 
-        <div class="feedback-stars" role="group" aria-label="Choose a rating from 1 to 5 stars">
+        <div class="feedback-stars" role="group"
+          aria-label="Choose a rating from 1 to 5 stars">
           <button type="button" class="feedback-star" data-rating="1" aria-label="1 star">★</button>
           <button type="button" class="feedback-star" data-rating="2" aria-label="2 stars">★</button>
           <button type="button" class="feedback-star" data-rating="3" aria-label="3 stars">★</button>
@@ -362,11 +423,8 @@
 
       <form class="feedback-form" id="feedbackForm">
         <label for="feedbackMessage">Write your review or suggestion (optional)</label>
-        <textarea
-          id="feedbackMessage"
-          maxlength="1000"
-          placeholder="Tell us what you like about OneHub or what we can improve..."
-        ></textarea>
+        <textarea id="feedbackMessage" maxlength="1000"
+          placeholder="Tell us what you like about OneHub or what we can improve..."></textarea>
 
         <button class="feedback-submit" id="feedbackSubmit" type="submit" disabled>
           Submit Feedback
@@ -376,6 +434,13 @@
           Choose a star rating to continue.
         </p>
       </form>
+
+      <div class="feedback-reviews">
+        <h3>Recent reviews</h3>
+        <div id="feedbackReviews">
+          <p class="feedback-status">Loading reviews...</p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -398,9 +463,15 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Supabase library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
-    // Front-end preview only. No ratings are saved or transmitted.
     (() => {
+      // Replace these two placeholders with your own Supabase details.
+      const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+      const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
       const stars = document.querySelectorAll(".feedback-star");
       const label = document.getElementById("ratingLabel");
       const submit = document.getElementById("feedbackSubmit");
@@ -408,9 +479,15 @@
       const status = document.getElementById("feedbackStatus");
       const message = document.getElementById("feedbackMessage");
 
-      let selectedRating = 0;
+      const averageElement = document.getElementById("feedbackAverage");
+      const averageStarsElement = document.getElementById("feedbackAverageStars");
+      const totalElement = document.getElementById("feedbackTotal");
+      const reviewsElement = document.getElementById("feedbackReviews");
 
-      const labels = [
+      let selectedRating = 0;
+      let supabaseClient = null;
+
+      const ratingLabels = [
         "",
         "Poor",
         "Fair",
@@ -423,15 +500,123 @@
         stars.forEach((star) => {
           const value = Number(star.dataset.rating);
           const selected = value <= selectedRating;
+
           star.classList.toggle("selected", selected);
           star.setAttribute("aria-pressed", String(value === selectedRating));
         });
 
         label.textContent = selectedRating
-          ? `${selectedRating} out of 5 — ${labels[selectedRating]}`
+          ? `${selectedRating} out of 5 — ${ratingLabels[selectedRating]}`
           : "Select your rating";
 
         submit.disabled = selectedRating === 0;
+      }
+
+      function showError(messageText) {
+        status.textContent = messageText;
+      }
+
+      function renderReviews(reviews) {
+        reviewsElement.replaceChildren();
+
+        const writtenReviews = reviews.filter(
+          (item) => item.review && item.review.trim()
+        );
+
+        if (!writtenReviews.length) {
+          const empty = document.createElement("p");
+          empty.className = "feedback-status";
+          empty.textContent = "No written reviews yet. Be the first to share one!";
+          reviewsElement.appendChild(empty);
+          return;
+        }
+
+        writtenReviews.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "feedback-review";
+
+          const rating = document.createElement("div");
+          rating.className = "feedback-review-stars";
+          rating.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+
+          const reviewText = document.createElement("p");
+          reviewText.className = "feedback-review-text";
+          reviewText.textContent = item.review;
+
+          const date = document.createElement("div");
+          date.className = "feedback-review-date";
+          date.textContent = item.created_at
+            ? new Date(item.created_at).toLocaleDateString()
+            : "";
+
+          card.append(rating, reviewText, date);
+          reviewsElement.appendChild(card);
+        });
+      }
+
+      async function loadFeedback() {
+        if (!supabaseClient) {
+          averageElement.textContent = "—";
+          totalElement.textContent = "Database connection not configured.";
+          reviewsElement.textContent = "Feedback is temporarily unavailable.";
+          return;
+        }
+
+        const { data, error } = await supabaseClient
+          .from("feedback")
+          .select("rating, review, created_at")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          console.error("Feedback loading error:", error);
+          totalElement.textContent = "Unable to load ratings right now.";
+          reviewsElement.textContent = "Reviews could not be loaded.";
+          return;
+        }
+
+        const ratings = data || [];
+        const count = ratings.length;
+
+        if (count === 0) {
+          averageElement.textContent = "—";
+          averageStarsElement.textContent = "☆☆☆☆☆";
+          totalElement.textContent = "Be the first to rate OneHub!";
+          renderReviews([]);
+          return;
+        }
+
+        const average = ratings.reduce(
+          (sum, item) => sum + Number(item.rating),
+          0
+        ) / count;
+
+        averageElement.textContent = average.toFixed(1);
+        averageStarsElement.textContent =
+          "★".repeat(Math.round(average)) +
+          "☆".repeat(5 - Math.round(average));
+
+        totalElement.textContent =
+          `${count} ${count === 1 ? "rating" : "ratings"}`;
+
+        renderReviews(ratings.slice(0, 20));
+      }
+
+      async function getAnonymousUser() {
+        const { data: sessionData, error: sessionError } =
+          await supabaseClient.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        if (sessionData.session?.user) {
+          return sessionData.session.user;
+        }
+
+        const { data, error } =
+          await supabaseClient.auth.signInAnonymously();
+
+        if (error) throw error;
+
+        return data.user;
       }
 
       stars.forEach((star) => {
@@ -442,18 +627,68 @@
         });
       });
 
-      form.addEventListener("submit", (event) => {
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        if (!selectedRating) return;
+        if (!selectedRating || !supabaseClient) return;
 
-        status.textContent =
-          "Thanks for trying the OneHub feedback preview! Your feedback has not been saved yet. Database connection will be added later.";
+        submit.disabled = true;
+        status.textContent = "Submitting your feedback...";
 
-        message.value = "";
-        selectedRating = 0;
-        updateStars();
+        try {
+          const user = await getAnonymousUser();
+
+          const reviewText = message.value.trim();
+
+          const { error } = await supabaseClient
+            .from("feedback")
+            .upsert(
+              {
+                user_id: user.id,
+                rating: selectedRating,
+                review: reviewText || null
+              },
+              {
+                onConflict: "user_id"
+              }
+            );
+
+          if (error) throw error;
+
+          status.textContent = "Thank you! Your feedback has been saved.";
+          message.value = "";
+          selectedRating = 0;
+          updateStars();
+
+          await loadFeedback();
+
+        } catch (error) {
+          console.error("Feedback submission error:", error);
+          showError(
+            "We couldn't submit your feedback. Please try again later."
+          );
+          submit.disabled = selectedRating === 0;
+        }
       });
+
+      updateStars();
+
+      if (
+        window.supabase &&
+        SUPABASE_URL !== "YOUR_SUPABASE_PROJECT_URL" &&
+        SUPABASE_PUBLISHABLE_KEY !== "YOUR_SUPABASE_PUBLISHABLE_KEY"
+      ) {
+        const { createClient } = window.supabase;
+
+        supabaseClient = createClient(
+          SUPABASE_URL,
+          SUPABASE_PUBLISHABLE_KEY
+        );
+
+        loadFeedback();
+      } else {
+        loadFeedback();
+      }
     })();
   </script>
 
