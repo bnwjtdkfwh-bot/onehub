@@ -8,6 +8,7 @@
 
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -18,6 +19,7 @@
       color: #fff;
       font-family: Arial, sans-serif;
     }
+
     .container {
       width: 100%;
       max-width: 420px;
@@ -27,6 +29,7 @@
       border-radius: 20px;
       box-shadow: 0 20px 60px #0006;
     }
+
     .logo {
       text-align: center;
       font-size: 32px;
@@ -34,16 +37,19 @@
       color: #70a5ff;
       margin-bottom: 8px;
     }
+
     .subtitle {
       text-align: center;
       color: #9ba9c2;
       margin-bottom: 28px;
     }
+
     .tabs {
       display: flex;
       gap: 8px;
       margin-bottom: 22px;
     }
+
     .tabs button {
       flex: 1;
       padding: 12px;
@@ -53,16 +59,19 @@
       color: #b9c6dc;
       cursor: pointer;
     }
+
     .tabs button.active {
       background: #3978ee;
       color: white;
     }
+
     label {
       display: block;
       margin: 15px 0 7px;
       color: #dce5f5;
       font-size: 14px;
     }
+
     input {
       width: 100%;
       padding: 13px;
@@ -73,7 +82,9 @@
       font-size: 15px;
       outline: none;
     }
+
     input:focus { border-color: #5792ff; }
+
     .main-btn {
       width: 100%;
       padding: 14px;
@@ -86,7 +97,12 @@
       font-weight: bold;
       cursor: pointer;
     }
-    .main-btn:disabled { opacity: .6; cursor: wait; }
+
+    .main-btn:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
     #message {
       margin-top: 17px;
       font-size: 14px;
@@ -95,6 +111,7 @@
       color: #a9c8ff;
       overflow-wrap: anywhere;
     }
+
     .back {
       display: block;
       margin-top: 22px;
@@ -103,6 +120,7 @@
       text-decoration: none;
       font-size: 14px;
     }
+
     .hidden { display: none; }
     .welcome { text-align: center; line-height: 1.7; }
   </style>
@@ -110,45 +128,75 @@
 
 <body>
   <main class="container">
+
     <div class="logo">OneHub</div>
     <p class="subtitle">Your Digital World, All in One Place.</p>
 
     <section id="authSection">
+
       <div class="tabs">
-        <button id="loginTab" class="active" type="button">Login</button>
-        <button id="signupTab" type="button">Sign Up</button>
+        <button id="loginTab" class="active" type="button">
+          Login
+        </button>
+
+        <button id="signupTab" type="button">
+          Sign Up
+        </button>
       </div>
 
       <form id="authForm">
+
         <label for="email">Email Address</label>
-        <input id="email" type="email" autocomplete="email"
-          placeholder="Enter your email" required>
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          placeholder="Enter your email"
+          required
+        >
 
         <label for="password">Password</label>
-        <input id="password" type="password"
+        <input
+          id="password"
+          type="password"
           autocomplete="current-password"
-          placeholder="At least 8 characters" minlength="8" required>
+          placeholder="At least 8 characters"
+          minlength="8"
+          required
+        >
 
         <button class="main-btn" id="submitBtn" type="submit">
           Login
         </button>
+
       </form>
     </section>
 
     <section id="loggedSection" class="hidden welcome">
       <h2>You're logged in!</h2>
       <p id="userEmail"></p>
-      <button class="main-btn" id="logoutBtn" type="button">Logout</button>
+
+      <button class="main-btn" id="logoutBtn" type="button">
+        Logout
+      </button>
     </section>
 
     <p id="message" role="status" aria-live="polite"></p>
-    <a class="back" href="index.html">← Back to OneHub</a>
+
+    <a class="back" href="index.html">
+      ← Back to OneHub
+    </a>
+
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
-    const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+    const SUPABASE_URL =
+      "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
 
     const client = window.supabase.createClient(
       SUPABASE_URL,
@@ -163,27 +211,45 @@
     const passwordInput = document.getElementById("password");
 
     let mode = "login";
+    let redirecting = false;
 
     function showMessage(text) {
       message.textContent = text;
     }
 
+    function goToDashboard() {
+      if (redirecting) return;
+      redirecting = true;
+      window.location.replace("dashboard.html");
+    }
+
     function setMode(newMode) {
       mode = newMode;
+
       document.getElementById("loginTab").classList.toggle(
         "active", mode === "login"
       );
+
       document.getElementById("signupTab").classList.toggle(
         "active", mode === "signup"
       );
-      submitBtn.textContent = mode === "login" ? "Login" : "Create Account";
+
+      submitBtn.textContent =
+        mode === "login" ? "Login" : "Create Account";
+
       passwordInput.autocomplete =
         mode === "login" ? "current-password" : "new-password";
+
       showMessage("");
     }
 
-    document.getElementById("loginTab").onclick = () => setMode("login");
-    document.getElementById("signupTab").onclick = () => setMode("signup");
+    document.getElementById("loginTab").onclick = () => {
+      setMode("login");
+    };
+
+    document.getElementById("signupTab").onclick = () => {
+      setMode("signup");
+    };
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -196,61 +262,82 @@
 
       try {
         if (mode === "signup") {
+
           const { data, error } = await client.auth.signUp({
             email,
             password,
             options: {
-              emailRedirectTo: window.location.href.split("?")[0]
+              emailRedirectTo:
+                window.location.origin + "/onehub/login.html"
             }
           });
 
           if (error) throw error;
 
           if (data.session) {
-            showMessage("Account created successfully!");
+            showMessage("Account created! Opening dashboard...");
+            goToDashboard();
           } else {
-            showMessage("Account created! Please check your email and confirm your account before logging in.");
+            showMessage(
+              "Account created! Please check your email and confirm your account before logging in."
+            );
           }
+
         } else {
+
           const { error } = await client.auth.signInWithPassword({
             email,
             password
           });
 
           if (error) throw error;
-          showMessage("Login successful!");
+
+          showMessage("Login successful! Opening dashboard...");
+          goToDashboard();
         }
+
       } catch (error) {
-        showMessage(error.message || "Something went wrong. Please try again.");
+        showMessage(
+          error.message || "Something went wrong. Please try again."
+        );
       } finally {
         submitBtn.disabled = false;
       }
     });
 
-    async function updateUserView(session) {
-      if (session) {
-        authSection.classList.add("hidden");
-        loggedSection.classList.remove("hidden");
-        document.getElementById("userEmail").textContent =
-          session.user.email || "Signed in";
-      } else {
-        authSection.classList.remove("hidden");
-        loggedSection.classList.add("hidden");
+    client.auth.onAuthStateChange((event, session) => {
+      if (session && event === "SIGNED_IN") {
+        goToDashboard();
+      }
+    });
+
+    async function checkExistingSession() {
+      const { data, error } = await client.auth.getSession();
+
+      if (error) {
+        showMessage(error.message);
+        return;
+      }
+
+      if (data.session) {
+        goToDashboard();
       }
     }
 
-    client.auth.onAuthStateChange((_event, session) => {
-      updateUserView(session);
-    });
-
     document.getElementById("logoutBtn").onclick = async () => {
       const { error } = await client.auth.signOut();
-      showMessage(error ? error.message : "You have logged out.");
+
+      if (error) {
+        showMessage(error.message);
+      } else {
+        showMessage("You have logged out.");
+        loggedSection.classList.add("hidden");
+        authSection.classList.remove("hidden");
+      }
     };
 
-    client.auth.getSession().then(({ data }) => {
-      updateUserView(data.session);
-    });
+    checkExistingSession();
   </script>
+
 </body>
 </html>
