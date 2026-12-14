@@ -28,6 +28,26 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
+    .account-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 17px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,#6675f5,#8b5cf6);
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform .2s,opacity .2s;
+    }
+
+    .account-link:hover {
+      transform: translateY(-2px);
+      opacity: .9;
+    }
+
     .onehub-feedback {
       max-width: 900px;
       margin: 90px auto;
@@ -230,7 +250,7 @@
       border: 1px solid rgba(255,255,255,.09);
       border-radius: 16px;
       background: rgba(255,255,255,.025);
-      transition: transform .2s, border-color .2s;
+      transition: transform .2s,border-color .2s;
     }
 
     .info-card:hover {
@@ -274,7 +294,7 @@
       font-size: 14px;
       font-weight: 700;
       text-decoration: none;
-      transition: background .2s, transform .2s;
+      transition: background .2s,transform .2s;
     }
 
     .info-action:hover,
@@ -306,6 +326,15 @@
         margin: 45px 16px;
         padding: 28px 20px;
       }
+
+      .account-link {
+        padding: 9px 11px;
+        font-size: 11px;
+      }
+
+      .header-note {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -331,6 +360,11 @@
     <div class="header-right">
       <span class="online-dot"></span>
       <span class="header-note">Your internet, organised.</span>
+
+      <a href="login.html" class="account-link">
+        Login / My Account
+      </a>
+
       <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
     </div>
   </header>
@@ -523,36 +557,26 @@
         <div class="info-card">
           <h3>Suggest an App</h3>
           <p>Tell us about a useful app or website you would like to see on OneHub.</p>
-          <a href="submit.html" class="submit-app-link">
-            Submit Your App ↗️
-          </a>
+          <a href="submit.html" class="submit-app-link">Submit Your App ↗️</a>
         </div>
 
         <div class="info-card">
           <h3>Report an Issue</h3>
           <p>Help us identify broken links, incorrect information or other website issues.</p>
-          <a href="report.html" class="info-action">
-            Report an Issue ↗️
-          </a>
+          <a href="report.html" class="info-action">Report an Issue ↗️</a>
         </div>
 
         <div class="info-card">
           <h3>Share Feedback</h3>
           <p>Tell us what you like and what we can improve through our Rate & Review section.</p>
-          <a href="#rateOneHub" class="info-action">
-            Share Feedback ↗️
-          </a>
+          <a href="#rateOneHub" class="info-action">Share Feedback ↗️</a>
         </div>
       </div>
 
-      <span class="contact-coming-soon">
-        Official contact email coming soon
-      </span>
+      <span class="contact-coming-soon">Official contact email coming soon</span>
 
       <p>
-        <a href="#rateOneHub" class="info-action">
-          Rate & Review OneHub ↗️
-        </a>
+        <a href="#rateOneHub" class="info-action">Rate & Review OneHub ↗️</a>
       </p>
     </section>
 
