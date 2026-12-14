@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+
+  <title>Report an Issue – OneHub</title>
+  <meta name="description" content="Report a broken link or issue on OneHub.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 25px 16px;
+      background: #0b1020;
+      color: #f5f6ff;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      text-decoration: none;
+      font-family: 'Manrope', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 35px;
+    }
+
+    .brand-accent {
+      color: #8995ff;
+    }
+
+    .brand-mark {
+      display: grid;
+      grid-template-columns: repeat(2, 8px);
+      gap: 3px;
+    }
+
+    .brand-mark span {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      background: #8995ff;
+    }
+
+    .brand-mark span:nth-child(2),
+    .brand-mark span:nth-child(3) {
+      opacity: .55;
+    }
+
+    .form-card {
+      padding: 35px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 22px;
+      background: rgba(255,255,255,.04);
+    }
+
+    .eyebrow {
+      color: #aab5ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(28px,5vw,38px);
+      margin: 12px 0;
+    }
+
+    .intro {
+      color: #aeb4c8;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin: 20px 0 9px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 11px;
+      background: rgba(255,255,255,.055);
+      color: white;
+      font: inherit;
+      outline: none;
+    }
+
+    select option {
+      background: #151c31;
+      color: white;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #8995ff;
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    .hint {
+      color: #929bb1;
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .submit-button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg,#6675f5,#8b5cf6);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 25px;
+      text-align: center;
+      color: #aab5ff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    @media(max-width:500px) {
+      .form-card {
+        padding: 25px 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <span></span><span></span><span></span><span></span>
+      </span>
+      <span>one<span class="brand-accent">hub</span></span>
+    </a>
+
+    <section class="form-card">
+      <div class="eyebrow">HELP US IMPROVE</div>
+
+      <h1>Report an Issue</h1>
+
+      <p class="intro">
+        Found a broken link, incorrect information or another problem?
+        Let us know. Your report helps us make OneHub better.
+      </p>
+
+      <form id="issueForm">
+
+        <label for="issueType">Type of issue *</label>
+
+        <select id="issueType" required>
+          <option value="">Select an issue</option>
+          <option value="Broken Link">Broken Link</option>
+          <option value="Incorrect Information">Incorrect Information</option>
+          <option value="App Not Working">App Not Working</option>
+          <option value="Website Bug">Website Bug</option>
+          <option value="Design or Display Problem">Design or Display Problem</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="pageUrl">Affected Page URL (optional)</label>
+
+        <input
+          type="url"
+          id="pageUrl"
+          placeholder="https://example.com"
+        >
+
+        <p class="hint">
+          Paste the OneHub page or app link where you noticed the issue.
+        </p>
+
+        <label for="description">Describe the issue *</label>
+
+        <textarea
+          id="description"
+          maxlength="2000"
+          minlength="10"
+          placeholder="Please explain what happened..."
+          required
+        ></textarea>
+
+        <button type="submit" class="submit-button" id="submitButton">
+          Submit Report
+        </button>
+
+        <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+
+      </form>
+
+      <a href="index.html" class="back-link">
+        ← Back to OneHub
+      </a>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    (() => {
+      const SUPABASE_URL =
+        "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+
+      const SUPABASE_PUBLISHABLE_KEY =
+        "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
+      const form = document.getElementById("issueForm");
+      const button = document.getElementById("submitButton");
+      const status = document.getElementById("formStatus");
+
+      if (!window.supabase) {
+        status.textContent =
+          "Unable to load the form service. Please refresh the page.";
+        button.disabled = true;
+        return;
+      }
+
+      const client = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+      );
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const issueType =
+          document.getElementById("issueType").value;
+
+        const pageUrl =
+          document.getElementById("pageUrl").value.trim();
+
+        const description =
+          document.getElementById("description").value.trim();
+
+        if (!issueType || description.length < 10) {
+          status.textContent =
+            "Please complete all required fields. Description must be at least 10 characters.";
+          return;
+        }
+
+        if (pageUrl) {
+          try {
+            const parsedUrl = new URL(pageUrl);
+
+            if (parsedUrl.protocol !== "https:" &&
+                parsedUrl.protocol !== "http:") {
+              throw new Error("Invalid URL");
+            }
+          } catch {
+            status.textContent =
+              "Please enter a valid HTTP or HTTPS page URL.";
+            return;
+          }
+        }
+
+        button.disabled = true;
+        button.textContent = "Submitting...";
+        status.textContent = "Sending your report...";
+
+        try {
+          const { error } = await client
+            .from("issue_reports")
+            .insert({
+              issue_type: issueType,
+              page_url: pageUrl || null,
+              description: description,
+              status: "pending"
+            });
+
+          if (error) throw error;
+
+          form.reset();
+
+          status.textContent =
+            "Thank you! Your issue report has been submitted successfully.";
+
+        } catch (error) {
+          console.error("Issue submission error:", error);
+
+          status.textContent =
+            "Submission failed. Please try again later.";
+        } finally {
+          button.disabled = false;
+          button.textContent = "Submit Report";
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
