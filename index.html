@@ -274,6 +274,30 @@
       color: white;
     }
 
+    /* SUBMIT APP LINK */
+
+    .submit-app-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 18px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: rgba(124,140,255,.13);
+      border: 1px solid rgba(124,140,255,.25);
+      color: #aab5ff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+
+    .submit-app-link:hover {
+      background: rgba(124,140,255,.25);
+      color: white;
+      transform: translateY(-2px);
+    }
+
     .footer-links {
       display: flex;
       justify-content: center;
@@ -522,6 +546,10 @@
         <div class="info-card">
           <h3>Suggest an App</h3>
           <p>Tell us about a useful app or website you would like to see on OneHub.</p>
+
+          <a href="submit.html" class="submit-app-link">
+            Submit Your App ↗
+          </a>
         </div>
 
         <div class="info-card">
@@ -541,7 +569,7 @@
 
       <p>
         <a href="#rateOneHub" class="info-action">
-          Rate & Review OneHub ↗
+          Rate & Review OneHub ↗️
         </a>
       </p>
     </section>
@@ -617,12 +645,13 @@
     <div class="footer-links">
       <a href="#about">About Us</a>
       <a href="#contact">Contact Us</a>
+      <a href="submit.html">Submit Your App</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
     </div>
 
     <span class="copyright">
-      © <span id="year"></span> OneHub. Built to make your digital life simpler.
+      ©️ <span id="year"></span> OneHub. Built to make your digital life simpler.
     </span>
   </footer>
 
