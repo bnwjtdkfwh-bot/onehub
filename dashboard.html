@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | OneHub</title>
+  <meta name="theme-color" content="#090d18">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 25px;
+      min-height: 100vh;
+      background: #090d18;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .logo {
+      font-size: 29px;
+      font-weight: 800;
+      color: #70a5ff;
+    }
+
+    .card {
+      background: #121a2b;
+      border: 1px solid #26334c;
+      border-radius: 18px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    h1 { font-size: 28px; }
+    h2 { font-size: 19px; }
+
+    .muted { color: #9ba9c2; }
+
+    .email {
+      color: #70a5ff;
+      overflow-wrap: anywhere;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 19px;
+      border: 0;
+      border-radius: 9px;
+      background: #3978ee;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .logout { background: #b83d4c; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+    }
+
+    .feature {
+      padding: 20px;
+      border-radius: 13px;
+      background: #1b2940;
+    }
+
+    #status {
+      color: #a9c8ff;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <div class="logo">OneHub</div>
+      <a href="index.html" class="button">Visit Website</a>
+    </header>
+
+    <section class="card">
+      <p class="muted">PERSONAL DASHBOARD</p>
+      <h1>Welcome to OneHub!</h1>
+      <p class="muted">Manage your OneHub account in one place.</p>
+      <h2>Account Email</h2>
+      <p class="email" id="userEmail">Checking account...</p>
+      <button class="button logout" id="logoutBtn">Logout</button>
+      <p id="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>My OneHub</h2>
+
+      <div class="features">
+        <div class="feature">
+          <h2>❤️ Favourites</h2>
+          <p class="muted">Your saved apps will appear here.</p>
+        </div>
+
+        <div class="feature">
+          <h2>🕘 Recently Opened</h2>
+          <p class="muted">Your recently opened apps will appear here.</p>
+        </div>
+
+        <div class="feature">
+          <h2>👤 My Profile</h2>
+          <p class="muted">Your account information.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    async function checkLogin() {
+      const { data, error } = await client.auth.getSession();
+
+      if (error || !data.session) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      document.getElementById("userEmail").textContent =
+        data.session.user.email || "Signed in";
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const button = document.getElementById("logoutBtn");
+      button.disabled = true;
+
+      const { error } = await client.auth.signOut();
+
+      if (error) {
+        document.getElementById("status").textContent = error.message;
+        button.disabled = false;
+      } else {
+        window.location.replace("login.html");
+      }
+    });
+
+    checkLogin();
+  </script>
+</body>
+</html>
