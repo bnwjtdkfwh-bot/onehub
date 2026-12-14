@@ -82,6 +82,7 @@
     .secondary { background: #34435d; }
     .danger { background: #c64252; }
     .approve { background: #188b58; }
+    .resolved { background: #188b58; }
     .small { padding: 8px 12px; }
 
     .actions {
@@ -217,7 +218,7 @@
       <button id="logoutButton" class="secondary">Log Out</button>
     </header>
 
-    <!-- SUBMISSIONS MANAGER -->
+    <!-- APP SUBMISSIONS -->
     <section class="panel">
       <div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
         <div>
@@ -237,6 +238,29 @@
 
       <div id="submissionList" class="app-list" style="margin-top:18px">
         <p class="muted">Loading submissions...</p>
+      </div>
+    </section>
+
+    <!-- ISSUE REPORTS -->
+    <section class="panel">
+      <div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
+        <div>
+          <h2>Issue Reports</h2>
+          <p class="subtitle">
+            Review website issues reported by visitors.
+            Pending: <strong id="issuePendingCount">0</strong>
+          </p>
+        </div>
+        <button id="refreshIssues" class="secondary">
+          Refresh
+        </button>
+      </div>
+
+      <input id="issueSearch" type="search"
+        placeholder="Search issue reports...">
+
+      <div id="issueList" class="app-list" style="margin-top:18px">
+        <p class="muted">Loading issue reports...</p>
       </div>
     </section>
 
@@ -353,12 +377,15 @@
   const appForm = document.getElementById("appForm");
   const appList = document.getElementById("appList");
   const submissionList = document.getElementById("submissionList");
+  const issueList = document.getElementById("issueList");
 
   let editingId = null;
   let allApps = [];
   let allSubmissions = [];
+  let allIssues = [];
   let currentUser = null;
   let processingSubmissions = new Set();
+  let processingIssues = new Set();
 
   function showStatus(message, type = "") {
     statusBox.textContent = message;
@@ -425,7 +452,8 @@
 
     await Promise.all([
       loadApps(),
-      loadSubmissions()
+      loadSubmissions(),
+      loadIssues()
     ]);
 
     return true;
@@ -533,7 +561,7 @@
   document.getElementById("listSearch")
     .addEventListener("input", renderApps);
 
-  // LOAD SUBMISSIONS
+  // LOAD APP SUBMISSIONS
   async function loadSubmissions() {
     submissionList.textContent = "Loading submissions...";
 
@@ -609,7 +637,7 @@
         link.href = item.website_url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = "Visit submitted website ↗";
+        link.textContent = "Visit submitted website ↗️";
         details.appendChild(link);
       }
 
@@ -648,7 +676,7 @@
   document.getElementById("refreshSubmissions")
     .addEventListener("click", loadSubmissions);
 
-  // APPROVE SUBMISSION
+  // APPROVE APP SUBMISSION
   async function approveSubmission(id) {
     if (!currentUser || processingSubmissions.has(id)) return;
 
@@ -744,7 +772,7 @@
     }
   }
 
-  // REJECT SUBMISSION
+  // REJECT APP SUBMISSION
   async function rejectSubmission(id) {
     if (!currentUser || processingSubmissions.has(id)) return;
 
@@ -788,6 +816,182 @@
       renderSubmissions();
     }
   }
+
+  // LOAD ISSUE REPORTS
+  async function loadIssues() {
+    issueList.textContent = "Loading issue reports...";
+
+    const { data, error } = await supabaseClient
+      .from("issue_reports")
+      .select("*")
+      .order("submitted_at", { ascending: false });
+
+    if (error) {
+      issueList.textContent = "Could not load issue reports.";
+      showStatus("Issue reports loading error: " + error.message, "error");
+      return;
+    }
+
+    allIssues = data || [];
+
+    document.getElementById("issuePendingCount").textContent =
+      allIssues.filter(item => item.status === "pending").length;
+
+    renderIssues();
+  }
+
+  // DISPLAY ISSUE REPORTS
+  function renderIssues() {
+    const search = document.getElementById("issueSearch")
+      .value.trim().toLowerCase();
+
+    const filtered = allIssues.filter(item =>
+      (item.issue_type || "").toLowerCase().includes(search) ||
+      (item.description || "").toLowerCase().includes(search) ||
+      (item.status || "").toLowerCase().includes(search) ||
+      (item.page_url || "").toLowerCase().includes(search)
+    );
+
+    issueList.replaceChildren();
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "No issue reports found.";
+      issueList.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "app-item";
+
+      const details = document.createElement("div");
+      details.style.flex = "1";
+      details.style.minWidth = "220px";
+
+      const name = document.createElement("div");
+      name.className = "app-name";
+      name.textContent = item.issue_type || "Unspecified issue";
+
+      const meta = document.createElement("div");
+      meta.className = "app-meta";
+      meta.textContent =
+        "Reported: " +
+        (item.submitted_at
+          ? new Date(item.submitted_at).toLocaleString()
+          : "Date unavailable");
+
+      const description = document.createElement("p");
+      description.className = "submission-description";
+      description.textContent = item.description || "No description provided.";
+
+      const status = document.createElement("span");
+      status.className = "status-label";
+      status.textContent = item.status || "unknown";
+
+      details.append(name, meta, description, status);
+
+      if (item.page_url && safeWebsiteUrl(item.page_url)) {
+        const link = document.createElement("a");
+        link.className = "submission-link";
+        link.href = item.page_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open affected page ↗️";
+        details.appendChild(link);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "app-actions";
+
+      if (item.status === "pending") {
+        const resolveButton = document.createElement("button");
+        resolveButton.className = "small resolved";
+        resolveButton.textContent = "Resolve";
+        resolveButton.disabled = processingIssues.has(item.id);
+        resolveButton.addEventListener("click", () =>
+          updateIssueStatus(item.id, "resolved")
+        );
+
+        const rejectButton = document.createElement("button");
+        rejectButton.className = "small danger";
+        rejectButton.textContent = "Reject";
+        rejectButton.disabled = processingIssues.has(item.id);
+        rejectButton.addEventListener("click", () =>
+          updateIssueStatus(item.id, "rejected")
+        );
+
+        actions.append(resolveButton, rejectButton);
+      }
+
+      card.append(details);
+
+      if (actions.children.length) {
+        card.appendChild(actions);
+      }
+
+      issueList.appendChild(card);
+    });
+  }
+
+  // UPDATE ISSUE STATUS
+  async function updateIssueStatus(id, newStatus) {
+    if (!currentUser || processingIssues.has(id)) return;
+
+    const issue = allIssues.find(item => item.id === id);
+
+    if (!issue || issue.status !== "pending") return;
+
+    const actionName = newStatus === "resolved" ? "resolve" : "reject";
+
+    const confirmed = confirm(
+      "Are you sure you want to " + actionName + " this issue report?"
+    );
+
+    if (!confirmed) return;
+
+    processingIssues.add(id);
+    renderIssues();
+    showStatus("Updating issue report...");
+
+    try {
+      const { data, error } = await supabaseClient
+        .from("issue_reports")
+        .update({ status: newStatus })
+        .eq("id", id)
+        .eq("status", "pending")
+        .select("id");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error("The report was not updated. Please refresh and try again.");
+      }
+
+      showStatus(
+        "Issue report marked as " + newStatus + ".",
+        "success"
+      );
+
+      await loadIssues();
+
+    } catch (error) {
+      console.error(error);
+      showStatus("Issue update failed: " + error.message, "error");
+      await loadIssues();
+
+    } finally {
+      processingIssues.delete(id);
+      renderIssues();
+    }
+  }
+
+  document.getElementById("issueSearch")
+    .addEventListener("input", renderIssues);
+
+  document.getElementById("refreshIssues")
+    .addEventListener("click", loadIssues);
 
   // RESET APP FORM
   function resetForm() {
