@@ -815,18 +815,13 @@
         status.textContent = "Submitting your feedback...";
 
         try {
-          const user = await getAnonymousUser();
+          await getAnonymousUser();
           const reviewText = message.value.trim();
 
-          const { error } = await supabaseClient
-            .from("feedback")
-            .upsert({
-              user_id: user.id,
-              rating: selectedRating,
-              review: reviewText || null
-            }, {
-              onConflict: "user_id"
-            });
+          const { error } = await supabaseClient.rpc("submit_feedback", {
+            p_rating: selectedRating,
+            p_review: reviewText
+          });
 
           if (error) throw error;
 
