@@ -81,8 +81,7 @@
 
     .secondary { background: #34435d; }
     .danger { background: #c64252; }
-    .approve { background: #188b58; }
-    .resolved { background: #188b58; }
+    .approve, .resolved { background: #188b58; }
     .small { padding: 8px 12px; }
 
     .actions {
@@ -196,6 +195,7 @@
       font-size: 28px;
     }
 
+    /* FEEDBACK */
     .review-card {
       padding: 14px;
       background: #0b1322;
@@ -213,6 +213,13 @@
       color: #dce4f2;
       line-height: 1.5;
       overflow-wrap: anywhere;
+    }
+
+    .review-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
     }
 
     a { color: #aaa4ff; }
@@ -265,12 +272,12 @@
       <button id="logoutButton" class="secondary">Log Out</button>
     </header>
 
-    <!-- ANALYTICS DASHBOARD -->
+    <!-- ANALYTICS -->
     <section class="panel">
       <div class="header" style="padding:0;background:none;border:0;margin-bottom:18px">
         <div>
           <h2>OneHub Analytics</h2>
-          <p class="subtitle">Live statistics from your database</p>
+          <p class="subtitle">Database statistics</p>
         </div>
         <button id="refreshAnalytics" class="secondary">Refresh</button>
       </div>
@@ -307,7 +314,10 @@
         </div>
       </div>
 
-      <h3 style="margin-top:25px">Latest Feedback</h3>
+      <h3 style="margin-top:25px">Feedback Management</h3>
+      <p class="subtitle">
+        Hide or show public feedback, or permanently delete a review.
+      </p>
 
       <div id="recentFeedback" class="app-list">
         <p class="muted">Loading feedback...</p>
@@ -478,6 +488,7 @@
   let currentUser = null;
   let processingSubmissions = new Set();
   let processingIssues = new Set();
+  let processingFeedback = new Set();
 
   function showStatus(message, type = "") {
     statusBox.textContent = message;
@@ -485,9 +496,7 @@
   }
 
   function makeId(name) {
-    return name
-      .toLowerCase()
-      .trim()
+    return name.toLowerCase().trim()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "")
       .slice(0, 70);
@@ -503,14 +512,8 @@
   }
 
   function getInitials(name) {
-    return name
-      .trim()
-      .split(/\s+/)
-      .slice(0, 4)
-      .map(word => word[0])
-      .join("")
-      .toUpperCase()
-      .slice(0, 4);
+    return name.trim().split(/\s+/).slice(0, 4)
+      .map(word => word[0]).join("").toUpperCase().slice(0, 4);
   }
 
   // VERIFY ADMIN
@@ -630,9 +633,9 @@
 
         supabaseClient
           .from("feedback")
-          .select("rating, review, created_at")
+          .select("id, rating, review, created_at, is_visible")
           .order("created_at", { ascending: false })
-          .limit(5)
+          .limit(50)
       ]);
 
       const results = [
@@ -645,13 +648,9 @@
       ];
 
       const failed = results.find(result => result.error);
-
-      if (failed) {
-        throw failed.error;
-      }
+      if (failed) throw failed.error;
 
       const ratings = feedbackResult.data || [];
-
       const totalFeedback = ratings.length;
 
       const averageRating = totalFeedback
@@ -693,6 +692,7 @@
     }
   }
 
+  // DISPLAY FEEDBACK
   function renderRecentFeedback(reviews) {
     const container = document.getElementById("recentFeedback");
     container.replaceChildren();
@@ -709,11 +709,11 @@
       const card = document.createElement("div");
       card.className = "review-card";
 
+      const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
+
       const stars = document.createElement("div");
       stars.className = "review-stars";
-      stars.textContent =
-        "★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0))) +
-        "☆".repeat(5 - Math.max(0, Math.min(5, Number(review.rating) || 0)));
+      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
 
       const date = document.createElement("div");
       date.className = "app-meta";
@@ -721,22 +721,115 @@
         ? new Date(review.created_at).toLocaleString()
         : "Date unavailable";
 
-      card.append(stars, date);
+      const visibility = document.createElement("span");
+      visibility.className = "status-label";
+      visibility.textContent = review.is_visible ? "Visible" : "Hidden";
 
-      if (review.review && review.review.trim()) {
-        const text = document.createElement("p");
-        text.className = "review-text";
-        text.textContent = review.review;
-        card.appendChild(text);
-      } else {
-        const text = document.createElement("p");
-        text.className = "muted";
-        text.textContent = "Rating only — no written review.";
-        card.appendChild(text);
-      }
+      const text = document.createElement("p");
+      text.className = "review-text";
+      text.textContent = review.review && review.review.trim()
+        ? review.review
+        : "Rating only — no written review.";
 
+      const actions = document.createElement("div");
+      actions.className = "review-actions";
+
+      const busy = processingFeedback.has(review.id);
+
+      const toggleButton = document.createElement("button");
+      toggleButton.className = "small secondary";
+      toggleButton.textContent = review.is_visible ? "Hide" : "Show";
+      toggleButton.disabled = busy;
+      toggleButton.addEventListener("click", () =>
+        updateFeedbackVisibility(review.id, !review.is_visible)
+      );
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "small danger";
+      deleteButton.textContent = "Delete";
+      deleteButton.disabled = busy;
+      deleteButton.addEventListener("click", () =>
+        deleteFeedback(review.id)
+      );
+
+      actions.append(toggleButton, deleteButton);
+      card.append(stars, date, visibility, text, actions);
       container.appendChild(card);
     });
+  }
+
+  // HIDE / SHOW FEEDBACK
+  async function updateFeedbackVisibility(id, visible) {
+    if (!currentUser || processingFeedback.has(id)) return;
+
+    const action = visible ? "show" : "hide";
+
+    if (!confirm("Are you sure you want to " + action + " this feedback?")) {
+      return;
+    }
+
+    processingFeedback.add(id);
+    showStatus("Updating feedback visibility...");
+
+    try {
+      const { data, error } = await supabaseClient
+        .from("feedback")
+        .update({ is_visible: visible })
+        .eq("id", id)
+        .select("id, is_visible");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error("No feedback was updated. Check admin permissions.");
+      }
+
+      showStatus("Feedback is now " + (visible ? "visible." : "hidden."), "success");
+
+    } catch (error) {
+      showStatus("Feedback update failed: " + error.message, "error");
+
+    } finally {
+      processingFeedback.delete(id);
+      await loadAnalytics();
+    }
+  }
+
+  // DELETE FEEDBACK
+  async function deleteFeedback(id) {
+    if (!currentUser || processingFeedback.has(id)) return;
+
+    const confirmed = confirm(
+      "Permanently delete this feedback? This action cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    processingFeedback.add(id);
+    showStatus("Deleting feedback...");
+
+    try {
+      const { data, error } = await supabaseClient
+        .from("feedback")
+        .delete()
+        .eq("id", id)
+        .select("id");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error("No feedback was deleted. Check admin permissions.");
+      }
+
+      showStatus("Feedback deleted successfully.", "success");
+
+    } catch (error) {
+      showStatus("Feedback deletion failed: " + error.message, "error");
+
+    } finally {
+      processingFeedback.delete(id);
+      await loadAnalytics();
+    }
   }
 
   document.getElementById("refreshAnalytics")
@@ -921,9 +1014,7 @@
 
       card.append(details);
 
-      if (actions.children.length) {
-        card.appendChild(actions);
-      }
+      if (actions.children.length) card.appendChild(actions);
 
       submissionList.appendChild(card);
     });
@@ -943,7 +1034,6 @@
     if (!currentUser || processingSubmissions.has(id)) return;
 
     const submission = allSubmissions.find(item => item.id === id);
-
     if (!submission || submission.status !== "pending") return;
 
     const appId = makeId(submission.app_name);
@@ -954,24 +1044,18 @@
     }
 
     if (!safeWebsiteUrl(submission.website_url)) {
-      showStatus("The submitted website URL is invalid. Reject this submission or investigate it manually.", "error");
+      showStatus("The submitted website URL is invalid. Investigate it manually.", "error");
       return;
     }
 
     if (allApps.some(app => app.id === appId)) {
-      showStatus(
-        "An app with this ID already exists. Review the existing app before handling this submission.",
-        "error"
-      );
+      showStatus("An app with this ID already exists. Review the existing app first.", "error");
       return;
     }
 
-    const confirmed = confirm(
-      'Approve "' + submission.app_name +
-      '" and add it to the public OneHub directory?'
-    );
-
-    if (!confirmed) return;
+    if (!confirm('Approve "' + submission.app_name + '" and add it to OneHub?')) {
+      return;
+    }
 
     processingSubmissions.add(id);
     renderSubmissions();
@@ -1004,20 +1088,14 @@
         .select("id");
 
       if (updateError || !updated || updated.length === 0) {
-        showStatus(
-          "The app was added, but the submission status could not be updated. Check both tables before retrying.",
-          "error"
-        );
+        showStatus("App added, but submission status could not be updated. Check both tables.", "error");
         await loadApps();
         await loadSubmissions();
         await loadAnalytics();
         return;
       }
 
-      showStatus(
-        submission.app_name + " has been added to the apps database and approved.",
-        "success"
-      );
+      showStatus(submission.app_name + " has been added and approved.", "success");
 
       await loadApps();
       await loadSubmissions();
@@ -1026,7 +1104,6 @@
     } catch (error) {
       console.error(error);
       showStatus("Approval failed: " + error.message, "error");
-
       await loadApps();
       await loadSubmissions();
       await loadAnalytics();
@@ -1042,14 +1119,11 @@
     if (!currentUser || processingSubmissions.has(id)) return;
 
     const submission = allSubmissions.find(item => item.id === id);
-
     if (!submission || submission.status !== "pending") return;
 
-    const confirmed = confirm(
-      'Reject the submission for "' + submission.app_name + '"?'
-    );
-
-    if (!confirmed) return;
+    if (!confirm('Reject the submission for "' + submission.app_name + '"?')) {
+      return;
+    }
 
     processingSubmissions.add(id);
     renderSubmissions();
@@ -1064,7 +1138,6 @@
         .select("id");
 
       if (error) throw error;
-
       if (!data || data.length === 0) {
         throw new Error("Submission was not updated. Refresh and try again.");
       }
@@ -1143,8 +1216,7 @@
 
       const meta = document.createElement("div");
       meta.className = "app-meta";
-      meta.textContent =
-        "Reported: " +
+      meta.textContent = "Reported: " +
         (item.submitted_at
           ? new Date(item.submitted_at).toLocaleString()
           : "Date unavailable");
@@ -1193,11 +1265,7 @@
       }
 
       card.append(details);
-
-      if (actions.children.length) {
-        card.appendChild(actions);
-      }
-
+      if (actions.children.length) card.appendChild(actions);
       issueList.appendChild(card);
     });
   }
@@ -1207,16 +1275,13 @@
     if (!currentUser || processingIssues.has(id)) return;
 
     const issue = allIssues.find(item => item.id === id);
-
     if (!issue || issue.status !== "pending") return;
 
     const actionName = newStatus === "resolved" ? "resolve" : "reject";
 
-    const confirmed = confirm(
-      "Are you sure you want to " + actionName + " this issue report?"
-    );
-
-    if (!confirmed) return;
+    if (!confirm("Are you sure you want to " + actionName + " this issue report?")) {
+      return;
+    }
 
     processingIssues.add(id);
     renderIssues();
@@ -1231,21 +1296,15 @@
         .select("id");
 
       if (error) throw error;
-
       if (!data || data.length === 0) {
-        throw new Error("The report was not updated. Please refresh and try again.");
+        throw new Error("The report was not updated. Refresh and try again.");
       }
 
-      showStatus(
-        "Issue report marked as " + newStatus + ".",
-        "success"
-      );
-
+      showStatus("Issue report marked as " + newStatus + ".", "success");
       await loadIssues();
       await loadAnalytics();
 
     } catch (error) {
-      console.error(error);
       showStatus("Issue update failed: " + error.message, "error");
       await loadIssues();
       await loadAnalytics();
@@ -1299,11 +1358,7 @@
     document.getElementById("appAlternatives").value =
       (app.alternatives || []).join(", ");
 
-    document.getElementById("appForm").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
+    appForm.scrollIntoView({ behavior: "smooth", block: "start" });
     showStatus("Editing " + app.name, "success");
   }
 
@@ -1328,9 +1383,7 @@
     const tags = document.getElementById("appTags").value.trim();
 
     const alternatives = document.getElementById("appAlternatives")
-      .value.split(",")
-      .map(value => value.trim())
-      .filter(Boolean);
+      .value.split(",").map(value => value.trim()).filter(Boolean);
 
     if (!name || !category || !url || !description || !initials) {
       showStatus("Please complete all required fields.", "error");
@@ -1408,12 +1461,10 @@
     const app = allApps.find(item => item.id === id);
     if (!app) return;
 
-    const confirmed = confirm(
+    if (!confirm(
       'Are you sure you want to delete "' + app.name +
       '" from OneHub? This action cannot be undone.'
-    );
-
-    if (!confirmed) return;
+    )) return;
 
     showStatus("Deleting " + app.name + "...");
 
