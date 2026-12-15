@@ -4,197 +4,255 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Promote your app or business on OneHub. Explore sponsored listings, featured placements and advertising opportunities.">
+  <meta name="theme-color" content="#080d19">
   <title>Advertise With Us | OneHub</title>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin:0; padding:0; box-sizing:border-box; }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #080d19;
-      color: #f4f6ff;
-      line-height: 1.6;
+      font-family:Arial,sans-serif;
+      background:#080d19;
+      color:#f4f6ff;
+      line-height:1.6;
     }
 
     header {
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #202a3d;
+      padding:22px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #202a3d;
     }
 
     .logo {
-      font-size: 27px;
-      font-weight: 800;
-      color: #ffffff;
-      text-decoration: none;
+      font-size:27px;
+      font-weight:800;
+      color:white;
+      text-decoration:none;
     }
 
-    .logo span {
-      color: #6c8cff;
-    }
-
-    .back {
-      color: #b8c5e5;
-      text-decoration: none;
-    }
+    .logo span { color:#6c8cff; }
+    .back { color:#b8c5e5; text-decoration:none; }
 
     .hero {
-      text-align: center;
-      padding: 90px 20px 65px;
-      background: radial-gradient(circle at top, #1d2e59, #080d19 65%);
+      text-align:center;
+      padding:90px 20px 65px;
+      background:radial-gradient(circle at top,#1d2e59,#080d19 65%);
     }
 
     .tag {
-      display: inline-block;
-      padding: 7px 16px;
-      border: 1px solid #526de0;
-      border-radius: 30px;
-      color: #9eb3ff;
-      font-size: 13px;
-      margin-bottom: 22px;
+      display:inline-block;
+      padding:7px 16px;
+      border:1px solid #526de0;
+      border-radius:30px;
+      color:#9eb3ff;
+      font-size:13px;
+      margin-bottom:22px;
     }
 
     h1 {
-      font-size: clamp(36px, 6vw, 58px);
-      line-height: 1.15;
-      margin-bottom: 20px;
+      font-size:clamp(36px,6vw,58px);
+      line-height:1.15;
+      margin-bottom:20px;
     }
 
-    h1 span {
-      color: #7895ff;
-    }
+    h1 span { color:#7895ff; }
 
     .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: #aebbd3;
-      font-size: 17px;
+      max-width:650px;
+      margin:auto;
+      color:#aebbd3;
+      font-size:17px;
     }
 
     .section {
-      max-width: 1100px;
-      margin: auto;
-      padding: 65px 22px;
+      max-width:1100px;
+      margin:auto;
+      padding:65px 22px;
     }
 
     .section-heading {
-      text-align: center;
-      margin-bottom: 35px;
+      text-align:center;
+      margin-bottom:35px;
     }
 
     .section-heading h2 {
-      font-size: 32px;
-      margin-bottom: 10px;
+      font-size:32px;
+      margin-bottom:10px;
     }
 
-    .section-heading p {
-      color: #9caac5;
-    }
+    .section-heading p { color:#9caac5; }
 
     .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 20px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:20px;
     }
 
     .card {
-      background: #111b2e;
-      border: 1px solid #263653;
-      border-radius: 17px;
-      padding: 28px;
-      transition: 0.25s;
+      background:#111b2e;
+      border:1px solid #263653;
+      border-radius:17px;
+      padding:28px;
+      transition:.25s;
     }
 
     .card:hover {
-      transform: translateY(-5px);
-      border-color: #718cff;
+      transform:translateY(-5px);
+      border-color:#718cff;
     }
 
-    .emoji {
-      font-size: 34px;
-      margin-bottom: 17px;
-    }
-
-    .card h3 {
-      margin-bottom: 10px;
-      font-size: 20px;
-    }
-
-    .card p {
-      color: #aab7d0;
-      font-size: 14px;
-    }
+    .emoji { font-size:34px; margin-bottom:17px; }
+    .card h3 { margin-bottom:10px; font-size:20px; }
+    .card p { color:#aab7d0; font-size:14px; }
 
     .process {
-      background: #10192a;
-      border-radius: 20px;
-      padding: 35px;
-      border: 1px solid #263653;
+      background:#10192a;
+      border-radius:20px;
+      padding:35px;
+      border:1px solid #263653;
     }
 
-    .process ul {
-      padding-left: 22px;
-      color: #c1cce0;
-    }
-
-    .process li {
-      margin: 12px 0;
-    }
+    .process ul { padding-left:22px; color:#c1cce0; }
+    .process li { margin:12px 0; }
 
     .cta {
-      text-align: center;
-      background: linear-gradient(135deg, #182b55, #111b2e);
-      border: 1px solid #344b80;
-      border-radius: 22px;
-      padding: 45px 20px;
+      text-align:center;
+      background:linear-gradient(135deg,#182b55,#111b2e);
+      border:1px solid #344b80;
+      border-radius:22px;
+      padding:45px 20px;
     }
 
     .cta p {
-      color: #b6c4e1;
-      margin: 12px auto 22px;
-      max-width: 550px;
+      color:#b6c4e1;
+      margin:12px auto 22px;
+      max-width:550px;
     }
 
     .status {
-      display: inline-block;
-      background: #263653;
-      color: #c9d5ff;
-      padding: 10px 18px;
-      border-radius: 30px;
-      font-size: 13px;
+      display:inline-block;
+      background:#263653;
+      color:#c9d5ff;
+      padding:10px 18px;
+      border-radius:30px;
+      font-size:13px;
+    }
+
+    /* Business enquiry form */
+
+    .enquiry-box {
+      max-width:720px;
+      margin:auto;
+      padding:32px;
+      background:#111b2e;
+      border:1px solid #263653;
+      border-radius:20px;
+    }
+
+    .enquiry-box h2 {
+      font-size:28px;
+      margin-bottom:8px;
+      text-align:center;
+    }
+
+    .enquiry-intro {
+      text-align:center;
+      color:#9caac5;
+      margin-bottom:28px;
+      font-size:14px;
+    }
+
+    .form-group { margin-bottom:19px; }
+
+    .form-group label {
+      display:block;
+      margin-bottom:8px;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width:100%;
+      padding:14px 15px;
+      border:1px solid #30415f;
+      border-radius:10px;
+      background:#0b1425;
+      color:#f4f6ff;
+      font:inherit;
+      outline:none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color:#7895ff;
+    }
+
+    .form-group textarea {
+      min-height:125px;
+      resize:vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color:#78869f;
+    }
+
+    .submit-btn {
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(135deg,#667eff,#8a63f7);
+      color:white;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .submit-btn:hover { opacity:.9; }
+    .submit-btn:disabled { opacity:.5; cursor:not-allowed; }
+
+    .form-status {
+      text-align:center;
+      margin-top:16px;
+      font-size:14px;
+      color:#b8c5e5;
+      overflow-wrap:anywhere;
+    }
+
+    .form-note {
+      color:#8290aa;
+      font-size:12px;
+      margin-top:15px;
+      text-align:center;
     }
 
     footer {
-      text-align: center;
-      padding: 28px 15px;
-      border-top: 1px solid #202a3d;
-      color: #8593ad;
-      font-size: 13px;
+      text-align:center;
+      padding:28px 15px;
+      border-top:1px solid #202a3d;
+      color:#8593ad;
+      font-size:13px;
     }
 
     footer a {
-      color: #9eb3ff;
-      text-decoration: none;
+      color:#9eb3ff;
+      text-decoration:none;
     }
 
-    @media (max-width: 600px) {
-      header {
-        padding: 18px 5%;
-      }
-
-      .hero {
-        padding: 65px 18px;
-      }
-
-      .section {
-        padding: 45px 18px;
-      }
+    @media(max-width:600px) {
+      header { padding:18px 5%; }
+      .hero { padding:65px 18px; }
+      .section { padding:45px 18px; }
+      .enquiry-box { padding:23px 18px; }
+      .section-heading h2 { font-size:27px; }
+      .back { font-size:13px; }
     }
   </style>
 </head>
@@ -222,59 +280,127 @@
     </div>
 
     <div class="cards">
-
       <div class="card">
         <div class="emoji">🚀</div>
         <h3>Featured Apps</h3>
-        <p>
-          Give your app a featured placement on the OneHub
-          platform for additional visibility.
-        </p>
+        <p>Give your app a featured placement on the OneHub platform for additional visibility.</p>
       </div>
 
       <div class="card">
         <div class="emoji">⭐</div>
         <h3>Sponsored Listings</h3>
-        <p>
-          Showcase your product through clearly labelled
-          sponsored listings.
-        </p>
+        <p>Showcase your product through clearly labelled sponsored listings.</p>
       </div>
 
       <div class="card">
         <div class="emoji">📢</div>
         <h3>Advertising</h3>
-        <p>
-          Explore advertising opportunities to introduce
-          your brand to OneHub visitors.
-        </p>
+        <p>Explore advertising opportunities to introduce your brand to OneHub visitors.</p>
       </div>
 
       <div class="card">
         <div class="emoji">🤝</div>
         <h3>Partnerships</h3>
-        <p>
-          Explore potential promotional and affiliate
-          partnerships with OneHub.
-        </p>
+        <p>Explore potential promotional and affiliate partnerships with OneHub.</p>
       </div>
-
     </div>
   </section>
 
   <section class="section">
     <div class="section-heading">
       <h2>How It Works</h2>
-      <p>A simple process for future advertising partners.</p>
+      <p>A simple process for potential advertising partners.</p>
     </div>
 
     <div class="process">
       <ul>
         <li>Share your app or business details.</li>
-        <li>Choose a suitable promotional opportunity.</li>
+        <li>Tell us which promotional opportunity interests you.</li>
         <li>Our team reviews your proposal.</li>
-        <li>Approved promotions are displayed with clear labels.</li>
+        <li>Any agreed promotion will be clearly labelled.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="business-enquiry">
+    <div class="enquiry-box">
+      <h2>Business Enquiry</h2>
+      <p class="enquiry-intro">
+        Interested in promoting your app, product or business?
+        Send us your details.
+      </p>
+
+      <form id="businessEnquiryForm">
+
+        <div class="form-group">
+          <label for="businessName">Business / Company Name *</label>
+          <input
+            type="text"
+            id="businessName"
+            maxlength="120"
+            placeholder="Enter your business name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="contactName">Contact Person *</label>
+          <input
+            type="text"
+            id="contactName"
+            maxlength="120"
+            placeholder="Enter contact person's name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="businessEmail">Email Address *</label>
+          <input
+            type="email"
+            id="businessEmail"
+            maxlength="254"
+            placeholder="Enter your email address"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="enquiryType">Interested In *</label>
+          <select id="enquiryType" required>
+            <option value="">Select an option</option>
+            <option value="Featured Apps">Featured Apps</option>
+            <option value="Sponsored Listings">Sponsored Listings</option>
+            <option value="Advertising">Advertising</option>
+            <option value="Affiliate Partnership">Affiliate Partnership</option>
+            <option value="Other Partnership">Other Partnership</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="businessMessage">Your Message *</label>
+          <textarea
+            id="businessMessage"
+            minlength="10"
+            maxlength="2000"
+            placeholder="Tell us about your business and proposal..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="enquirySubmit">
+          Submit Business Enquiry →
+        </button>
+
+        <p class="form-status" id="enquiryStatus" role="status" aria-live="polite"></p>
+
+        <p class="form-note">
+          Your information will be used to review and respond to your enquiry.
+          Please do not include passwords, OTPs or sensitive personal information.
+          Submission does not guarantee advertising approval or placement.
+        </p>
+
+      </form>
     </div>
   </section>
 
@@ -282,10 +408,12 @@
     <div class="cta">
       <h2>Ready to Grow With OneHub?</h2>
       <p>
-        We are preparing our advertising and partnership
-        programme. Business enquiry options will be announced soon.
+        Send us your proposal using the business enquiry form.
+        We will review your submission.
       </p>
-      <span class="status">Business Enquiries — Coming Soon</span>
+      <a href="#business-enquiry" class="status" style="text-decoration:none;">
+        Send an Enquiry ↑
+      </a>
     </div>
   </section>
 
@@ -296,6 +424,65 @@
     <a href="privacy.html">Privacy Policy</a> ·
     <a href="terms.html">Terms</a>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
+    const form = document.getElementById("businessEnquiryForm");
+    const submitButton = document.getElementById("enquirySubmit");
+    const statusMessage = document.getElementById("enquiryStatus");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      if (!window.supabase) {
+        statusMessage.textContent =
+          "Connection unavailable. Please refresh and try again.";
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+      statusMessage.textContent = "Please wait while we submit your enquiry.";
+
+      try {
+        const client = window.supabase.createClient(
+          SUPABASE_URL,
+          SUPABASE_PUBLISHABLE_KEY
+        );
+
+        const enquiry = {
+          business_name: document.getElementById("businessName").value.trim(),
+          contact_name: document.getElementById("contactName").value.trim(),
+          email: document.getElementById("businessEmail").value.trim(),
+          enquiry_type: document.getElementById("enquiryType").value,
+          message: document.getElementById("businessMessage").value.trim(),
+          status: "pending"
+        };
+
+        const { error } = await client
+          .from("business_enquiries")
+          .insert([enquiry]);
+
+        if (error) throw error;
+
+        form.reset();
+        statusMessage.textContent =
+          "Thank you! Your business enquiry has been submitted successfully.";
+
+      } catch (error) {
+        console.error("Business enquiry error:", error);
+        statusMessage.textContent =
+          "Sorry, your enquiry could not be submitted. Please try again later.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Business Enquiry →";
+      }
+    });
+  </script>
 
 </body>
 </html>
