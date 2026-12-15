@@ -40,6 +40,7 @@
 
     h1 { margin: 0 0 7px; }
     h2 { margin-top: 0; }
+
     .subtitle, .muted { color: #aab5c8; }
 
     label {
@@ -366,6 +367,29 @@
       </div>
     </section>
 
+    <!-- BUSINESS ENQUIRIES -->
+    <section class="panel">
+      <div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
+        <div>
+          <h2>Business Enquiries</h2>
+          <p class="subtitle">
+            Manage advertising and partnership enquiries.
+            Pending: <strong id="businessPendingCount">0</strong>
+          </p>
+        </div>
+        <button id="refreshBusinessEnquiries" class="secondary">
+          Refresh
+        </button>
+      </div>
+
+      <input id="businessSearch" type="search"
+        placeholder="Search business enquiries...">
+
+      <div id="businessList" class="app-list" style="margin-top:18px">
+        <p class="muted">Loading business enquiries...</p>
+      </div>
+    </section>
+
     <!-- ADD / EDIT APP -->
     <div class="panel">
       <h2 id="formTitle">Add a New App</h2>
@@ -480,15 +504,19 @@
   const appList = document.getElementById("appList");
   const submissionList = document.getElementById("submissionList");
   const issueList = document.getElementById("issueList");
+  const businessList = document.getElementById("businessList");
 
   let editingId = null;
   let allApps = [];
   let allSubmissions = [];
   let allIssues = [];
+  let allBusinessEnquiries = [];
   let currentUser = null;
+
   let processingSubmissions = new Set();
   let processingIssues = new Set();
   let processingFeedback = new Set();
+  let processingBusinessEnquiries = new Set();
 
   function showStatus(message, type = "") {
     statusBox.textContent = message;
@@ -550,7 +578,8 @@
       loadApps(),
       loadSubmissions(),
       loadIssues(),
-      loadAnalytics()
+      loadAnalytics(),
+      loadBusinessEnquiries()
     ]);
 
     return true;
@@ -1323,6 +1352,173 @@
       await loadIssues();
       await loadAnalytics();
     });
+
+  // LOAD BUSINESS ENQUIRIES
+  async function loadBusinessEnquiries() {
+    businessList.textContent = "Loading business enquiries...";
+
+    const { data, error } = await supabaseClient
+      .from("business_enquiries")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      businessList.textContent = "Could not load business enquiries.";
+      showStatus("Business enquiries error: " + error.message, "error");
+      document.getElementById("businessPendingCount").textContent = "!";
+      return;
+    }
+
+    allBusinessEnquiries = data || [];
+
+    document.getElementById("businessPendingCount").textContent =
+      allBusinessEnquiries.filter(item => item.status === "pending").length;
+
+    renderBusinessEnquiries();
+  }
+
+  // DISPLAY BUSINESS ENQUIRIES
+  function renderBusinessEnquiries() {
+    const search = document.getElementById("businessSearch")
+      .value.trim().toLowerCase();
+
+    const filtered = allBusinessEnquiries.filter(item =>
+      (item.business_name || "").toLowerCase().includes(search) ||
+      (item.contact_name || "").toLowerCase().includes(search) ||
+      (item.email || "").toLowerCase().includes(search) ||
+      (item.enquiry_type || "").toLowerCase().includes(search) ||
+      (item.status || "").toLowerCase().includes(search) ||
+      (item.message || "").toLowerCase().includes(search)
+    );
+
+    businessList.replaceChildren();
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "No business enquiries found.";
+      businessList.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "review-card";
+
+      const name = document.createElement("div");
+      name.className = "app-name";
+      name.textContent = item.business_name || "Unnamed business";
+
+      const contact = document.createElement("p");
+      contact.className = "app-meta";
+      contact.textContent =
+        "Contact: " + (item.contact_name || "Not provided") +
+        " • " + (item.email || "No email");
+
+      const type = document.createElement("p");
+      type.className = "app-meta";
+      type.textContent =
+        "Enquiry type: " + (item.enquiry_type || "Not specified");
+
+      const date = document.createElement("p");
+      date.className = "app-meta";
+      date.textContent = "Received: " +
+        (item.created_at
+          ? new Date(item.created_at).toLocaleString()
+          : "Date unavailable");
+
+      const message = document.createElement("p");
+      message.className = "review-text";
+      message.textContent = item.message || "No message provided.";
+
+      const status = document.createElement("span");
+      status.className = "status-label";
+      status.textContent = item.status || "unknown";
+
+      card.append(name, contact, type, date, message, status);
+
+      const actions = document.createElement("div");
+      actions.className = "review-actions";
+
+      const select = document.createElement("select");
+      select.style.maxWidth = "180px";
+
+      ["pending", "reviewed", "closed"].forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent =
+          value.charAt(0).toUpperCase() + value.slice(1);
+        select.appendChild(option);
+      });
+
+      select.value = item.status || "pending";
+
+      const saveButton = document.createElement("button");
+      saveButton.className = "small";
+      saveButton.textContent = "Update Status";
+      saveButton.disabled =
+        processingBusinessEnquiries.has(item.id);
+
+      saveButton.addEventListener("click", () =>
+        updateBusinessEnquiryStatus(item.id, select.value)
+      );
+
+      actions.append(select, saveButton);
+      card.appendChild(actions);
+      businessList.appendChild(card);
+    });
+  }
+
+  // UPDATE BUSINESS ENQUIRY STATUS
+  async function updateBusinessEnquiryStatus(id, newStatus) {
+    if (!currentUser || processingBusinessEnquiries.has(id)) return;
+
+    if (!["pending", "reviewed", "closed"].includes(newStatus)) {
+      return;
+    }
+
+    const enquiry = allBusinessEnquiries.find(item => item.id === id);
+
+    if (!enquiry) return;
+
+    if (enquiry.status === newStatus) {
+      showStatus("This enquiry already has that status.");
+      return;
+    }
+
+    processingBusinessEnquiries.add(id);
+    renderBusinessEnquiries();
+    showStatus("Updating enquiry status...");
+
+    try {
+      const { data, error } = await supabaseClient
+        .from("business_enquiries")
+        .update({ status: newStatus })
+        .eq("id", id)
+        .select("id, status");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error("No enquiry was updated. Check admin permissions.");
+      }
+
+      showStatus("Enquiry status updated successfully.", "success");
+
+    } catch (error) {
+      showStatus("Enquiry update failed: " + error.message, "error");
+
+    } finally {
+      processingBusinessEnquiries.delete(id);
+      await loadBusinessEnquiries();
+    }
+  }
+
+  document.getElementById("businessSearch")
+    .addEventListener("input", renderBusinessEnquiries);
+
+  document.getElementById("refreshBusinessEnquiries")
+    .addEventListener("click", loadBusinessEnquiries);
 
   // RESET APP FORM
   function resetForm() {
