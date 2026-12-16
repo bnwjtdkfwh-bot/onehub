@@ -1,1 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Study Planner | OneHub</title>
 
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:18px;
+  background:#f1f5f9;
+  color:#172033;
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  max-width:850px;
+  margin:20px auto;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+a{
+  color:#4338ca;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.hero{
+  background:linear-gradient(135deg,#172554,#4338ca);
+  color:white;
+  padding:30px;
+  border-radius:20px;
+  margin-bottom:22px;
+}
+
+.hero h1{margin-top:0}
+.hero p{line-height:1.6;color:#e0e7ff}
+
+.card{
+  background:white;
+  padding:22px;
+  border-radius:16px;
+  border:1px solid #e2e8f0;
+  margin-bottom:20px;
+}
+
+input,select{
+  width:100%;
+  padding:13px;
+  margin:8px 0 14px;
+  border:1px solid #cbd5e1;
+  border-radius:9px;
+  font-size:15px;
+  background:white;
+}
+
+label{
+  font-size:14px;
+  font-weight:bold;
+}
+
+button{
+  border:0;
+  padding:12px 17px;
+  border-radius:9px;
+  background:#4338ca;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.task{
+  padding:16px;
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+
+.task.done{
+  background:#f0fdf4;
+  opacity:.75;
+}
+
+.task.done .task-title{
+  text-decoration:line-through;
+}
+
+.task-title{
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.task-info{
+  color:#64748b;
+  font-size:13px;
+  margin-top:6px;
+  line-height:1.5;
+}
+
+.task-actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.complete-btn{background:#0f766e}
+.delete-btn{background:#dc2626}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  text-align:center;
+}
+
+.stat{
+  background:#eef2ff;
+  padding:15px 5px;
+  border-radius:12px;
+}
+
+.stat strong{
+  display:block;
+  font-size:25px;
+  color:#4338ca;
+}
+
+.stat span{
+  font-size:12px;
+  color:#475569;
+}
+
+.progress-bg{
+  background:#e2e8f0;
+  height:12px;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:12px;
+}
+
+.progress-bar{
+  background:#4338ca;
+  height:100%;
+  width:0%;
+  transition:width .3s;
+}
+
+.empty{
+  color:#64748b;
+  text-align:center;
+  padding:20px;
+}
+
+@media(max-width:520px){
+  .task{align-items:flex-start;flex-direction:column}
+  .stats{gap:6px}
+  .card{padding:16px}
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<div class="topbar">
+  <a href="student-zone.html">← Student Zone</a>
+  <a href="index.html">OneHub Home</a>
+</div>
+
+<section class="hero">
+  <h1>📚 Study Planner</h1>
+  <p>Plan your studies, manage your daily tasks and track your progress.</p>
+</section>
+
+<section class="card">
+  <h2>📊 Daily Progress</h2>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="total">0</strong>
+      <span>Total Tasks</span>
+    </div>
+
+    <div class="stat">
+      <strong id="completed">0</strong>
+      <span>Completed</span>
+    </div>
+
+    <div class="stat">
+      <strong id="pending">0</strong>
+      <span>Pending</span>
+    </div>
+  </div>
+
+  <p id="progressText">0% Completed</p>
+  <div class="progress-bg">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>➕ Add Study Task</h2>
+
+  <form id="taskForm">
+
+    <label for="taskName">Task / Topic</label>
+    <input id="taskName" type="text"
+      placeholder="e.g. Mathematics Chapter 2" required>
+
+    <label for="subject">Subject</label>
+    <input id="subject" type="text"
+      placeholder="e.g. Mathematics" required>
+
+    <label for="taskDate">Study Date</label>
+    <input id="taskDate" type="date" required>
+
+    <label for="taskTime">Study Time</label>
+    <input id="taskTime" type="time" required>
+
+    <label for="priority">Priority</label>
+    <select id="priority">
+      <option value="High">High</option>
+      <option value="Medium" selected>Medium</option>
+      <option value="Low">Low</option>
+    </select>
+
+    <button type="submit">Add to Planner</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>📝 My Study Tasks</h2>
+
+  <label for="filterDate">Filter by date</label>
+  <input type="date" id="filterDate">
+
+  <button type="button" id="showAll"
+    style="background:#64748b;margin-bottom:15px">
+    Show All Tasks
+  </button>
+
+  <div id="taskList"></div>
+</section>
+
+<p style="text-align:center;color:#64748b;font-size:13px">
+  OneHub • Smart Study Tools
+</p>
+
+</main>
+
+<script>
+const form=document.getElementById("taskForm");
+const taskList=document.getElementById("taskList");
+const filterDate=document.getElementById("filterDate");
+
+let tasks=[];
+let storageKey="onehub_planner_tasks";
+
+try{
+  tasks=JSON.parse(localStorage.getItem(storageKey))||[];
+}catch{
+  tasks=[];
+}
+
+document.getElementById("taskDate").value=
+  new Date().toLocaleDateString("en-CA");
+
+function saveTasks(){
+  localStorage.setItem(storageKey,JSON.stringify(tasks));
+}
+
+function updateStats(){
+  const total=tasks.length;
+  const completed=tasks.filter(t=>t.done).length;
+  const pending=total-completed;
+  const percent=total?Math.round(completed/total*100):0;
+
+  document.getElementById("total").textContent=total;
+  document.getElementById("completed").textContent=completed;
+  document.getElementById("pending").textContent=pending;
+  document.getElementById("progressText").textContent=
+    percent+"% Completed";
+  document.getElementById("progressBar").style.width=
+    percent+"%";
+}
+
+function renderTasks(){
+  taskList.innerHTML="";
+
+  const selectedDate=filterDate.value;
+
+  const visibleTasks=tasks
+    .filter(t=>!selectedDate||t.date===selectedDate)
+    .sort((a,b)=>
+      (a.date+" "+a.time).localeCompare(b.date+" "+b.time)
+    );
+
+  if(visibleTasks.length===0){
+    taskList.innerHTML=
+      '<div class="empty">No study tasks found. Add your first task!</div>';
+  }
+
+  visibleTasks.forEach(task=>{
+    const card=document.createElement("div");
+    card.className="task"+(task.done?" done":"");
+
+    const info=document.createElement("div");
+    info.style.flex="1";
+
+    const title=document.createElement("div");
+    title.className="task-title";
+    title.textContent=task.name;
+
+    const details=document.createElement("div");
+    details.className="task-info";
+    details.textContent=
+      task.subject+" • "+task.date+" • "+task.time+
+      " • Priority: "+task.priority;
+
+    info.append(title,details);
+
+    const actions=document.createElement("div");
+    actions.className="task-actions";
+
+    const complete=document.createElement("button");
+    complete.className="complete-btn";
+    complete.textContent=task.done?"Undo":"Done";
+
+    complete.addEventListener("click",()=>{
+      task.done=!task.done;
+      saveTasks();
+      renderTasks();
+    });
+
+    const remove=document.createElement("button");
+    remove.className="delete-btn";
+    remove.textContent="Delete";
+
+    remove.addEventListener("click",()=>{
+      if(confirm("Delete this study task?")){
+        tasks=tasks.filter(t=>t.id!==task.id);
+        saveTasks();
+        renderTasks();
+      }
+    });
+
+    actions.append(complete,remove);
+    card.append(info,actions);
+    taskList.appendChild(card);
+  });
+
+  updateStats();
+}
+
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const task={
+    id:Date.now().toString(),
+    name:document.getElementById("taskName").value.trim(),
+    subject:document.getElementById("subject").value.trim(),
+    date:document.getElementById("taskDate").value,
+    time:document.getElementById("taskTime").value,
+    priority:document.getElementById("priority").value,
+    done:false
+  };
+
+  if(!task.name||!task.subject||!task.date||!task.time){
+    alert("Please fill all fields.");
+    return;
+  }
+
+  tasks.push(task);
+  saveTasks();
+  form.reset();
+
+  document.getElementById("taskDate").value=
+    new Date().toLocaleDateString("en-CA");
+
+  renderTasks();
+});
+
+filterDate.addEventListener("change",renderTasks);
+
+document.getElementById("showAll").addEventListener("click",()=>{
+  filterDate.value="";
+  renderTasks();
+});
+
+renderTasks();
+</script>
+
+</body>
+</html>
