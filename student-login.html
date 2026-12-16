@@ -7,9 +7,7 @@
   <title>Student Login | OneHub</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -24,26 +22,26 @@
 
     .login-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 460px;
       background: white;
-      padding: 32px;
+      padding: 30px;
       border-radius: 20px;
       box-shadow: 0 10px 35px rgba(0,0,0,.08);
     }
 
-    h1 {
-      margin: 0 0 8px;
-    }
+    h1 { margin: 0 0 8px; }
 
     .subtitle {
       color: #64748b;
-      margin-bottom: 25px;
+      margin-bottom: 22px;
+      line-height: 1.5;
     }
 
     label {
       display: block;
       margin: 15px 0 7px;
       font-weight: 600;
+      font-size: 14px;
     }
 
     input {
@@ -57,7 +55,7 @@
     button {
       width: 100%;
       padding: 13px;
-      margin-top: 14px;
+      margin-top: 16px;
       border: 0;
       border-radius: 9px;
       background: #4338ca;
@@ -77,6 +75,34 @@
       cursor: not-allowed;
     }
 
+    .switch-text {
+      text-align: center;
+      margin-top: 20px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .switch-text a {
+      color: #4338ca;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #475569;
+    }
+
+    .consent input {
+      width: auto;
+      margin-top: 3px;
+    }
+
     #message {
       margin-top: 18px;
       line-height: 1.5;
@@ -90,6 +116,12 @@
       color: #4338ca;
       text-decoration: none;
     }
+
+    [hidden] { display: none !important; }
+
+    @media(max-width: 480px) {
+      .login-box { padding: 23px; }
+    }
   </style>
 </head>
 
@@ -97,48 +129,101 @@
 
   <main class="login-box">
 
-    <h1>🎓 Student Login</h1>
-    <p class="subtitle">
-      Sign in to access OneHub Student Zone.
-    </p>
+    <section id="loginSection">
+      <h1>🎓 Student Login</h1>
+      <p class="subtitle">
+        Sign in to access OneHub Student Zone.
+      </p>
 
-    <form id="loginForm">
-      <label for="email">Email Address</label>
-      <input
-        id="email"
-        type="email"
-        required
-        autocomplete="email"
-        placeholder="Enter your email"
-      >
+      <form id="loginForm">
+        <label for="loginEmail">Email Address</label>
+        <input id="loginEmail" type="email"
+          required autocomplete="email"
+          placeholder="Enter your email">
 
-      <label for="password">Password</label>
-      <input
-        id="password"
-        type="password"
-        required
-        autocomplete="current-password"
-        placeholder="Enter password"
-      >
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password"
+          required autocomplete="current-password"
+          placeholder="Enter password">
 
-      <button type="submit" id="loginBtn">
-        Login
-      </button>
-    </form>
+        <button type="submit" id="loginBtn">Login</button>
+      </form>
 
-    <button class="secondary" id="signupBtn" type="button">
-      Create New Account
-    </button>
+      <p class="switch-text">
+        First time here?
+        <a id="showRegister">Create an account</a>
+      </p>
+    </section>
 
-    <button class="secondary" id="otpBtn" type="button">
-      Login with Email OTP
-    </button>
+    <section id="registerSection" hidden>
+      <h1>📝 Student Registration</h1>
+      <p class="subtitle">
+        Complete the form to create your OneHub Student account.
+      </p>
+
+      <form id="registerForm">
+
+        <label for="studentName">Student Name</label>
+        <input id="studentName" type="text"
+          required maxlength="100"
+          autocomplete="name"
+          placeholder="Enter student name">
+
+        <label for="registerEmail">Email Address</label>
+        <input id="registerEmail" type="email"
+          required autocomplete="email"
+          placeholder="Enter email address">
+
+        <label for="schoolName">School Name</label>
+        <input id="schoolName" type="text"
+          required maxlength="150"
+          placeholder="Enter school name">
+
+        <label for="parentMobile">Parent/Guardian Mobile Number</label>
+        <input id="parentMobile" type="tel"
+          required inputmode="tel"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          placeholder="Enter 10-digit mobile number">
+
+        <label for="dateOfBirth">Date of Birth</label>
+        <input id="dateOfBirth" type="date" required>
+
+        <label for="registerPassword">Create Password</label>
+        <input id="registerPassword" type="password"
+          required minlength="8"
+          autocomplete="new-password"
+          placeholder="Minimum 8 characters">
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password"
+          required minlength="8"
+          autocomplete="new-password"
+          placeholder="Enter password again">
+
+        <label class="consent">
+          <input id="guardianConsent" type="checkbox" required>
+          <span>
+            I am the parent/guardian or have their permission
+            to submit this student's information and create
+            this account.
+          </span>
+        </label>
+
+        <button type="submit" id="registerBtn">
+          Create Student Account
+        </button>
+      </form>
+
+      <p class="switch-text">
+        Already registered?
+        <a id="showLogin">Login here</a>
+      </p>
+    </section>
 
     <p id="message" role="status" aria-live="polite"></p>
 
-    <a class="back" href="index.html">
-      ← Back to OneHub
-    </a>
+    <a class="back" href="index.html">← Back to OneHub</a>
 
   </main>
 
@@ -146,8 +231,6 @@
 
     import { createClient } from
       "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-    // Supabase Project Details
 
     const SUPABASE_URL =
       "https://gxrxeuslzqfjtpgqprpf.supabase.co";
@@ -160,172 +243,199 @@
       SUPABASE_KEY
     );
 
-    const emailInput = document.getElementById("email");
-    const passwordInput = document.getElementById("password");
-    const message = document.getElementById("message");
+    const loginSection =
+      document.getElementById("loginSection");
 
-    const loginBtn = document.getElementById("loginBtn");
-    const signupBtn = document.getElementById("signupBtn");
-    const otpBtn = document.getElementById("otpBtn");
+    const registerSection =
+      document.getElementById("registerSection");
+
+    const message =
+      document.getElementById("message");
 
     function showMessage(text) {
       message.textContent = text;
     }
 
-    function getEmail() {
-      const email = emailInput.value.trim();
+    document.getElementById("showRegister")
+      .addEventListener("click", () => {
+        loginSection.hidden = true;
+        registerSection.hidden = false;
+        showMessage("");
+      });
 
-      if (!email) {
-        showMessage("Please enter your email address.");
-        return null;
-      }
+    document.getElementById("showLogin")
+      .addEventListener("click", () => {
+        registerSection.hidden = true;
+        loginSection.hidden = false;
+        showMessage("");
+      });
 
-      return email;
+    async function saveStudentProfile(user) {
+
+      const profile = user.user_metadata || {};
+
+      const { data: existing, error: checkError } =
+        await supabase
+          .from("student_profiles")
+          .select("id")
+          .eq("id", user.id)
+          .maybeSingle();
+
+      if (checkError) throw checkError;
+
+      if (existing) return;
+
+      const { error } = await supabase
+        .from("student_profiles")
+        .insert({
+          id: user.id,
+          email: user.email,
+          student_name: profile.student_name,
+          school_name: profile.school_name,
+          mobile_number: profile.mobile_number,
+          date_of_birth: profile.date_of_birth
+        });
+
+      if (error) throw error;
     }
 
-    function setLoading(button, loading, text) {
-      button.disabled = loading;
-
-      if (loading) {
-        button.dataset.originalText = button.textContent;
-        button.textContent = text;
-      } else {
-        button.textContent =
-          button.dataset.originalText || text;
-      }
-    }
-
-    // EMAIL AND PASSWORD LOGIN
+    // STUDENT LOGIN
 
     document.getElementById("loginForm")
       .addEventListener("submit", async (e) => {
 
         e.preventDefault();
 
-        const email = getEmail();
-        const password = passwordInput.value;
+        const email =
+          document.getElementById("loginEmail").value.trim();
 
-        if (!email || !password) {
-          showMessage("Please enter your email and password.");
-          return;
-        }
+        const password =
+          document.getElementById("loginPassword").value;
 
-        setLoading(loginBtn, true, "Logging in...");
+        const button =
+          document.getElementById("loginBtn");
+
+        button.disabled = true;
+        button.textContent = "Logging in...";
         showMessage("Please wait...");
 
         try {
-          const { error } =
+          const { data, error } =
             await supabase.auth.signInWithPassword({
               email,
               password
             });
 
-          if (error) {
-            showMessage(error.message);
-            return;
-          }
+          if (error) throw error;
+
+          await saveStudentProfile(data.user);
 
           window.location.href = "student-zone.html";
 
         } catch (error) {
-          showMessage("Something went wrong. Please try again.");
+          showMessage(error.message);
         } finally {
-          setLoading(loginBtn, false, "Login");
+          button.disabled = false;
+          button.textContent = "Login";
         }
 
       });
 
+    // FIRST-TIME STUDENT REGISTRATION
 
-    // CREATE NEW ACCOUNT
+    document.getElementById("registerForm")
+      .addEventListener("submit", async (e) => {
 
-    signupBtn.addEventListener("click", async () => {
+        e.preventDefault();
 
-      const email = getEmail();
-      const password = passwordInput.value;
+        const studentName =
+          document.getElementById("studentName").value.trim();
 
-      if (!email || !password) {
-        showMessage("Enter your email and create a password.");
-        return;
-      }
+        const email =
+          document.getElementById("registerEmail").value.trim();
 
-      if (password.length < 8) {
-        showMessage("Password must be at least 8 characters.");
-        return;
-      }
+        const schoolName =
+          document.getElementById("schoolName").value.trim();
 
-      setLoading(signupBtn, true, "Creating account...");
-      showMessage("Please wait...");
+        const mobile =
+          document.getElementById("parentMobile").value.trim();
 
-      try {
-        const { data, error } =
-          await supabase.auth.signUp({
-            email,
-            password,
-            options: {
-              emailRedirectTo:
-                window.location.origin +
-                "/onehub/student-zone.html"
-            }
-          });
+        const dob =
+          document.getElementById("dateOfBirth").value;
 
-        if (error) {
-          showMessage(error.message);
-        } else if (data.session) {
-          window.location.href = "student-zone.html";
-        } else {
-          showMessage(
-            "Account created! Please check your email to verify your account."
-          );
+        const password =
+          document.getElementById("registerPassword").value;
+
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+
+        const button =
+          document.getElementById("registerBtn");
+
+        if (password !== confirmPassword) {
+          showMessage("Passwords do not match.");
+          return;
         }
 
-      } catch (error) {
-        showMessage("Something went wrong. Please try again.");
-      } finally {
-        setLoading(signupBtn, false, "Create New Account");
-      }
-
-    });
-
-
-    // EMAIL OTP LOGIN
-
-    otpBtn.addEventListener("click", async () => {
-
-      const email = getEmail();
-
-      if (!email) return;
-
-      setLoading(otpBtn, true, "Sending OTP...");
-      showMessage("Please wait...");
-
-      try {
-        const { error } =
-          await supabase.auth.signInWithOtp({
-            email,
-            options: {
-              shouldCreateUser: false,
-              emailRedirectTo:
-                window.location.origin +
-                "/onehub/student-zone.html"
-            }
-          });
-
-        if (error) {
-          showMessage(error.message);
-        } else {
-          showMessage(
-            "Check your email for the login link or OTP."
-          );
+        if (password.length < 8) {
+          showMessage("Password must be at least 8 characters.");
+          return;
         }
 
-      } catch (error) {
-        showMessage("Something went wrong. Please try again.");
-      } finally {
-        setLoading(otpBtn, false, "Login with Email OTP");
-      }
+        if (!document.getElementById("guardianConsent").checked) {
+          showMessage("Parent/Guardian permission is required.");
+          return;
+        }
 
-    });
+        if (new Date(dob) >= new Date()) {
+          showMessage("Please enter a valid date of birth.");
+          return;
+        }
 
+        button.disabled = true;
+        button.textContent = "Creating account...";
+        showMessage("Please wait...");
+
+        try {
+          const { data, error } =
+            await supabase.auth.signUp({
+              email,
+              password,
+              options: {
+                emailRedirectTo:
+                  window.location.origin +
+                  "/onehub/student-login.html",
+
+                data: {
+                  student_name: studentName,
+                  school_name: schoolName,
+                  mobile_number: mobile,
+                  date_of_birth: dob
+                }
+              }
+            });
+
+          if (error) throw error;
+
+          if (data.session && data.user) {
+            await saveStudentProfile(data.user);
+            window.location.href = "student-zone.html";
+            return;
+          }
+
+          showMessage(
+            "Registration successful! Please verify your email. " +
+            "After verification, return here and login with your email and password."
+          );
+
+        } catch (error) {
+          showMessage(error.message);
+        } finally {
+          button.disabled = false;
+          button.textContent = "Create Student Account";
+        }
+
+      });
 
   </script>
 
