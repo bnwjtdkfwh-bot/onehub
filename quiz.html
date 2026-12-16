@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz & MCQ | OneHub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
+header{background:#111827;color:white;padding:18px 20px}
+header a{color:#a5b4fc;text-decoration:none}
+main{max-width:750px;margin:25px auto;padding:16px}
+.card{background:white;padding:22px;border-radius:16px;margin:18px 0;box-shadow:0 4px 18px #0000000b}
+h1{margin-bottom:6px}
+.subtitle{color:#64748b}
+select{width:100%;padding:13px;border:1px solid #d1d5db;border-radius:9px;font-size:16px;margin:12px 0}
+button{border:0;background:#4f46e5;color:white;padding:13px 19px;border-radius:9px;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.option{display:block;width:100%;text-align:left;background:#f1f5f9;color:#172033;margin:10px 0;border:2px solid transparent}
+.option.selected{border-color:#4f46e5;background:#eef2ff}
+.option.correct{background:#dcfce7;border-color:#16a34a}
+.option.wrong{background:#fee2e2;border-color:#dc2626}
+.info{color:#64748b;font-size:14px}
+.hidden{display:none}
+.feedback{background:#f8fafc;padding:12px;border-radius:9px;margin-top:12px;line-height:1.5}
+.score{font-size:32px;font-weight:bold;color:#4f46e5}
+</style>
+</head>
+<body>
+<header>
+<a href="/onehub/student-zone.html">← Back to Student Zone</a>
+</header>
+
+<main>
+<h1>Quiz & MCQ</h1>
+<p class="subtitle">Test your knowledge and improve every day.</p>
+
+<section class="card" id="setup">
+<h2>Choose your subject</h2>
+<select id="subject">
+<option value="general">General Knowledge</option>
+<option value="math">Mathematics</option>
+<option value="science">Science</option>
+<option value="english">English</option>
+</select>
+<button onclick="startQuiz()">Start Quiz</button>
+</section>
+
+<section class="card hidden" id="quiz">
+<div class="info" id="progress"></div>
+<h2 id="question"></h2>
+<div id="options"></div>
+<div id="feedback" class="feedback hidden"></div>
+<button id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+</section>
+
+<section class="card hidden" id="result">
+<h2>Quiz Completed!</h2>
+<div class="score" id="score"></div>
+<p id="resultText"></p>
+<button onclick="restartQuiz()">Try Again</button>
+</section>
+</main>
+
+<script>
+const questionBank={
+general:[
+{q:"Which is the largest planet in our Solar System?",o:["Earth","Jupiter","Mars","Venus"],a:1,e:"Jupiter is the largest planet in our Solar System."},
+{q:"What is the capital of Japan?",o:["Seoul","Beijing","Tokyo","Bangkok"],a:2,e:"Tokyo is the capital city of Japan."},
+{q:"How many days are there in a leap year?",o:["364","365","366","367"],a:2,e:"A leap year has 366 days."},
+{q:"Which is the national animal of India?",o:["Lion","Bengal Tiger","Elephant","Leopard"],a:1,e:"The Bengal tiger is India's national animal."},
+{q:"Which ocean is the largest?",o:["Atlantic","Indian","Arctic","Pacific"],a:3,e:"The Pacific Ocean is the largest ocean on Earth."}
+],
+math:[
+{q:"What is 15 × 6?",o:["80","90","95","100"],a:1,e:"15 × 6 = 90."},
+{q:"What is the square of 12?",o:["124","132","144","154"],a:2,e:"12 × 12 = 144."},
+{q:"What is 25% of 200?",o:["25","40","50","75"],a:2,e:"25% of 200 = 50."},
+{q:"What is the value of 7²?",o:["14","42","49","56"],a:2,e:"7 × 7 = 49."},
+{q:"What is 144 ÷ 12?",o:["10","11","12","14"],a:2,e:"144 divided by 12 equals 12."}
+],
+science:[
+{q:"Which gas do plants absorb during photosynthesis?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:1,e:"Plants absorb carbon dioxide during photosynthesis."},
+{q:"What is the chemical formula of water?",o:["CO2","O2","H2O","NaCl"],a:2,e:"Water has the chemical formula H2O."},
+{q:"Which organ pumps blood around the body?",o:["Lungs","Brain","Heart","Kidneys"],a:2,e:"The heart pumps blood through the circulatory system."},
+{q:"Which planet is known as the Red Planet?",o:["Venus","Mars","Saturn","Mercury"],a:1,e:"Mars appears reddish because of iron oxide on its surface."},
+{q:"At sea level, water normally boils at what temperature?",o:["50°C","75°C","100°C","150°C"],a:2,e:"At standard atmospheric pressure, water boils at 100°C."}
+],
+english:[
+{q:"Choose the correct plural of 'Child'.",o:["Childs","Children","Childes","Childrens"],a:1,e:"The plural form of child is children."},
+{q:"Which word is a synonym of 'Happy'?",o:["Sad","Angry","Joyful","Tired"],a:2,e:"Joyful means feeling or expressing happiness."},
+{q:"Choose the correct spelling.",o:["Beautifull","Beutiful","Beautiful","Beautifal"],a:2,e:"The correct spelling is Beautiful."},
+{q:"What is the past tense of 'Go'?",o:["Goed","Gone","Went","Going"],a:2,e:"Went is the simple past tense of go."},
+{q:"Identify the adjective: 'The tall boy runs.'",o:["The","Tall","Boy","Runs"],a:1,e:"Tall describes the noun boy, so it is an adjective."}
+]
+};
+
+let questions=[];
+let current=0;
+let score=0;
+let answered=false;
+
+function startQuiz(){
+ const subject=document.getElementById("subject").value;
+ questions=[...questionBank[subject]].sort(()=>Math.random()-.5);
+ current=0;score=0;
+ document.getElementById("setup").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const q=questions[current];
+ document.getElementById("progress").textContent=
+ `Question ${current+1} of ${questions.length}`;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").classList.add("hidden");
+ document.getElementById("nextBtn").disabled=true;
+ document.getElementById("nextBtn").textContent=
+ current===questions.length-1?"See Results":"Next Question";
+
+ const box=document.getElementById("options");
+ box.innerHTML="";
+ q.o.forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(65+index)+". "+option;
+  btn.onclick=()=>selectAnswer(index);
+  box.appendChild(btn);
+ });
+}
+
+function selectAnswer(index){
+ if(answered)return;
+ answered=true;
+ const q=questions[current];
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===q.a)btn.classList.add("correct");
+  else if(i===index)btn.classList.add("wrong");
+ });
+ if(index===q.a)score++;
+ document.getElementById("feedback").textContent=
+ (index===q.a?"Correct! ":"Not quite. ")+q.e;
+ document.getElementById("feedback").classList.remove("hidden");
+ document.getElementById("nextBtn").disabled=false;
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ current++;
+ if(current<questions.length)showQuestion();
+ else showResults();
+}
+
+function showResults(){
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("score").textContent=
+ score+" / "+questions.length;
+ document.getElementById("resultText").textContent=
+ `You scored ${Math.round(score/questions.length*100)}%. Keep learning and practising!`;
+}
+
+function restartQuiz(){
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("setup").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
