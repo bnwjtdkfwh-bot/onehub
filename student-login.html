@@ -7,7 +7,9 @@
   <title>Student Login | OneHub</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -29,8 +31,14 @@
       box-shadow: 0 10px 35px rgba(0,0,0,.08);
     }
 
-    h1 { margin: 0 0 8px; }
-    .subtitle { color: #64748b; margin-bottom: 25px; }
+    h1 {
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      color: #64748b;
+      margin-bottom: 25px;
+    }
 
     label {
       display: block;
@@ -64,6 +72,11 @@
       color: #3730a3;
     }
 
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
     #message {
       margin-top: 18px;
       line-height: 1.5;
@@ -81,124 +94,240 @@
 </head>
 
 <body>
+
   <main class="login-box">
+
     <h1>🎓 Student Login</h1>
-    <p class="subtitle">Sign in to access OneHub Student Zone.</p>
+    <p class="subtitle">
+      Sign in to access OneHub Student Zone.
+    </p>
 
     <form id="loginForm">
       <label for="email">Email Address</label>
-      <input id="email" type="email" required placeholder="Enter your email">
+      <input
+        id="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="Enter your email"
+      >
 
       <label for="password">Password</label>
-      <input id="password" type="password" required placeholder="Enter password">
+      <input
+        id="password"
+        type="password"
+        required
+        autocomplete="current-password"
+        placeholder="Enter password"
+      >
 
-      <button type="submit">Login</button>
+      <button type="submit" id="loginBtn">
+        Login
+      </button>
     </form>
 
-    <button class="secondary" id="signupBtn">Create New Account</button>
-    <button class="secondary" id="otpBtn">Login with Email OTP</button>
+    <button class="secondary" id="signupBtn" type="button">
+      Create New Account
+    </button>
+
+    <button class="secondary" id="otpBtn" type="button">
+      Login with Email OTP
+    </button>
 
     <p id="message" role="status" aria-live="polite"></p>
 
-    <a class="back" href="index.html">← Back to OneHub</a>
+    <a class="back" href="index.html">
+      ← Back to OneHub
+    </a>
+
   </main>
 
   <script type="module">
+
     import { createClient } from
       "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-    const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+    // Supabase Project Details
 
-    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_URL =
+      "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
     const emailInput = document.getElementById("email");
     const passwordInput = document.getElementById("password");
     const message = document.getElementById("message");
 
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+    const otpBtn = document.getElementById("otpBtn");
+
     function showMessage(text) {
       message.textContent = text;
     }
 
-    function validEmail() {
-      if (!emailInput.value.trim()) {
+    function getEmail() {
+      const email = emailInput.value.trim();
+
+      if (!email) {
         showMessage("Please enter your email address.");
-        return false;
+        return null;
       }
-      return true;
+
+      return email;
     }
 
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    function setLoading(button, loading, text) {
+      button.disabled = loading;
 
-      if (!validEmail() || !passwordInput.value) {
-        showMessage("Please enter your email and password.");
-        return;
+      if (loading) {
+        button.dataset.originalText = button.textContent;
+        button.textContent = text;
+      } else {
+        button.textContent =
+          button.dataset.originalText || text;
       }
+    }
 
-      showMessage("Logging in...");
+    // EMAIL AND PASSWORD LOGIN
 
-      const { error } = await supabase.auth.signInWithPassword({
-        email: emailInput.value.trim(),
-        password: passwordInput.value
+    document.getElementById("loginForm")
+      .addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        const email = getEmail();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+          showMessage("Please enter your email and password.");
+          return;
+        }
+
+        setLoading(loginBtn, true, "Logging in...");
+        showMessage("Please wait...");
+
+        try {
+          const { error } =
+            await supabase.auth.signInWithPassword({
+              email,
+              password
+            });
+
+          if (error) {
+            showMessage(error.message);
+            return;
+          }
+
+          window.location.href = "student-zone.html";
+
+        } catch (error) {
+          showMessage("Something went wrong. Please try again.");
+        } finally {
+          setLoading(loginBtn, false, "Login");
+        }
+
       });
 
-      if (error) {
-        showMessage(error.message);
-        return;
-      }
 
-      window.location.href = "student-zone.html";
-    });
+    // CREATE NEW ACCOUNT
 
-    document.getElementById("signupBtn").addEventListener("click", async () => {
-      if (!validEmail() || !passwordInput.value) {
+    signupBtn.addEventListener("click", async () => {
+
+      const email = getEmail();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
         showMessage("Enter your email and create a password.");
         return;
       }
 
-      if (passwordInput.value.length < 8) {
+      if (password.length < 8) {
         showMessage("Password must be at least 8 characters.");
         return;
       }
 
-      showMessage("Creating your account...");
+      setLoading(signupBtn, true, "Creating account...");
+      showMessage("Please wait...");
 
-      const { error } = await supabase.auth.signUp({
-        email: emailInput.value.trim(),
-        password: passwordInput.value,
-        options: {
-          emailRedirectTo: window.location.origin +
-            window.location.pathname.replace(/[^/]*$/, "student-zone.html")
+      try {
+        const { data, error } =
+          await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo:
+                window.location.origin +
+                "/onehub/student-zone.html"
+            }
+          });
+
+        if (error) {
+          showMessage(error.message);
+        } else if (data.session) {
+          window.location.href = "student-zone.html";
+        } else {
+          showMessage(
+            "Account created! Please check your email to verify your account."
+          );
         }
-      });
 
-      if (error) {
-        showMessage(error.message);
-      } else {
-        showMessage("Account created! Check your email to verify your account.");
+      } catch (error) {
+        showMessage("Something went wrong. Please try again.");
+      } finally {
+        setLoading(signupBtn, false, "Create New Account");
       }
+
     });
 
-    document.getElementById("otpBtn").addEventListener("click", async () => {
-      if (!validEmail()) return;
 
-      showMessage("Sending email login link...");
+    // EMAIL OTP LOGIN
 
-      const { error } = await supabase.auth.signInWithOtp({
-        email: emailInput.value.trim(),
-        options: {
-          emailRedirectTo: window.location.origin +
-            window.location.pathname.replace(/[^/]*$/, "student-zone.html")
+    otpBtn.addEventListener("click", async () => {
+
+      const email = getEmail();
+
+      if (!email) return;
+
+      setLoading(otpBtn, true, "Sending OTP...");
+      showMessage("Please wait...");
+
+      try {
+        const { error } =
+          await supabase.auth.signInWithOtp({
+            email,
+            options: {
+              shouldCreateUser: false,
+              emailRedirectTo:
+                window.location.origin +
+                "/onehub/student-zone.html"
+            }
+          });
+
+        if (error) {
+          showMessage(error.message);
+        } else {
+          showMessage(
+            "Check your email for the login link or OTP."
+          );
         }
-      });
 
-      if (error) {
-        showMessage(error.message);
-      } else {
-        showMessage("Check your email for the login link or OTP.");
+      } catch (error) {
+        showMessage("Something went wrong. Please try again.");
+      } finally {
+        setLoading(otpBtn, false, "Login with Email OTP");
       }
+
     });
+
+
   </script>
+
 </body>
 </html>
