@@ -1,632 +1,626 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>Student Zone | OneHub</title>
-  <meta name="description" content="OneHub Student Zone - Your space to learn, study and grow.">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Student Zone | OneHub</title>
+<meta name="description" content="OneHub Student Zone - Your space to learn, study and grow.">
+<link rel="stylesheet" href="styles.css">
 
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; }
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; }
 
-    .student-page {
-      min-height: 100vh;
-      padding: 30px 20px;
-      background: #f8fafc;
-      color: #172033;
-    }
+.student-page {
+  min-height: 100vh;
+  padding: 30px 20px;
+  background: #f8fafc;
+  color: #172033;
+}
 
-    .student-container {
-      max-width: 1100px;
-      margin: auto;
-    }
+.student-container { max-width: 1100px; margin: auto; }
 
-    .student-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
+.student-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
 
-    .student-back {
-      color: #4338ca;
-      font-weight: 600;
-      text-decoration: none;
-    }
+.student-back {
+  color: #4338ca;
+  font-weight: 600;
+  text-decoration: none;
+}
 
-    .logout-btn {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 0;
-      border-radius: 9px;
-      padding: 10px 17px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+.logout-btn {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
 
-    .student-hero {
-      padding: 45px 30px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #172554, #4338ca);
-      color: white;
-      margin: 20px 0 25px;
-    }
+.student-hero {
+  padding: 45px 30px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #172554, #4338ca);
+  color: white;
+  margin: 20px 0 25px;
+}
 
-    .student-hero h1 {
-      font-size: clamp(30px, 5vw, 48px);
-      margin: 0 0 12px;
-      color: white;
-    }
+.student-hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 0 0 12px;
+  color: white;
+}
 
-    .student-hero p {
-      color: #e0e7ff;
-      font-size: 16px;
-      line-height: 1.6;
-      margin: 8px 0;
-    }
+.student-hero p {
+  color: #e0e7ff;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
 
-    .profile-card {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 35px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
-    }
+.profile-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 35px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
 
-    .profile-card h2 {
-      margin: 0 0 15px;
-      font-size: 21px;
-      color: #172033;
-    }
+.profile-card h2 {
+  margin: 0 0 15px;
+  font-size: 21px;
+  color: #172033;
+}
 
-    .profile-details {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 15px;
-    }
+.avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 15px 0 22px;
+}
 
-    .profile-item {
-      background: #f8fafc;
-      padding: 14px;
-      border-radius: 10px;
-    }
+#profileAvatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #e0e7ff;
+  background: #f1f5f9;
+}
 
-    .profile-item span {
-      display: block;
-      color: #64748b;
-      font-size: 13px;
-      margin-bottom: 6px;
-    }
+.avatar-upload-btn {
+  display: inline-block;
+  padding: 11px 16px;
+  background: #4338ca;
+  color: white;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
 
-    .profile-item strong {
-      color: #172033;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
+#avatarMessage {
+  color: #64748b;
+  font-size: 13px;
+  margin: 9px 0 0;
+}
 
-    .edit-btn, .save-btn, .cancel-btn {
-      border: 0;
-      border-radius: 9px;
-      padding: 12px 18px;
-      margin-top: 18px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+}
 
-    .edit-btn, .save-btn {
-      background: #4338ca;
-      color: white;
-    }
+.profile-item {
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 10px;
+}
 
-    .cancel-btn {
-      background: #e2e8f0;
-      color: #334155;
-      margin-left: 8px;
-    }
+.profile-item span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
 
-    .edit-form {
-      margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px solid #e2e8f0;
-    }
+.profile-item strong {
+  color: #172033;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
 
-    .edit-form label {
-      display: block;
-      margin: 14px 0 7px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #334155;
-    }
+.edit-btn, .save-btn, .cancel-btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
 
-    .edit-form input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      font-size: 15px;
-      font-family: inherit;
-    }
+.edit-btn, .save-btn {
+  background: #4338ca;
+  color: white;
+}
 
-    .edit-form input:focus {
-      outline: 2px solid #a5b4fc;
-      border-color: #6366f1;
-    }
+.cancel-btn {
+  background: #e2e8f0;
+  color: #334155;
+  margin-left: 8px;
+}
 
-    #profileMessage {
-      margin-top: 15px;
-      font-size: 14px;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
+.edit-form {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
 
-    .student-section { margin-top: 35px; }
+.edit-form label {
+  display: block;
+  margin: 14px 0 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
 
-    .student-section h2 {
-      color: #172033;
-      font-size: 24px;
-      margin-bottom: 18px;
-    }
+.edit-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 15px;
+  font-family: inherit;
+}
 
-    .student-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
-      margin-top: 18px;
-    }
+.edit-form input:focus {
+  outline: 2px solid #a5b4fc;
+  border-color: #6366f1;
+}
 
-    .student-card {
-      display: block;
-      background: white;
-      color: #172033;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 22px;
-      text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
-    }
+#profileMessage {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 
-    .student-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
-    }
+.student-section { margin-top: 35px; }
 
-    .student-card:focus-visible {
-      outline: 3px solid #6366f1;
-      outline-offset: 3px;
-    }
+.student-section h2 {
+  color: #172033;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
 
-    .student-icon {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
 
-    .student-card h3 {
-      color: #172033;
-      margin: 0 0 8px;
-      font-size: 18px;
-    }
+.student-card {
+  display: block;
+  background: white;
+  color: #172033;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
 
-    .student-card p {
-      color: #64748b;
-      font-size: 14px;
-      line-height: 1.6;
-      margin: 0;
-    }
+.student-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+}
 
-    .tool-hint {
-      display: block;
-      margin-top: 13px;
-      color: #4338ca;
-      font-size: 13px;
-      font-weight: 600;
-    }
+.student-card:focus-visible {
+  outline: 3px solid #6366f1;
+  outline-offset: 3px;
+}
 
-    [hidden] { display: none !important; }
+.student-icon { font-size: 30px; margin-bottom: 12px; }
 
-    @media (max-width: 600px) {
-      .student-page { padding: 20px 14px; }
-      .student-hero { padding: 32px 22px; }
-      .student-grid { grid-template-columns: 1fr; }
-      .student-section h2 { font-size: 21px; }
-      .cancel-btn { margin-left: 0; }
-    }
-  </style>
+.student-card h3 {
+  color: #172033;
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.student-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.tool-hint {
+  display: block;
+  margin-top: 13px;
+  color: #4338ca;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+  .student-page { padding: 20px 14px; }
+  .student-hero { padding: 32px 22px; }
+  .student-grid { grid-template-columns: 1fr; }
+  .student-section h2 { font-size: 21px; }
+  .cancel-btn { margin-left: 0; }
+}
+</style>
 </head>
 
 <body>
 <main class="student-page" id="studentContent" hidden>
-  <div class="student-container">
+<div class="student-container">
 
-    <div class="student-top">
-      <a class="student-back" href="/onehub/index.html">← Back to OneHub</a>
-      <button class="logout-btn" id="logoutBtn">Logout</button>
-    </div>
+<div class="student-top">
+<a class="student-back" href="/onehub/index.html">← Back to OneHub</a>
+<button class="logout-btn" id="logoutBtn">Logout</button>
+</div>
 
-    <section class="student-hero">
-      <h1 id="welcomeTitle">Welcome to Student Zone 🎓</h1>
-      <p id="welcomeMessage">Your digital space to learn, practise, organise and grow.</p>
-      <p>Everything students need, all in one place.</p>
-    </section>
+<section class="student-hero">
+<h1 id="welcomeTitle">Welcome to Student Zone 🎓</h1>
+<p id="welcomeMessage">Your digital space to learn, practise, organise and grow.</p>
+<p>Everything students need, all in one place.</p>
+</section>
 
-    <section class="profile-card">
-      <h2>👤 My Student Profile</h2>
+<section class="profile-card">
+<h2>👤 My Student Profile</h2>
 
-      <div class="profile-details">
-        <div class="profile-item">
-          <span>Student Name</span>
-          <strong id="profileName">Loading...</strong>
-        </div>
+<div class="avatar-section">
+<img id="profileAvatar"
+src="https://placehold.co/120x120?text=Student"
+alt="Student profile photo">
 
-        <div class="profile-item">
-          <span>Email Address</span>
-          <strong id="profileEmail">Loading...</strong>
-        </div>
+<div>
+<label for="avatarInput" class="avatar-upload-btn">
+📷 Choose Profile Photo
+</label>
+<input type="file" id="avatarInput"
+accept="image/png,image/jpeg,image/webp" hidden>
+<p id="avatarMessage">Choose a photo for your profile.</p>
+</div>
+</div>
 
-        <div class="profile-item">
-          <span>School / Institution</span>
-          <strong id="profileSchool">Not added</strong>
-        </div>
+<div class="profile-details">
+<div class="profile-item"><span>Student Name</span><strong id="profileName">Loading...</strong></div>
+<div class="profile-item"><span>Email Address</span><strong id="profileEmail">Loading...</strong></div>
+<div class="profile-item"><span>School / Institution</span><strong id="profileSchool">Not added</strong></div>
+<div class="profile-item"><span>Mobile Number</span><strong id="profileMobile">Not added</strong></div>
+<div class="profile-item"><span>Date of Birth</span><strong id="profileDob">Not added</strong></div>
+</div>
 
-        <div class="profile-item">
-          <span>Mobile Number</span>
-          <strong id="profileMobile">Not added</strong>
-        </div>
+<button type="button" class="edit-btn" id="editProfileBtn">✏️ Edit Profile</button>
 
-        <div class="profile-item">
-          <span>Date of Birth</span>
-          <strong id="profileDob">Not added</strong>
-        </div>
-      </div>
+<form class="edit-form" id="editProfileForm" hidden>
+<h3>Edit Your Details</h3>
 
-      <button type="button" class="edit-btn" id="editProfileBtn">
-        ✏️ Edit Profile
-      </button>
+<label for="editName">Student Name</label>
+<input id="editName" type="text" maxlength="100" required>
 
-      <form class="edit-form" id="editProfileForm" hidden>
+<label for="editSchool">School / Institution Name</label>
+<input id="editSchool" type="text" maxlength="150" required>
 
-        <h3>Edit Your Details</h3>
+<label for="editMobile">Parent/Guardian Mobile Number</label>
+<input id="editMobile" type="tel" inputmode="numeric"
+pattern="[0-9]{10}" maxlength="10" required>
 
-        <label for="editName">Student Name</label>
-        <input id="editName" type="text" maxlength="100" required>
+<label for="editDob">Date of Birth</label>
+<input id="editDob" type="date" required>
 
-        <label for="editSchool">School / Institution Name</label>
-        <input id="editSchool" type="text" maxlength="150" required>
+<button type="submit" class="save-btn" id="saveProfileBtn">Save Changes</button>
+<button type="button" class="cancel-btn" id="cancelEditBtn">Cancel</button>
+</form>
 
-        <label for="editMobile">Parent/Guardian Mobile Number</label>
-        <input id="editMobile" type="tel"
-          inputmode="numeric" pattern="[0-9]{10}"
-          maxlength="10" required>
+<p id="profileMessage" role="status" aria-live="polite"></p>
+</section>
 
-        <label for="editDob">Date of Birth</label>
-        <input id="editDob" type="date" required>
+<section class="student-section">
+<h2>📚 Learning Resources</h2>
+<div class="student-grid">
+<div class="student-card"><div class="student-icon">🏫</div><h3>School Students</h3><p>Class-wise learning resources and study materials.</p></div>
+<div class="student-card"><div class="student-icon">📖</div><h3>Higher Secondary</h3><p>Arts, Science and Commerce resources.</p></div>
+<div class="student-card"><div class="student-icon">🎓</div><h3>College Students</h3><p>Learning resources for college students.</p></div>
+<div class="student-card"><div class="student-icon">💼</div><h3>Professional Courses</h3><p>Explore professional learning opportunities.</p></div>
+</div>
+</section>
 
-        <button type="submit" class="save-btn" id="saveProfileBtn">
-          Save Changes
-        </button>
+<section class="student-section">
+<h2>🛠️ Study Tools</h2>
+<div class="student-grid">
 
-        <button type="button" class="cancel-btn" id="cancelEditBtn">
-          Cancel
-        </button>
+<a class="student-card" href="/onehub/calculator.html"><div class="student-icon">🧮</div><h3>Calculator</h3><p>Useful calculations for everyday study.</p><span class="tool-hint">Open Calculator →</span></a>
+<a class="student-card" href="/onehub/notes.html"><div class="student-icon">📝</div><h3>Notes Maker</h3><p>Create and organise study notes.</p><span class="tool-hint">Open Notes Maker →</span></a>
+<a class="student-card" href="/onehub/planner.html"><div class="student-icon">📅</div><h3>Study Planner</h3><p>Organise your study schedule.</p><span class="tool-hint">Open Study Planner →</span></a>
+<a class="student-card" href="/onehub/timer.html"><div class="student-icon">⏱️</div><h3>Study Timer</h3><p>Manage your study sessions.</p><span class="tool-hint">Open Study Timer →</span></a>
+<a class="student-card" href="/onehub/pdf-tools.html"><div class="student-icon">📄</div><h3>PDF Tools</h3><p>Useful tools for PDF documents.</p><span class="tool-hint">Open PDF Tools →</span></a>
+<a class="student-card" href="/onehub/dictionary.html"><div class="student-icon">📚</div><h3>Dictionary</h3><p>Learn new words and meanings.</p><span class="tool-hint">Open Dictionary →</span></a>
+<a class="student-card" href="/onehub/quiz.html"><div class="student-icon">❓</div><h3>Quiz & MCQs</h3><p>Practise questions and test your knowledge.</p><span class="tool-hint">Start Quiz →</span></a>
+<a class="student-card" href="/onehub/grade-calculator.html"><div class="student-icon">📊</div><h3>Grade Calculator</h3><p>Calculate marks and grades.</p><span class="tool-hint">Open Grade Calculator →</span></a>
 
-      </form>
-
-      <p id="profileMessage" role="status" aria-live="polite"></p>
-    </section>
-
-    <section class="student-section">
-      <h2>📚 Learning Resources</h2>
-
-      <div class="student-grid">
-        <div class="student-card">
-          <div class="student-icon">🏫</div>
-          <h3>School Students</h3>
-          <p>Class-wise learning resources and study materials.</p>
-        </div>
-
-        <div class="student-card">
-          <div class="student-icon">📖</div>
-          <h3>Higher Secondary</h3>
-          <p>Arts, Science and Commerce resources.</p>
-        </div>
-
-        <div class="student-card">
-          <div class="student-icon">🎓</div>
-          <h3>College Students</h3>
-          <p>Learning resources for college students.</p>
-        </div>
-
-        <div class="student-card">
-          <div class="student-icon">💼</div>
-          <h3>Professional Courses</h3>
-          <p>Explore professional learning opportunities.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="student-section">
-      <h2>🛠️ Study Tools</h2>
-
-      <div class="student-grid">
-
-        <a class="student-card" href="/onehub/calculator.html">
-          <div class="student-icon">🧮</div>
-          <h3>Calculator</h3>
-          <p>Useful calculations for everyday study.</p>
-          <span class="tool-hint">Open Calculator →</span>
-        </a>
-
-        <a class="student-card" href="/onehub/notes.html">
-          <div class="student-icon">📝</div>
-          <h3>Notes Maker</h3>
-          <p>Create and organise study notes.</p>
-          <span class="tool-hint">Open Notes Maker →</span>
-        </a>
-
-        <a class="student-card" href="/onehub/planner.html">
-          <div class="student-icon">📅</div>
-          <h3>Study Planner</h3>
-          <p>Organise your study schedule.</p>
-          <span class="tool-hint">Open Study Planner →</span>
-        </a>
-
-        <a class="student-card" href="/onehub/timer.html">
-          <div class="student-icon">⏱️</div>
-          <h3>Study Timer</h3>
-          <p>Manage your study sessions.</p>
-          <span class="tool-hint">Open Study Timer →</span>
-        </a>
-
-        <a class="student-card" href="/onehub/pdf-tools.html">
-          <div class="student-icon">📄</div>
-          <h3>PDF Tools</h3>
-          <p>Useful tools for PDF documents.</p>
-          <span class="tool-hint">Open PDF Tools →</span>
-        </a>
-
-        <a class="student-card" href="/onehub/dictionary.html">
-          <div class="student-icon">📚</div>
-          <h3>Dictionary</h3>
-          <p>Learn new words and meanings.</p>
-          <span class="tool-hint">Open Dictionary →</span>
-        </a>
-
-        <a class="student-card" href="/onehub/quiz.html">
-          <div class="student-icon">❓</div>
-          <h3>Quiz & MCQs</h3>
-          <p>Practise questions and test your knowledge.</p>
-          <span class="tool-hint">Start Quiz →</span>
-        </a>
-
-        <a class="student-card" href="/onehub/grade-calculator.html">
-          <div class="student-icon">📊</div>
-          <h3>Grade Calculator</h3>
-          <p>Calculate marks and grades.</p>
-          <span class="tool-hint">Open Grade Calculator →</span>
-        </a>
-
-      </div>
-    </section>
-  </div>
+</div>
+</section>
+</div>
 </main>
 
-<p id="loadingMessage" style="text-align:center;padding:50px;">
-  Checking student login...
-</p>
+<p id="loadingMessage" style="text-align:center;padding:50px;">Checking student login...</p>
 
 <script type="module">
-  import { createClient } from
-    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-  const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const studentContent = document.getElementById("studentContent");
+const loadingMessage = document.getElementById("loadingMessage");
 
-  const studentContent = document.getElementById("studentContent");
-  const loadingMessage = document.getElementById("loadingMessage");
+let currentUser = null;
+let currentProfile = null;
+let avatarObjectUrl = null;
 
-  let currentUser = null;
-  let currentProfile = null;
+function showProfileMessage(message, isError = false) {
+  const element = document.getElementById("profileMessage");
+  element.textContent = message;
+  element.style.color = isError ? "#b91c1c" : "#166534";
+}
 
-  function showProfileMessage(text, isError = false) {
-    const message = document.getElementById("profileMessage");
-    message.textContent = text;
-    message.style.color = isError ? "#b91c1c" : "#166534";
+function showAvatarMessage(message, isError = false) {
+  const element = document.getElementById("avatarMessage");
+  element.textContent = message;
+  element.style.color = isError ? "#b91c1c" : "#64748b";
+}
+
+function validDob(dob) {
+  return Boolean(dob && dob < new Date().toISOString().slice(0, 10));
+}
+
+function displayProfile(profile) {
+  document.getElementById("welcomeTitle").textContent =
+    `Welcome back, ${profile.student_name}! 🎓`;
+
+  document.getElementById("welcomeMessage").textContent =
+    "Great to see you! Ready to learn something new today?";
+
+  document.getElementById("profileName").textContent =
+    profile.student_name || "Not added";
+
+  document.getElementById("profileEmail").textContent =
+    currentUser.email || "Not available";
+
+  document.getElementById("profileSchool").textContent =
+    profile.school_name || "Not added";
+
+  document.getElementById("profileMobile").textContent =
+    profile.mobile_number || "Not added";
+
+  document.getElementById("profileDob").textContent =
+    profile.date_of_birth || "Not added";
+}
+
+function openEditForm() {
+  document.getElementById("editName").value = currentProfile.student_name || "";
+  document.getElementById("editSchool").value = currentProfile.school_name || "";
+  document.getElementById("editMobile").value = currentProfile.mobile_number || "";
+  document.getElementById("editDob").value = currentProfile.date_of_birth || "";
+  document.getElementById("editProfileForm").hidden = false;
+  document.getElementById("editProfileBtn").hidden = true;
+  showProfileMessage("");
+}
+
+function closeEditForm() {
+  document.getElementById("editProfileForm").hidden = true;
+  document.getElementById("editProfileBtn").hidden = false;
+  showProfileMessage("");
+}
+
+async function loadAvatar() {
+  const filePath = `${currentUser.id}/avatar`;
+
+  const { data, error } = await supabase.storage
+    .from("student-avatars")
+    .createSignedUrl(filePath, 3600);
+
+  if (error) {
+    console.log("No existing profile photo or unable to load:", error.message);
+    return;
   }
 
-  function validDob(dob) {
-    return Boolean(dob && dob < new Date().toISOString().slice(0, 10));
+  document.getElementById("profileAvatar").src = data.signedUrl;
+}
+
+async function uploadAvatar(file) {
+  if (!file) return;
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowedTypes.includes(file.type)) {
+    showAvatarMessage("Please select a JPG, PNG or WebP image.", true);
+    return;
   }
 
-  function displayProfile(profile) {
-    document.getElementById("welcomeTitle").textContent =
-      `Welcome back, ${profile.student_name}! 🎓`;
-
-    document.getElementById("welcomeMessage").textContent =
-      "Great to see you! Ready to learn something new today?";
-
-    document.getElementById("profileName").textContent =
-      profile.student_name || "Not added";
-
-    document.getElementById("profileEmail").textContent =
-      currentUser.email || "Not available";
-
-    document.getElementById("profileSchool").textContent =
-      profile.school_name || "Not added";
-
-    document.getElementById("profileMobile").textContent =
-      profile.mobile_number || "Not added";
-
-    document.getElementById("profileDob").textContent =
-      profile.date_of_birth || "Not added";
+  if (file.size > 2 * 1024 * 1024) {
+    showAvatarMessage("Image must be smaller than 2 MB.", true);
+    return;
   }
 
-  function openEditForm() {
-    document.getElementById("editName").value =
-      currentProfile.student_name || "";
+  const avatarInput = document.getElementById("avatarInput");
+  const avatarButton = document.querySelector(".avatar-upload-btn");
 
-    document.getElementById("editSchool").value =
-      currentProfile.school_name || "";
+  avatarButton.style.opacity = "0.6";
+  avatarButton.style.pointerEvents = "none";
+  showAvatarMessage("Uploading photo...");
 
-    document.getElementById("editMobile").value =
-      currentProfile.mobile_number || "";
+  try {
+    const filePath = `${currentUser.id}/avatar`;
 
-    document.getElementById("editDob").value =
-      currentProfile.date_of_birth || "";
+    const { error } = await supabase.storage
+      .from("student-avatars")
+      .upload(filePath, file, {
+        upsert: true,
+        contentType: file.type,
+        cacheControl: "3600"
+      });
 
-    document.getElementById("editProfileForm").hidden = false;
-    document.getElementById("editProfileBtn").hidden = true;
+    if (error) throw error;
 
-    showProfileMessage("");
+    await loadAvatar();
+    showAvatarMessage("Profile photo uploaded successfully!");
+
+  } catch (error) {
+    console.error(error);
+    showAvatarMessage(error.message || "Photo upload failed.", true);
+  } finally {
+    avatarButton.style.opacity = "1";
+    avatarButton.style.pointerEvents = "auto";
+    avatarInput.value = "";
   }
+}
 
-  function closeEditForm() {
-    document.getElementById("editProfileForm").hidden = true;
-    document.getElementById("editProfileBtn").hidden = false;
-    showProfileMessage("");
-  }
+async function checkStudentLogin() {
+  try {
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
 
-  async function checkStudentLogin() {
-    try {
-      const { data, error } = await supabase.auth.getSession();
-
-      if (error) throw error;
-
-      if (!data.session) {
-        window.location.replace("/onehub/student-login.html");
-        return;
-      }
-
-      currentUser = data.session.user;
-
-      const { data: profile, error: profileError } = await supabase
-        .from("student_profiles")
-        .select("student_name, school_name, mobile_number, date_of_birth")
-        .eq("id", currentUser.id)
-        .maybeSingle();
-
-      if (profileError) throw profileError;
-
-      if (!profile) {
-        loadingMessage.textContent =
-          "Student profile not found. Please login again.";
-        return;
-      }
-
-      currentProfile = profile;
-
-      displayProfile(currentProfile);
-
-      loadingMessage.style.display = "none";
-      studentContent.hidden = false;
-
-    } catch (error) {
-      console.error(error);
-      loadingMessage.textContent =
-        "Unable to load your profile. Please refresh and try again.";
-    }
-  }
-
-  // OPEN EDIT FORM
-  document.getElementById("editProfileBtn")
-    .addEventListener("click", openEditForm);
-
-  // CANCEL EDITING
-  document.getElementById("cancelEditBtn")
-    .addEventListener("click", closeEditForm);
-
-  // SAVE UPDATED PROFILE
-  document.getElementById("editProfileForm")
-    .addEventListener("submit", async event => {
-
-      event.preventDefault();
-
-      const button = document.getElementById("saveProfileBtn");
-
-      const updatedProfile = {
-        student_name: document.getElementById("editName").value.trim(),
-        school_name: document.getElementById("editSchool").value.trim(),
-        mobile_number: document.getElementById("editMobile").value.trim(),
-        date_of_birth: document.getElementById("editDob").value
-      };
-
-      if (!updatedProfile.student_name ||
-          !updatedProfile.school_name) {
-        showProfileMessage("Please fill in all required fields.", true);
-        return;
-      }
-
-      if (!/^[0-9]{10}$/.test(updatedProfile.mobile_number)) {
-        showProfileMessage(
-          "Please enter a valid 10-digit mobile number.", true
-        );
-        return;
-      }
-
-      if (!validDob(updatedProfile.date_of_birth)) {
-        showProfileMessage("Please enter a valid date of birth.", true);
-        return;
-      }
-
-      button.disabled = true;
-      button.textContent = "Saving...";
-
-      try {
-        const { data: sessionData, error: sessionError } =
-          await supabase.auth.getSession();
-
-        if (sessionError) throw sessionError;
-
-        if (!sessionData.session) {
-          throw new Error("Session expired. Please login again.");
-        }
-
-        const { data, error } = await supabase
-          .from("student_profiles")
-          .update(updatedProfile)
-          .eq("id", currentUser.id)
-          .select("student_name, school_name, mobile_number, date_of_birth")
-          .single();
-
-        if (error) throw error;
-
-        currentProfile = data;
-        displayProfile(currentProfile);
-
-        closeEditForm();
-        showProfileMessage("Profile updated successfully!");
-
-      } catch (error) {
-        console.error(error);
-        showProfileMessage(
-          error.message || "Unable to update profile.", true
-        );
-      } finally {
-        button.disabled = false;
-        button.textContent = "Save Changes";
-      }
-    });
-
-  // LOGOUT
-  document.getElementById("logoutBtn").addEventListener("click", async () => {
-    const { error } = await supabase.auth.signOut();
-
-    if (error) {
-      alert("Logout failed. Please try again.");
+    if (!data.session) {
+      window.location.replace("/onehub/student-login.html");
       return;
     }
 
-    window.location.replace("/onehub/student-login.html");
-  });
+    currentUser = data.session.user;
 
-  checkStudentLogin();
+    const { data: profile, error: profileError } = await supabase
+      .from("student_profiles")
+      .select("student_name, school_name, mobile_number, date_of_birth")
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    if (!profile) {
+      loadingMessage.textContent = "Student profile not found. Please login again.";
+      return;
+    }
+
+    currentProfile = profile;
+    displayProfile(currentProfile);
+    await loadAvatar();
+
+    loadingMessage.style.display = "none";
+    studentContent.hidden = false;
+
+  } catch (error) {
+    console.error(error);
+    loadingMessage.textContent =
+      "Unable to load your profile. Please refresh and try again.";
+  }
+}
+
+document.getElementById("avatarInput").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (avatarObjectUrl) URL.revokeObjectURL(avatarObjectUrl);
+  avatarObjectUrl = URL.createObjectURL(file);
+  document.getElementById("profileAvatar").src = avatarObjectUrl;
+
+  uploadAvatar(file);
+});
+
+document.getElementById("editProfileBtn").addEventListener("click", openEditForm);
+document.getElementById("cancelEditBtn").addEventListener("click", closeEditForm);
+
+document.getElementById("editProfileForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("saveProfileBtn");
+
+  const updatedProfile = {
+    student_name: document.getElementById("editName").value.trim(),
+    school_name: document.getElementById("editSchool").value.trim(),
+    mobile_number: document.getElementById("editMobile").value.trim(),
+    date_of_birth: document.getElementById("editDob").value
+  };
+
+  if (!updatedProfile.student_name || !updatedProfile.school_name) {
+    showProfileMessage("Please fill in all required fields.", true);
+    return;
+  }
+
+  if (!/^[0-9]{10}$/.test(updatedProfile.mobile_number)) {
+    showProfileMessage("Please enter a valid 10-digit mobile number.", true);
+    return;
+  }
+
+  if (!validDob(updatedProfile.date_of_birth)) {
+    showProfileMessage("Please enter a valid date of birth.", true);
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
+    if (!sessionData.session) throw new Error("Session expired. Please login again.");
+
+    const { data, error } = await supabase
+      .from("student_profiles")
+      .update(updatedProfile)
+      .eq("id", currentUser.id)
+      .select("student_name, school_name, mobile_number, date_of_birth")
+      .single();
+
+    if (error) throw error;
+
+    currentProfile = data;
+    displayProfile(currentProfile);
+    closeEditForm();
+    showProfileMessage("Profile updated successfully!");
+
+  } catch (error) {
+    console.error(error);
+    showProfileMessage(error.message || "Unable to update profile.", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Save Changes";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    alert("Logout failed. Please try again.");
+    return;
+  }
+
+  window.location.replace("/onehub/student-login.html");
+});
+
+checkStudentLogin();
 </script>
 </body>
 </html>
