@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Student Zone | OneHub</title>
+  <meta name="description" content="OneHub Student Zone - Your space to learn, study and grow.">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .student-page {
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+
+    .student-container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .student-hero {
+      padding: 45px 30px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #172554, #4338ca);
+      color: white;
+      margin: 25px 0;
+    }
+
+    .student-hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      margin: 0 0 12px;
+    }
+
+    .student-hero p {
+      color: #dbeafe;
+      font-size: 16px;
+    }
+
+    .student-section {
+      margin-top: 35px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .student-card {
+      background: var(--card-bg, #ffffff);
+      border: 1px solid var(--border-color, #e5e7eb);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform .2s ease;
+    }
+
+    .student-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .student-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .student-card h3 {
+      margin: 0 0 8px;
+    }
+
+    .student-card p {
+      font-size: 14px;
+      opacity: .75;
+      margin: 0;
+    }
+
+    .student-login-note {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--card-bg, #ffffff);
+      border: 1px solid var(--border-color, #e5e7eb);
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="student-page">
+    <div class="student-container">
+
+      <a href="index.html">← Back to OneHub</a>
+
+      <section class="student-hero">
+        <h1>Student Zone 🎓</h1>
+        <p>Your digital space to learn, practise, organise and grow.</p>
+        <p>Everything students need, all in one place.</p>
+      </section>
+
+      <section class="student-section">
+        <h2>📚 Learning Resources</h2>
+
+        <div class="student-grid">
+          <div class="student-card">
+            <div class="student-icon">🏫</div>
+            <h3>School Students</h3>
+            <p>Class-wise learning resources and study materials.</p>
+          </div>
+
+          <div class="student-card">
+            <div class="student-icon">📖</div>
+            <h3>Higher Secondary</h3>
+            <p>Arts, Science and Commerce resources.</p>
+          </div>
+
+          <div class="student-card">
+            <div class="student-icon">🎓</div>
+            <h3>College Students</h3>
+            <p>Learning resources for college students.</p>
+          </div>
+
+          <div class="student-card">
+            <div class="student-icon">💼</div>
+            <h3>Professional Courses</h3>
+            <p>Explore professional learning opportunities.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="student-section">
+        <h2>🛠️ Study Tools</h2>
+
+        <div class="student-grid">
+          <div class="student-card">
+            <div class="student-icon">🧮</div>
+            <h3>Calculator</h3>
+            <p>Useful calculations for everyday study.</p>
+          </div>
+
+          <div class="student-card">
+            <div class="student-icon">📝</div>
+            <h3>Notes Maker</h3>
+            <p>Create and organise study notes.</p>
+          </div>
+
+          <div class="student-card">
+            <div class="student-icon">📅</div>
+            <h3>Study Planner</h3>
+            <p>Organise your study schedule.</p>
+          </div>
+
+          <div class="student-card">
+            <div class="student-icon">⏱️</div>
+            <h3>Study Timer</h3>
+            <p>Manage your study sessions.</p>
+          </div>
+
+          <div class="student-card">
+            <div class="student-icon">📄</div>
+            <h3>PDF Tools</h3>
+            <p>Useful tools for PDF documents.</p>
+          </div>
+
+          <div class="student-card">
+            <div class="student-icon">📚</div>
+            <h3>Dictionary</h3>
+            <p>Learn new words and meanings.</p>
+          </div>
+
+          <div class="student-card">
+            <div class="student-icon">❓</div>
+            <h3>Quiz & MCQs</h3>
+            <p>Practise questions and test your knowledge.</p>
+          </div>
+
+          <div class="student-card">
+            <div class="student-icon">📊</div>
+            <h3>Grade Calculator</h3>
+            <p>Calculate marks and grades.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="student-login-note">
+        <h3>🔐 Student Login</h3>
+        <p>Sign in to access your personal student dashboard and save your study progress.</p>
+        <p><strong>Login functionality is coming soon.</strong></p>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
