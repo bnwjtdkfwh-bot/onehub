@@ -12,7 +12,6 @@
 
   <style>
     * { box-sizing: border-box; }
-
     body { margin: 0; }
 
     .student-page {
@@ -58,14 +57,14 @@
       padding: 45px 30px;
       border-radius: 22px;
       background: linear-gradient(135deg, #172554, #4338ca);
-      color: #ffffff;
+      color: white;
       margin: 20px 0 35px;
     }
 
     .student-hero h1 {
       font-size: clamp(30px, 5vw, 48px);
       margin: 0 0 12px;
-      color: #ffffff;
+      color: white;
     }
 
     .student-hero p {
@@ -91,11 +90,13 @@
     }
 
     .student-card {
-      background: #ffffff;
+      display: block;
+      background: white;
       color: #172033;
       border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 22px;
+      text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
       box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
     }
@@ -103,6 +104,11 @@
     .student-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+    }
+
+    .student-card:focus-visible {
+      outline: 3px solid #6366f1;
+      outline-offset: 3px;
     }
 
     .student-icon {
@@ -121,6 +127,14 @@
       font-size: 14px;
       line-height: 1.6;
       margin: 0;
+    }
+
+    .tool-hint {
+      display: block;
+      margin-top: 13px;
+      color: #4338ca;
+      font-size: 13px;
+      font-weight: 600;
     }
 
     @media (max-width: 600px) {
@@ -190,29 +204,33 @@
 
         <div class="student-grid">
 
-          <div class="student-card">
+          <a class="student-card" href="calculator.html">
             <div class="student-icon">🧮</div>
             <h3>Calculator</h3>
             <p>Useful calculations for everyday study.</p>
-          </div>
+            <span class="tool-hint">Open Calculator →</span>
+          </a>
 
-          <div class="student-card">
+          <a class="student-card" href="notes.html">
             <div class="student-icon">📝</div>
             <h3>Notes Maker</h3>
             <p>Create and organise study notes.</p>
-          </div>
+            <span class="tool-hint">Open Notes Maker →</span>
+          </a>
 
-          <div class="student-card">
+          <a class="student-card" href="planner.html">
             <div class="student-icon">📅</div>
             <h3>Study Planner</h3>
             <p>Organise your study schedule.</p>
-          </div>
+            <span class="tool-hint">Open Study Planner →</span>
+          </a>
 
-          <div class="student-card">
+          <a class="student-card" href="timer.html">
             <div class="student-icon">⏱️</div>
             <h3>Study Timer</h3>
             <p>Manage your study sessions.</p>
-          </div>
+            <span class="tool-hint">Open Study Timer →</span>
+          </a>
 
           <div class="student-card">
             <div class="student-icon">📄</div>
@@ -302,7 +320,6 @@
 
         window.location.replace("student-login.html");
       });
-
   </script>
 
 </body>
