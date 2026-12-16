@@ -4,10 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
-
   <title>Student Zone | OneHub</title>
   <meta name="description" content="OneHub Student Zone - Your space to learn, study and grow.">
-
   <link rel="stylesheet" href="styles.css">
 
   <style>
@@ -35,13 +33,10 @@
     }
 
     .student-back {
-      display: inline-block;
       color: #4338ca;
       font-weight: 600;
       text-decoration: none;
     }
-
-    .student-back:hover { text-decoration: underline; }
 
     .logout-btn {
       background: #fee2e2;
@@ -147,180 +142,153 @@
 </head>
 
 <body>
+<main class="student-page" id="studentContent" hidden>
+  <div class="student-container">
 
-  <main class="student-page" id="studentContent" hidden>
-    <div class="student-container">
+    <div class="student-top">
+      <a class="student-back" href="/onehub/index.html">← Back to OneHub</a>
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
 
-      <div class="student-top">
-        <a class="student-back" href="index.html">
-          ← Back to OneHub
+    <section class="student-hero">
+      <h1>Student Zone 🎓</h1>
+      <p>Your digital space to learn, practise, organise and grow.</p>
+      <p>Everything students need, all in one place.</p>
+    </section>
+
+    <section class="student-section">
+      <h2>📚 Learning Resources</h2>
+      <div class="student-grid">
+        <div class="student-card">
+          <div class="student-icon">🏫</div>
+          <h3>School Students</h3>
+          <p>Class-wise learning resources and study materials.</p>
+        </div>
+        <div class="student-card">
+          <div class="student-icon">📖</div>
+          <h3>Higher Secondary</h3>
+          <p>Arts, Science and Commerce resources.</p>
+        </div>
+        <div class="student-card">
+          <div class="student-icon">🎓</div>
+          <h3>College Students</h3>
+          <p>Learning resources for college students.</p>
+        </div>
+        <div class="student-card">
+          <div class="student-icon">💼</div>
+          <h3>Professional Courses</h3>
+          <p>Explore professional learning opportunities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="student-section">
+      <h2>🛠️ Study Tools</h2>
+      <div class="student-grid">
+
+        <a class="student-card" href="/onehub/calculator.html">
+          <div class="student-icon">🧮</div>
+          <h3>Calculator</h3>
+          <p>Useful calculations for everyday study.</p>
+          <span class="tool-hint">Open Calculator →</span>
         </a>
 
-        <button class="logout-btn" id="logoutBtn">
-          Logout
-        </button>
+        <a class="student-card" href="/onehub/notes.html">
+          <div class="student-icon">📝</div>
+          <h3>Notes Maker</h3>
+          <p>Create and organise study notes.</p>
+          <span class="tool-hint">Open Notes Maker →</span>
+        </a>
+
+        <a class="student-card" href="/onehub/planner.html">
+          <div class="student-icon">📅</div>
+          <h3>Study Planner</h3>
+          <p>Organise your study schedule.</p>
+          <span class="tool-hint">Open Study Planner →</span>
+        </a>
+
+        <a class="student-card" href="/onehub/timer.html">
+          <div class="student-icon">⏱️</div>
+          <h3>Study Timer</h3>
+          <p>Manage your study sessions.</p>
+          <span class="tool-hint">Open Study Timer →</span>
+        </a>
+
+        <div class="student-card">
+          <div class="student-icon">📄</div>
+          <h3>PDF Tools</h3>
+          <p>Useful tools for PDF documents.</p>
+        </div>
+
+        <div class="student-card">
+          <div class="student-icon">📚</div>
+          <h3>Dictionary</h3>
+          <p>Learn new words and meanings.</p>
+        </div>
+
+        <div class="student-card">
+          <div class="student-icon">❓</div>
+          <h3>Quiz & MCQs</h3>
+          <p>Practise questions and test your knowledge.</p>
+        </div>
+
+        <div class="student-card">
+          <div class="student-icon">📊</div>
+          <h3>Grade Calculator</h3>
+          <p>Calculate marks and grades.</p>
+        </div>
+
       </div>
+    </section>
+  </div>
+</main>
 
-      <section class="student-hero">
-        <h1>Student Zone 🎓</h1>
-        <p>Your digital space to learn, practise, organise and grow.</p>
-        <p>Everything students need, all in one place.</p>
-      </section>
+<p id="loadingMessage" style="text-align:center;padding:50px;">
+  Checking student login...
+</p>
 
-      <section class="student-section">
-        <h2>📚 Learning Resources</h2>
+<script type="module">
+  import { createClient } from
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-        <div class="student-grid">
+  const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
 
-          <div class="student-card">
-            <div class="student-icon">🏫</div>
-            <h3>School Students</h3>
-            <p>Class-wise learning resources and study materials.</p>
-          </div>
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-          <div class="student-card">
-            <div class="student-icon">📖</div>
-            <h3>Higher Secondary</h3>
-            <p>Arts, Science and Commerce resources.</p>
-          </div>
+  const studentContent = document.getElementById("studentContent");
+  const loadingMessage = document.getElementById("loadingMessage");
 
-          <div class="student-card">
-            <div class="student-icon">🎓</div>
-            <h3>College Students</h3>
-            <p>Learning resources for college students.</p>
-          </div>
+  async function checkStudentLogin() {
+    const { data, error } = await supabase.auth.getSession();
 
-          <div class="student-card">
-            <div class="student-icon">💼</div>
-            <h3>Professional Courses</h3>
-            <p>Explore professional learning opportunities.</p>
-          </div>
-
-        </div>
-      </section>
-
-      <section class="student-section">
-        <h2>🛠️ Study Tools</h2>
-
-        <div class="student-grid">
-
-          <a class="student-card" href="calculator.html">
-            <div class="student-icon">🧮</div>
-            <h3>Calculator</h3>
-            <p>Useful calculations for everyday study.</p>
-            <span class="tool-hint">Open Calculator →</span>
-          </a>
-
-          <a class="student-card" href="notes.html">
-            <div class="student-icon">📝</div>
-            <h3>Notes Maker</h3>
-            <p>Create and organise study notes.</p>
-            <span class="tool-hint">Open Notes Maker →</span>
-          </a>
-
-          <a class="student-card" href="planner.html">
-            <div class="student-icon">📅</div>
-            <h3>Study Planner</h3>
-            <p>Organise your study schedule.</p>
-            <span class="tool-hint">Open Study Planner →</span>
-          </a>
-
-          <a class="student-card" href="timer.html">
-            <div class="student-icon">⏱️</div>
-            <h3>Study Timer</h3>
-            <p>Manage your study sessions.</p>
-            <span class="tool-hint">Open Study Timer →</span>
-          </a>
-
-          <div class="student-card">
-            <div class="student-icon">📄</div>
-            <h3>PDF Tools</h3>
-            <p>Useful tools for PDF documents.</p>
-          </div>
-
-          <div class="student-card">
-            <div class="student-icon">📚</div>
-            <h3>Dictionary</h3>
-            <p>Learn new words and meanings.</p>
-          </div>
-
-          <div class="student-card">
-            <div class="student-icon">❓</div>
-            <h3>Quiz & MCQs</h3>
-            <p>Practise questions and test your knowledge.</p>
-          </div>
-
-          <div class="student-card">
-            <div class="student-icon">📊</div>
-            <h3>Grade Calculator</h3>
-            <p>Calculate marks and grades.</p>
-          </div>
-
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <p id="loadingMessage" style="text-align:center;padding:50px;">
-    Checking student login...
-  </p>
-
-  <script type="module">
-    import { createClient } from
-      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-    const SUPABASE_URL =
-      "https://gxrxeuslzqfjtpgqprpf.supabase.co";
-
-    const SUPABASE_KEY =
-      "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
-
-    const supabase = createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    const studentContent =
-      document.getElementById("studentContent");
-
-    const loadingMessage =
-      document.getElementById("loadingMessage");
-
-    async function checkStudentLogin() {
-      const { data, error } =
-        await supabase.auth.getSession();
-
-      if (error) {
-        loadingMessage.textContent =
-          "Unable to verify login. Please refresh and try again.";
-        return;
-      }
-
-      if (!data.session) {
-        window.location.replace("student-login.html");
-        return;
-      }
-
-      loadingMessage.style.display = "none";
-      studentContent.hidden = false;
+    if (error) {
+      loadingMessage.textContent =
+        "Unable to verify login. Please refresh and try again.";
+      return;
     }
 
-    checkStudentLogin();
+    if (!data.session) {
+      window.location.replace("/onehub/student-login.html");
+      return;
+    }
 
-    document.getElementById("logoutBtn")
-      .addEventListener("click", async () => {
+    loadingMessage.style.display = "none";
+    studentContent.hidden = false;
+  }
 
-        const { error } = await supabase.auth.signOut();
+  checkStudentLogin();
 
-        if (error) {
-          alert("Logout failed. Please try again.");
-          return;
-        }
+  document.getElementById("logoutBtn").addEventListener("click", async () => {
+    const { error } = await supabase.auth.signOut();
 
-        window.location.replace("student-login.html");
-      });
-  </script>
+    if (error) {
+      alert("Logout failed. Please try again.");
+      return;
+    }
 
+    window.location.replace("/onehub/student-login.html");
+  });
+</script>
 </body>
 </html>
