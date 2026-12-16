@@ -4,15 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
+
   <title>Student Zone | OneHub</title>
   <meta name="description" content="OneHub Student Zone - Your space to learn, study and grow.">
 
   <link rel="stylesheet" href="styles.css">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
     .student-page {
       min-height: 100vh;
       padding: 30px 20px;
+      background: #f8fafc;
+      color: #172033;
     }
 
     .student-container {
@@ -20,26 +31,47 @@
       margin: auto;
     }
 
+    .student-back {
+      display: inline-block;
+      color: #4338ca;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
+    .student-back:hover {
+      text-decoration: underline;
+    }
+
     .student-hero {
       padding: 45px 30px;
       border-radius: 22px;
       background: linear-gradient(135deg, #172554, #4338ca);
-      color: white;
-      margin: 25px 0;
+      color: #ffffff;
+      margin: 20px 0 35px;
     }
 
     .student-hero h1 {
       font-size: clamp(30px, 5vw, 48px);
       margin: 0 0 12px;
+      color: #ffffff;
     }
 
     .student-hero p {
-      color: #dbeafe;
+      color: #e0e7ff;
       font-size: 16px;
+      line-height: 1.6;
+      margin: 8px 0;
     }
 
     .student-section {
       margin-top: 35px;
+    }
+
+    .student-section h2 {
+      color: #172033;
+      font-size: 24px;
+      margin-bottom: 18px;
     }
 
     .student-grid {
@@ -50,15 +82,18 @@
     }
 
     .student-card {
-      background: var(--card-bg, #ffffff);
-      border: 1px solid var(--border-color, #e5e7eb);
+      background: #ffffff;
+      color: #172033;
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 22px;
-      transition: transform .2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
     }
 
     .student-card:hover {
       transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
     }
 
     .student-icon {
@@ -67,21 +102,54 @@
     }
 
     .student-card h3 {
+      color: #172033;
       margin: 0 0 8px;
+      font-size: 18px;
     }
 
     .student-card p {
+      color: #64748b;
       font-size: 14px;
-      opacity: .75;
+      line-height: 1.6;
       margin: 0;
     }
 
     .student-login-note {
-      margin-top: 30px;
-      padding: 20px;
-      border-radius: 14px;
-      background: var(--card-bg, #ffffff);
-      border: 1px solid var(--border-color, #e5e7eb);
+      margin-top: 35px;
+      padding: 24px;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #172033;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .student-login-note h3 {
+      color: #172033;
+      margin-top: 0;
+    }
+
+    .student-login-note p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      .student-page {
+        padding: 20px 14px;
+      }
+
+      .student-hero {
+        padding: 32px 22px;
+      }
+
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .student-section h2 {
+        font-size: 21px;
+      }
     }
   </style>
 </head>
@@ -91,7 +159,9 @@
   <main class="student-page">
     <div class="student-container">
 
-      <a href="index.html">← Back to OneHub</a>
+      <a class="student-back" href="index.html">
+        ← Back to OneHub
+      </a>
 
       <section class="student-hero">
         <h1>Student Zone 🎓</h1>
@@ -103,6 +173,7 @@
         <h2>📚 Learning Resources</h2>
 
         <div class="student-grid">
+
           <div class="student-card">
             <div class="student-icon">🏫</div>
             <h3>School Students</h3>
@@ -126,6 +197,7 @@
             <h3>Professional Courses</h3>
             <p>Explore professional learning opportunities.</p>
           </div>
+
         </div>
       </section>
 
@@ -133,6 +205,7 @@
         <h2>🛠️ Study Tools</h2>
 
         <div class="student-grid">
+
           <div class="student-card">
             <div class="student-icon">🧮</div>
             <h3>Calculator</h3>
@@ -180,14 +253,15 @@
             <h3>Grade Calculator</h3>
             <p>Calculate marks and grades.</p>
           </div>
+
         </div>
       </section>
 
-      <div class="student-login-note">
+      <section class="student-login-note">
         <h3>🔐 Student Login</h3>
         <p>Sign in to access your personal student dashboard and save your study progress.</p>
         <p><strong>Login functionality is coming soon.</strong></p>
-      </div>
+      </section>
 
     </div>
   </main>
