@@ -1,1 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Notes Maker | OneHub</title>
+  <link rel="stylesheet" href="styles.css">
 
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f8fafc;
+      color: #172033;
+      font-family: Arial, sans-serif;
+    }
+
+    .notes-container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 25px 18px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    a {
+      color: #4338ca;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .notes-hero {
+      margin: 25px 0;
+      padding: 35px 25px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #172554, #4338ca);
+      color: white;
+    }
+
+    .notes-hero h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+    }
+
+    .notes-hero p {
+      color: #e0e7ff;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .editor, .note-card {
+      background: white;
+      padding: 22px;
+      border: 1px solid #e2e8f0;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin: 10px 0;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 180px;
+      resize: vertical;
+    }
+
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 17px;
+      margin: 5px 5px 5px 0;
+      cursor: pointer;
+      font-weight: 600;
+      background: #4338ca;
+      color: white;
+    }
+
+    .delete-btn { background: #dc2626; }
+    .edit-btn { background: #0f766e; }
+
+    .note-card h3 { margin-top: 0; }
+    .note-card p { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    .note-date {
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    #status {
+      color: #15803d;
+      font-size: 14px;
+    }
+
+    @media(max-width: 600px) {
+      .notes-hero h1 { font-size: 27px; }
+      .notes-container { padding: 18px 13px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="notes-container">
+
+    <div class="topbar">
+      <a href="student-zone.html">← Back to Student Zone</a>
+      <a href="index.html">OneHub Home</a>
+    </div>
+
+    <section class="notes-hero">
+      <h1>📝 Notes Maker</h1>
+      <p>Create, organise and save your study notes in one place.</p>
+    </section>
+
+    <section class="editor">
+      <h2 id="formHeading">Create New Note</h2>
+
+      <input
+        type="text"
+        id="noteTitle"
+        placeholder="Enter note title"
+        maxlength="120"
+      >
+
+      <textarea
+        id="noteContent"
+        placeholder="Write your notes here..."
+      ></textarea>
+
+      <button id="saveBtn">Save Note</button>
+      <button id="cancelBtn" style="display:none;background:#64748b;">
+        Cancel Edit
+      </button>
+
+      <p id="status" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>My Saved Notes</h2>
+      <div id="notesList"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const titleInput = document.getElementById("noteTitle");
+    const contentInput = document.getElementById("noteContent");
+    const notesList = document.getElementById("notesList");
+    const status = document.getElementById("status");
+    const saveBtn = document.getElementById("saveBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+
+    let notes = [];
+    let editingId = null;
+
+    // Keep notes separate for each signed-in student.
+    async function getStudentKey() {
+      const { createClient } = await import(
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+      );
+
+      const supabase = createClient(
+        "https://gxrxeuslzqfjtpgqprpf.supabase.co",
+        "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs"
+      );
+
+      const { data } = await supabase.auth.getUser();
+
+      if (!data.user) {
+        window.location.replace("student-login.html");
+        return null;
+      }
+
+      return "onehub_notes_" + data.user.id;
+    }
+
+    let storageKey = null;
+
+    async function initialise() {
+      storageKey = await getStudentKey();
+
+      if (!storageKey) return;
+
+      try {
+        notes = JSON.parse(localStorage.getItem(storageKey)) || [];
+      } catch {
+        notes = [];
+      }
+
+      renderNotes();
+    }
+
+    function saveToStorage() {
+      localStorage.setItem(storageKey, JSON.stringify(notes));
+    }
+
+    function resetForm() {
+      titleInput.value = "";
+      contentInput.value = "";
+      editingId = null;
+      saveBtn.textContent = "Save Note";
+      cancelBtn.style.display = "none";
+      document.getElementById("formHeading").textContent = "Create New Note";
+    }
+
+    function renderNotes() {
+      notesList.innerHTML = "";
+
+      if (notes.length === 0) {
+        notesList.textContent = "No notes yet. Create your first note!";
+        return;
+      }
+
+      [...notes].reverse().forEach(note => {
+        const card = document.createElement("article");
+        card.className = "note-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = note.title;
+
+        const date = document.createElement("div");
+        date.className = "note-date";
+        date.textContent = note.date;
+
+        const content = document.createElement("p");
+        content.textContent = note.content;
+
+        const edit = document.createElement("button");
+        edit.className = "edit-btn";
+        edit.textContent = "Edit";
+        edit.onclick = () => editNote(note.id);
+
+        const remove = document.createElement("button");
+        remove.className = "delete-btn";
+        remove.textContent = "Delete";
+        remove.onclick = () => deleteNote(note.id);
+
+        card.append(heading, date, content, edit, remove);
+        notesList.appendChild(card);
+      });
+    }
+
+    saveBtn.addEventListener("click", () => {
+      const title = titleInput.value.trim();
+      const content = contentInput.value.trim();
+
+      if (!title || !content) {
+        status.textContent = "Please enter both title and note content.";
+        return;
+      }
+
+      if (editingId !== null) {
+        const note = notes.find(n => n.id === editingId);
+        if (note) {
+          note.title = title;
+          note.content = content;
+          note.date = "Updated: " + new Date().toLocaleString();
+        }
+        status.textContent = "Note updated successfully!";
+      } else {
+        notes.push({
+          id: Date.now().toString() + Math.random().toString(36).slice(2),
+          title,
+          content,
+          date: new Date().toLocaleString()
+        });
+        status.textContent = "Note saved successfully!";
+      }
+
+      saveToStorage();
+      renderNotes();
+      resetForm();
+    });
+
+    function editNote(id) {
+      const note = notes.find(n => n.id === id);
+      if (!note) return;
+
+      editingId = id;
+      titleInput.value = note.title;
+      contentInput.value = note.content;
+
+      saveBtn.textContent = "Update Note";
+      cancelBtn.style.display = "inline-block";
+      document.getElementById("formHeading").textContent = "Edit Note";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteNote(id) {
+      if (!confirm("Are you sure you want to delete this note?")) return;
+
+      notes = notes.filter(n => n.id !== id);
+      saveToStorage();
+      renderNotes();
+      status.textContent = "Note deleted.";
+    }
+
+    cancelBtn.addEventListener("click", resetForm);
+
+    initialise();
+  </script>
+</body>
+</html>
