@@ -1,1 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Study Timer | OneHub</title>
 
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:18px;
+  min-height:100vh;
+  background:#f1f5f9;
+  color:#172033;
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  max-width:650px;
+  margin:20px auto;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+a{
+  color:#4338ca;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.hero{
+  background:linear-gradient(135deg,#172554,#4338ca);
+  color:white;
+  padding:28px;
+  border-radius:20px;
+  margin-bottom:22px;
+}
+
+.hero h1{margin-top:0}
+.hero p{color:#e0e7ff;line-height:1.6}
+
+.timer-card{
+  background:white;
+  padding:25px 20px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.06);
+}
+
+.modes{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:12px 16px;
+  background:#e2e8f0;
+  color:#334155;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.modes button.active{
+  background:#4338ca;
+  color:white;
+}
+
+.clock{
+  width:240px;
+  height:240px;
+  max-width:100%;
+  border-radius:50%;
+  margin:10px auto 22px;
+  border:10px solid #e0e7ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:#f8fafc;
+  position:relative;
+}
+
+.clock strong{
+  font-size:48px;
+  color:#172554;
+}
+
+.clock span{
+  color:#64748b;
+  margin-top:5px;
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.primary{
+  background:#4338ca;
+  color:white;
+  min-width:110px;
+}
+
+.reset{
+  background:#fee2e2;
+  color:#dc2626;
+}
+
+.custom{
+  margin-top:22px;
+  padding-top:20px;
+  border-top:1px solid #e2e8f0;
+}
+
+.custom input{
+  width:100%;
+  max-width:180px;
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:9px;
+  margin:10px;
+  font-size:16px;
+}
+
+.custom button{
+  background:#0f766e;
+  color:white;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:20px;
+}
+
+.stat{
+  background:#eef2ff;
+  padding:18px;
+  border-radius:13px;
+}
+
+.stat strong{
+  display:block;
+  font-size:26px;
+  color:#4338ca;
+}
+
+.stat span{
+  font-size:13px;
+  color:#64748b;
+}
+
+.footer{
+  text-align:center;
+  color:#64748b;
+  margin-top:22px;
+  font-size:13px;
+}
+
+@media(max-width:400px){
+  .clock{width:210px;height:210px}
+  .clock strong{font-size:40px}
+  .timer-card{padding:20px 12px}
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <div class="topbar">
+    <a href="student-zone.html">← Student Zone</a>
+    <a href="index.html">OneHub Home</a>
+  </div>
+
+  <section class="hero">
+    <h1>⏱️ Study Timer</h1>
+    <p>Stay focused, take breaks and make every study session productive.</p>
+  </section>
+
+  <section class="timer-card">
+
+    <div class="modes">
+      <button class="active" data-mode="study">Study</button>
+      <button data-mode="short">Short Break</button>
+      <button data-mode="long">Long Break</button>
+    </div>
+
+    <div class="clock">
+      <strong id="time">25:00</strong>
+      <span id="modeLabel">Study Session</span>
+    </div>
+
+    <div class="controls">
+      <button class="primary" id="startBtn">Start</button>
+      <button class="reset" id="resetBtn">Reset</button>
+    </div>
+
+    <div class="custom">
+      <h3>⚙️ Custom Timer</h3>
+      <p>Set your own study time in minutes.</p>
+
+      <input
+        type="number"
+        id="customMinutes"
+        min="1"
+        max="180"
+        placeholder="Minutes"
+      >
+
+      <br>
+
+      <button id="setCustom">Set Custom Time</button>
+    </div>
+
+  </section>
+
+  <section class="stats">
+
+    <div class="stat">
+      <strong id="sessions">0</strong>
+      <span>Completed Sessions</span>
+    </div>
+
+    <div class="stat">
+      <strong id="focusTime">0</strong>
+      <span>Focus Minutes</span>
+    </div>
+
+  </section>
+
+  <p class="footer">OneHub • Smart Study Tools</p>
+
+</main>
+
+<script>
+const timeDisplay=document.getElementById("time");
+const modeLabel=document.getElementById("modeLabel");
+const startBtn=document.getElementById("startBtn");
+const resetBtn=document.getElementById("resetBtn");
+const modeButtons=document.querySelectorAll("[data-mode]");
+
+const durations={
+  study:25*60,
+  short:5*60,
+  long:15*60
+};
+
+let mode="study";
+let remaining=durations.study;
+let timer=null;
+let running=false;
+let sessions=0;
+let focusMinutes=0;
+let sessionStart=null;
+let customMode=false;
+
+function formatTime(seconds){
+  const minutes=Math.floor(seconds/60);
+  const secs=seconds%60;
+
+  return String(minutes).padStart(2,"0")+":"+
+         String(secs).padStart(2,"0");
+}
+
+function updateDisplay(){
+  timeDisplay.textContent=formatTime(remaining);
+}
+
+function updateStats(){
+  document.getElementById("sessions").textContent=sessions;
+  document.getElementById("focusTime").textContent=focusMinutes;
+}
+
+function stopTimer(){
+  clearInterval(timer);
+  timer=null;
+  running=false;
+  startBtn.textContent="Start";
+}
+
+function selectMode(newMode){
+  stopTimer();
+
+  customMode=false;
+  mode=newMode;
+  remaining=durations[mode];
+
+  modeButtons.forEach(button=>{
+    button.classList.toggle(
+      "active",
+      button.dataset.mode===mode
+    );
+  });
+
+  modeLabel.textContent={
+    study:"Study Session",
+    short:"Short Break",
+    long:"Long Break"
+  }[mode];
+
+  updateDisplay();
+}
+
+function finishTimer(){
+  stopTimer();
+  remaining=0;
+  updateDisplay();
+
+  if(mode==="study"){
+    sessions++;
+    focusMinutes+=durations.study/60;
+    updateStats();
+  }
+
+  alert(
+    mode==="study"
+      ? "Study session completed! Time for a break."
+      : "Break completed! Ready to study again?"
+  );
+}
+
+function tick(){
+  if(remaining>0){
+    remaining--;
+    updateDisplay();
+
+    if(remaining===0){
+      finishTimer();
+    }
+  }
+}
+
+function startTimer(){
+  if(running) return;
+
+  if(remaining<=0){
+    alert("Please select or set a timer first.");
+    return;
+  }
+
+  running=true;
+  startBtn.textContent="Pause";
+
+  timer=setInterval(tick,1000);
+}
+
+function pauseTimer(){
+  stopTimer();
+}
+
+startBtn.addEventListener("click",()=>{
+  if(running){
+    pauseTimer();
+  }else{
+    startTimer();
+  }
+});
+
+resetBtn.addEventListener("click",()=>{
+  stopTimer();
+
+  remaining=customMode
+    ? remaining
+    : durations[mode];
+
+  updateDisplay();
+});
+
+modeButtons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectMode(button.dataset.mode);
+  });
+});
+
+document.getElementById("setCustom").addEventListener("click",()=>{
+  const minutes=Number(
+    document.getElementById("customMinutes").value
+  );
+
+  if(!Number.isInteger(minutes)||minutes<1||minutes>180){
+    alert("Please enter a time between 1 and 180 minutes.");
+    return;
+  }
+
+  stopTimer();
+  customMode=true;
+  remaining=minutes*60;
+  modeLabel.textContent="Custom Study Session";
+
+  modeButtons.forEach(button=>{
+    button.classList.remove("active");
+  });
+
+  updateDisplay();
+});
+
+updateDisplay();
+updateStats();
+</script>
+
+</body>
+</html>
