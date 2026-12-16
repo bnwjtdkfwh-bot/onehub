@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dictionary | OneHub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
+header{background:#111827;color:white;padding:18px 20px}
+header a{color:#a5b4fc;text-decoration:none}
+main{max-width:750px;margin:35px auto;padding:16px}
+.hero{text-align:center;margin:35px 0}
+.hero h1{font-size:32px;margin-bottom:8px}
+.hero p{color:#64748b}
+.searchbox{display:flex;gap:8px;margin-top:25px}
+input{flex:1;min-width:0;padding:15px;border:1px solid #d1d5db;border-radius:10px;font-size:16px}
+button{border:0;background:#4f46e5;color:white;padding:14px 20px;border-radius:10px;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6}
+.card{background:white;border-radius:16px;padding:22px;margin-top:22px;box-shadow:0 4px 18px #0000000b}
+.word{font-size:28px;font-weight:bold}
+.phonetic{color:#64748b;margin-top:6px}
+.meaning{line-height:1.6;margin-top:18px}
+.section{margin-top:20px}
+.section h3{font-size:15px;color:#64748b;margin-bottom:8px}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;padding:7px 11px;border-radius:20px;margin:3px;font-size:13px}
+.example{background:#f8fafc;padding:12px;border-radius:9px;line-height:1.5}
+.status{color:#64748b;margin-top:15px;text-align:center}
+@media(max-width:480px){.searchbox{flex-direction:column}.searchbox button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<a href="/onehub/student-zone.html">← Back to Student Zone</a>
+</header>
+
+<main>
+<div class="hero">
+<h1>OneHub Dictionary</h1>
+<p>Discover meanings. Learn new words. Improve your vocabulary.</p>
+</div>
+
+<div class="searchbox">
+<input id="wordInput" type="text" placeholder="Enter an English word..." autocomplete="off">
+<button id="searchBtn" onclick="searchWord()">Search</button>
+</div>
+
+<div id="status" class="status">Search any English word to get started.</div>
+<div id="result"></div>
+</main>
+
+<script>
+const input=document.getElementById("wordInput");
+const result=document.getElementById("result");
+const statusBox=document.getElementById("status");
+const button=document.getElementById("searchBtn");
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchWord();
+});
+
+function makeSection(title,content){
+ if(!content)return "";
+ return `<div class="section"><h3>${title}</h3>${content}</div>`;
+}
+
+function safeText(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function searchWord(){
+ const word=input.value.trim();
+ if(!word){
+  statusBox.textContent="Please enter a word first.";
+  return;
+ }
+
+ button.disabled=true;
+ result.innerHTML="";
+ statusBox.textContent="Searching dictionary...";
+
+ try{
+  const response=await fetch(
+   "https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(word)
+  );
+
+  if(!response.ok)throw Error("Word not found. Please check the spelling.");
+
+  const data=await response.json();
+  const entry=data[0];
+
+  const phonetic=entry.phonetic ||
+   entry.phonetics?.find(p=>p.text)?.text || "";
+
+  let meaningsHTML="";
+
+  (entry.meanings||[]).forEach(meaning=>{
+   const definitions=(meaning.definitions||[]).map(item=>`
+    <div class="section">
+     <p>${safeText(item.definition)}</p>
+     ${item.example?`<div class="example">Example: ${safeText(item.example)}</div>`:""}
+    </div>
+   `).join("");
+
+   meaningsHTML+=`
+    <div class="section">
+     <h3>${safeText(meaning.partOfSpeech)}</h3>
+     ${definitions}
+    </div>
+   `;
+  });
+
+  const synonyms=[...new Set((entry.meanings||[]).flatMap(m=>m.synonyms||[]))];
+  const antonyms=[...new Set((entry.meanings||[]).flatMap(m=>m.antonyms||[]))];
+
+  const synonymHTML=synonyms.length
+   ?synonyms.slice(0,15).map(w=>`<span class="tag">${safeText(w)}</span>`).join("")
+   :"Not available";
+
+  const antonymHTML=antonyms.length
+   ?antonyms.slice(0,15).map(w=>`<span class="tag">${safeText(w)}</span>`).join("")
+   :"Not available";
+
+  const audio=entry.phonetics?.find(p=>p.audio)?.audio;
+
+  result.innerHTML=`
+   <div class="card">
+    <div class="word">${safeText(entry.word)}</div>
+    <div class="phonetic">${safeText(phonetic)}</div>
+    ${audio?`<button style="margin-top:12px" onclick="playAudio('${safeText(audio)}')">🔊 Listen</button>`:""}
+    <div class="meaning">${meaningsHTML}</div>
+    ${makeSection("Synonyms",synonymHTML)}
+    ${makeSection("Antonyms",antonymHTML)}
+   </div>
+  `;
+
+  statusBox.textContent="Dictionary result found!";
+ }catch(error){
+  statusBox.textContent=error.message;
+ }finally{
+  button.disabled=false;
+ }
+}
+
+function playAudio(url){
+ const audio=new Audio(url);
+ audio.play().catch(()=>alert("Audio could not be played."));
+}
+</script>
+</body>
+</html>
