@@ -98,13 +98,9 @@
       margin-top: 3px;
     }
 
-    .password-wrap {
-      position: relative;
-    }
+    .password-wrap { position: relative; }
 
-    .password-wrap input {
-      padding-right: 65px;
-    }
+    .password-wrap input { padding-right: 65px; }
 
     .password-wrap .toggle-password {
       position: absolute;
@@ -142,441 +138,445 @@
 </head>
 
 <body>
+<main class="login-box">
 
-  <main class="login-box">
+  <!-- LOGIN -->
+  <section id="loginSection">
+    <h1>🎓 Student Login</h1>
+    <p class="subtitle">Sign in to access OneHub Student Zone.</p>
 
-    <!-- LOGIN -->
+    <form id="loginForm">
+      <label for="loginEmail">Email Address</label>
+      <input id="loginEmail" type="email" required
+        autocomplete="email" placeholder="Enter your email">
 
-    <section id="loginSection">
+      <label for="loginPassword">Password</label>
+      <div class="password-wrap">
+        <input id="loginPassword" type="password" required
+          autocomplete="current-password" placeholder="Enter password">
+        <button type="button" class="toggle-password"
+          data-target="loginPassword">Show</button>
+      </div>
 
-      <h1>🎓 Student Login</h1>
+      <button type="submit" id="loginBtn">Login</button>
+    </form>
 
-      <p class="subtitle">
-        Sign in to access OneHub Student Zone.
-      </p>
+    <p class="switch-text">
+      First time here? <a id="showRegister">Create an account</a>
+    </p>
+  </section>
 
-      <form id="loginForm">
+  <!-- REGISTRATION -->
+  <section id="registerSection" hidden>
+    <h1>📝 Student Registration</h1>
+    <p class="subtitle">Create your OneHub Student account.</p>
 
-        <label for="loginEmail">Email Address</label>
-        <input id="loginEmail" type="email"
-          required autocomplete="email"
-          placeholder="Enter your email">
+    <form id="registerForm">
+      <label for="studentName">Student Name</label>
+      <input id="studentName" type="text" required maxlength="100"
+        autocomplete="name" placeholder="Enter student name">
 
-        <label for="loginPassword">Password</label>
+      <label for="registerEmail">Email Address</label>
+      <input id="registerEmail" type="email" required
+        autocomplete="email" placeholder="Enter email address">
 
-        <div class="password-wrap">
-          <input id="loginPassword" type="password"
-            required autocomplete="current-password"
-            placeholder="Enter password">
+      <label for="schoolName">School Name / College Name</label>
+      <input id="schoolName" type="text" required maxlength="150"
+        placeholder="Enter school or college name">
 
-          <button type="button" class="toggle-password"
-            data-target="loginPassword">Show</button>
-        </div>
+      <label for="parentMobile">Parent/Guardian Mobile Number</label>
+      <input id="parentMobile" type="tel" required
+        inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+        placeholder="Enter 10-digit mobile number">
 
-        <button type="submit" id="loginBtn">
-          Login
-        </button>
+      <label for="dateOfBirth">Date of Birth</label>
+      <input id="dateOfBirth" type="date" required>
 
-      </form>
+      <label for="registerPassword">Create Password</label>
+      <div class="password-wrap">
+        <input id="registerPassword" type="password" required
+          minlength="8" autocomplete="new-password"
+          placeholder="Minimum 8 characters">
+        <button type="button" class="toggle-password"
+          data-target="registerPassword">Show</button>
+      </div>
 
-      <p class="switch-text">
-        First time here?
-        <a id="showRegister">Create an account</a>
-      </p>
+      <label for="confirmPassword">Confirm Password</label>
+      <div class="password-wrap">
+        <input id="confirmPassword" type="password" required
+          minlength="8" autocomplete="new-password"
+          placeholder="Enter password again">
+        <button type="button" class="toggle-password"
+          data-target="confirmPassword">Show</button>
+      </div>
 
-    </section>
+      <label class="consent">
+        <input id="guardianConsent" type="checkbox" required>
+        <span>
+          I am the parent/guardian or have their permission to
+          submit this student's information and create this account.
+        </span>
+      </label>
 
+      <button type="submit" id="registerBtn">
+        Create Student Account
+      </button>
+    </form>
 
-    <!-- REGISTRATION -->
+    <p class="switch-text">
+      Already registered? <a id="showLogin">Login here</a>
+    </p>
+  </section>
 
-    <section id="registerSection" hidden>
+  <!-- COMPLETE PROFILE FOR EXISTING ACCOUNTS -->
+  <section id="completeSection" hidden>
+    <h1>Complete Your Profile</h1>
+    <p class="subtitle">
+      Please complete your student details before entering Student Zone.
+    </p>
 
-      <h1>📝 Student Registration</h1>
+    <form id="completeForm">
+      <label for="completeName">Student Name</label>
+      <input id="completeName" type="text" required maxlength="100">
 
-      <p class="subtitle">
-        Complete the form to create your OneHub Student account.
-      </p>
+      <label for="completeSchool">School Name / College Name</label>
+      <input id="completeSchool" type="text" required maxlength="150">
 
-      <form id="registerForm">
+      <label for="completeMobile">Parent/Guardian Mobile Number</label>
+      <input id="completeMobile" type="tel" required
+        inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+        placeholder="Enter 10-digit mobile number">
 
-        <label for="studentName">Student Name</label>
-        <input id="studentName" type="text"
-          required maxlength="100"
-          autocomplete="name"
-          placeholder="Enter student name">
+      <label for="completeDob">Date of Birth</label>
+      <input id="completeDob" type="date" required>
 
-        <label for="registerEmail">Email Address</label>
-        <input id="registerEmail" type="email"
-          required autocomplete="email"
-          placeholder="Enter email address">
+      <label class="consent">
+        <input id="completeConsent" type="checkbox" required>
+        <span>
+          I am the parent/guardian or have their permission to
+          submit this student's information.
+        </span>
+      </label>
 
-        <label for="schoolName">School Name</label>
-        <input id="schoolName" type="text"
-          required maxlength="150"
-          placeholder="Enter school name">
+      <button type="submit" id="completeBtn">Save Profile</button>
+    </form>
 
-        <label for="parentMobile">
-          Parent/Guardian Mobile Number
-        </label>
+    <button type="button" id="logoutBtn">Logout</button>
+  </section>
 
-        <input id="parentMobile" type="tel"
-          required inputmode="numeric"
-          pattern="[0-9]{10}"
-          maxlength="10"
-          placeholder="Enter 10-digit mobile number">
+  <p id="message" role="status" aria-live="polite"></p>
 
-        <label for="dateOfBirth">Date of Birth</label>
-        <input id="dateOfBirth" type="date" required>
+  <a class="back" href="index.html">← Back to OneHub</a>
+</main>
 
-        <label for="registerPassword">Create Password</label>
+<script type="module">
+  import { createClient } from
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-        <div class="password-wrap">
-          <input id="registerPassword" type="password"
-            required minlength="8"
-            autocomplete="new-password"
-            placeholder="Minimum 8 characters">
+  const SUPABASE_URL =
+    "https://gxrxeuslzqfjtpgqprpf.supabase.co";
 
-          <button type="button" class="toggle-password"
-            data-target="registerPassword">Show</button>
-        </div>
+  const SUPABASE_KEY =
+    "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
 
-        <label for="confirmPassword">Confirm Password</label>
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        <div class="password-wrap">
-          <input id="confirmPassword" type="password"
-            required minlength="8"
-            autocomplete="new-password"
-            placeholder="Enter password again">
+  const loginSection = document.getElementById("loginSection");
+  const registerSection = document.getElementById("registerSection");
+  const completeSection = document.getElementById("completeSection");
+  const message = document.getElementById("message");
 
-          <button type="button" class="toggle-password"
-            data-target="confirmPassword">Show</button>
-        </div>
+  function showMessage(text) {
+    message.textContent = text;
+  }
 
-        <label class="consent">
-          <input id="guardianConsent" type="checkbox" required>
-          <span>
-            I am the parent/guardian or have their permission
-            to submit this student's information and create
-            this account.
-          </span>
-        </label>
+  function showSection(section) {
+    loginSection.hidden = section !== "login";
+    registerSection.hidden = section !== "register";
+    completeSection.hidden = section !== "complete";
+    showMessage("");
+  }
 
-        <button type="submit" id="registerBtn">
-          Create Student Account
-        </button>
+  function validDob(dob) {
+    return dob && dob < new Date().toISOString().slice(0, 10);
+  }
 
-      </form>
+  function getDetailsFromMetadata(user) {
+    const meta = user.user_metadata || {};
 
-      <p class="switch-text">
-        Already registered?
-        <a id="showLogin">Login here</a>
-      </p>
+    return {
+      student_name: meta.student_name || "",
+      school_name: meta.school_name || "",
+      mobile_number: meta.mobile_number || "",
+      date_of_birth: meta.date_of_birth || ""
+    };
+  }
 
-    </section>
-
-    <p id="message" role="status" aria-live="polite"></p>
-
-    <a class="back" href="index.html">
-      ← Back to OneHub
-    </a>
-
-  </main>
-
-
-  <script type="module">
-
-    import { createClient } from
-      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-    const SUPABASE_URL =
-      "https://gxrxeuslzqfjtpgqprpf.supabase.co";
-
-    const SUPABASE_KEY =
-      "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
-
-    const supabase = createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
+  function detailsAreComplete(details) {
+    return Boolean(
+      details.student_name &&
+      details.school_name &&
+      /^[0-9]{10}$/.test(details.mobile_number || "") &&
+      validDob(details.date_of_birth)
     );
+  }
 
-    const loginSection =
-      document.getElementById("loginSection");
+  function showCompleteForm(details = {}) {
+    document.getElementById("completeName").value =
+      details.student_name || "";
 
-    const registerSection =
-      document.getElementById("registerSection");
+    document.getElementById("completeSchool").value =
+      details.school_name || "";
 
-    const message =
-      document.getElementById("message");
+    document.getElementById("completeMobile").value =
+      details.mobile_number || "";
 
-    function showMessage(text) {
-      message.textContent = text;
+    document.getElementById("completeDob").value =
+      details.date_of_birth || "";
+
+    showSection("complete");
+    showMessage("Your account is signed in. Please complete your profile.");
+  }
+
+  // SHOW / HIDE PASSWORD
+  document.querySelectorAll(".toggle-password").forEach(button => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.target);
+      const hidden = input.type === "password";
+      input.type = hidden ? "text" : "password";
+      button.textContent = hidden ? "Hide" : "Show";
+    });
+  });
+
+  // SWITCH FORMS
+  document.getElementById("showRegister").addEventListener("click", () => {
+    showSection("register");
+  });
+
+  document.getElementById("showLogin").addEventListener("click", () => {
+    showSection("login");
+  });
+
+  // CHECK OR CREATE PROFILE
+  async function checkOrCreateProfile(user, suppliedDetails = null) {
+    const { data: existing, error: checkError } = await supabase
+      .from("student_profiles")
+      .select("id")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (checkError) throw checkError;
+
+    if (existing) {
+      window.location.href = "student-zone.html";
+      return;
     }
 
+    const details = suppliedDetails || getDetailsFromMetadata(user);
 
-    // SHOW / HIDE PASSWORD
+    if (!detailsAreComplete(details)) {
+      showCompleteForm(details);
+      return;
+    }
 
-    document.querySelectorAll(".toggle-password")
-      .forEach(button => {
+    await insertStudentProfile(user, details);
+    window.location.href = "student-zone.html";
+  }
 
-        button.addEventListener("click", () => {
-
-          const input = document.getElementById(
-            button.dataset.target
-          );
-
-          const isHidden = input.type === "password";
-
-          input.type = isHidden ? "text" : "password";
-
-          button.textContent = isHidden ? "Hide" : "Show";
-
-        });
-
+  // INSERT PROFILE
+  async function insertStudentProfile(user, details) {
+    const { error } = await supabase
+      .from("student_profiles")
+      .insert({
+        id: user.id,
+        email: user.email,
+        student_name: details.student_name.trim(),
+        school_name: details.school_name.trim(),
+        mobile_number: details.mobile_number.trim(),
+        date_of_birth: details.date_of_birth
       });
 
+    if (error) throw error;
+  }
 
-    // SWITCH SECTIONS
+  // LOGIN
+  document.getElementById("loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
 
-    document.getElementById("showRegister")
-      .addEventListener("click", () => {
+    const button = document.getElementById("loginBtn");
+    button.disabled = true;
+    button.textContent = "Logging in...";
+    showMessage("Please wait...");
 
-        loginSection.hidden = true;
-        registerSection.hidden = false;
+    try {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
 
-        showMessage("");
-
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
       });
-
-    document.getElementById("showLogin")
-      .addEventListener("click", () => {
-
-        registerSection.hidden = true;
-        loginSection.hidden = false;
-
-        showMessage("");
-
-      });
-
-
-    // SAVE STUDENT PROFILE
-
-    async function saveStudentProfile(user) {
-
-      const profile = user.user_metadata || {};
-
-      const studentName = profile.student_name;
-      const schoolName = profile.school_name;
-      const mobile = profile.mobile_number;
-      const dob = profile.date_of_birth;
-
-      if (!studentName || !schoolName || !mobile || !dob) {
-
-        throw new Error(
-          "Your student details are missing from this account. " +
-          "Please contact the administrator to complete your profile."
-        );
-
-      }
-
-      const { data: existing, error: checkError } =
-        await supabase
-          .from("student_profiles")
-          .select("id")
-          .eq("id", user.id)
-          .maybeSingle();
-
-      if (checkError) throw checkError;
-
-      if (existing) return;
-
-      const { error } = await supabase
-        .from("student_profiles")
-        .insert({
-          id: user.id,
-          email: user.email,
-          student_name: studentName,
-          school_name: schoolName,
-          mobile_number: mobile,
-          date_of_birth: dob
-        });
 
       if (error) throw error;
 
+      await checkOrCreateProfile(data.user);
+
+    } catch (error) {
+      showMessage(error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Login";
+    }
+  });
+
+  // REGISTRATION
+  document.getElementById("registerForm").addEventListener("submit", async e => {
+    e.preventDefault();
+
+    const studentName = document.getElementById("studentName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const schoolName = document.getElementById("schoolName").value.trim();
+    const mobile = document.getElementById("parentMobile").value.trim();
+    const dob = document.getElementById("dateOfBirth").value;
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    const button = document.getElementById("registerBtn");
+
+    if (password !== confirmPassword) {
+      showMessage("Passwords do not match.");
+      return;
     }
 
+    if (password.length < 8) {
+      showMessage("Password must be at least 8 characters.");
+      return;
+    }
 
-    // LOGIN
+    if (!/^[0-9]{10}$/.test(mobile)) {
+      showMessage("Please enter a valid 10-digit mobile number.");
+      return;
+    }
 
-    document.getElementById("loginForm")
-      .addEventListener("submit", async (e) => {
+    if (!validDob(dob)) {
+      showMessage("Please enter a valid date of birth.");
+      return;
+    }
 
-        e.preventDefault();
+    if (!document.getElementById("guardianConsent").checked) {
+      showMessage("Parent/Guardian permission is required.");
+      return;
+    }
 
-        const email =
-          document.getElementById("loginEmail").value.trim();
+    button.disabled = true;
+    button.textContent = "Creating account...";
+    showMessage("Please wait...");
 
-        const password =
-          document.getElementById("loginPassword").value;
+    const registrationDetails = {
+      student_name: studentName,
+      school_name: schoolName,
+      mobile_number: mobile,
+      date_of_birth: dob
+    };
 
-        const button =
-          document.getElementById("loginBtn");
-
-        button.disabled = true;
-        button.textContent = "Logging in...";
-
-        showMessage("Please wait...");
-
-        try {
-
-          const { data, error } =
-            await supabase.auth.signInWithPassword({
-              email,
-              password
-            });
-
-          if (error) throw error;
-
-          await saveStudentProfile(data.user);
-
-          window.location.href = "student-zone.html";
-
-        } catch (error) {
-
-          showMessage(error.message);
-
-          // Do not leave an incomplete login session active.
-          await supabase.auth.signOut();
-
-        } finally {
-
-          button.disabled = false;
-          button.textContent = "Login";
-
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo:
+            window.location.origin + "/onehub/student-login.html",
+          data: registrationDetails
         }
-
       });
 
+      if (error) throw error;
 
-    // REGISTRATION
+      if (data.session && data.user) {
+        await checkOrCreateProfile(data.user, registrationDetails);
+        return;
+      }
 
-    document.getElementById("registerForm")
-      .addEventListener("submit", async (e) => {
+      showMessage(
+        "Registration successful! Please verify your email. " +
+        "After verification, return here and login."
+      );
 
-        e.preventDefault();
+    } catch (error) {
+      showMessage(error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Create Student Account";
+    }
+  });
 
-        const studentName =
-          document.getElementById("studentName").value.trim();
+  // COMPLETE MISSING PROFILE
+  document.getElementById("completeForm").addEventListener("submit", async e => {
+    e.preventDefault();
 
-        const email =
-          document.getElementById("registerEmail").value.trim();
+    const button = document.getElementById("completeBtn");
 
-        const schoolName =
-          document.getElementById("schoolName").value.trim();
+    const details = {
+      student_name: document.getElementById("completeName").value.trim(),
+      school_name: document.getElementById("completeSchool").value.trim(),
+      mobile_number: document.getElementById("completeMobile").value.trim(),
+      date_of_birth: document.getElementById("completeDob").value
+    };
 
-        const mobile =
-          document.getElementById("parentMobile").value.trim();
+    if (!/^[0-9]{10}$/.test(details.mobile_number)) {
+      showMessage("Please enter a valid 10-digit mobile number.");
+      return;
+    }
 
-        const dob =
-          document.getElementById("dateOfBirth").value;
+    if (!validDob(details.date_of_birth)) {
+      showMessage("Please enter a valid date of birth.");
+      return;
+    }
 
-        const password =
-          document.getElementById("registerPassword").value;
+    if (!document.getElementById("completeConsent").checked) {
+      showMessage("Parent/Guardian permission is required.");
+      return;
+    }
 
-        const confirmPassword =
-          document.getElementById("confirmPassword").value;
+    button.disabled = true;
+    button.textContent = "Saving...";
 
-        const button =
-          document.getElementById("registerBtn");
+    try {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
 
+      if (sessionError) throw sessionError;
 
-        if (password !== confirmPassword) {
-          showMessage("Passwords do not match.");
-          return;
-        }
+      const user = sessionData.session?.user;
 
-        if (password.length < 8) {
-          showMessage("Password must be at least 8 characters.");
-          return;
-        }
+      if (!user) {
+        throw new Error("Session expired. Please login again.");
+      }
 
-        if (!document.getElementById("guardianConsent").checked) {
-          showMessage("Parent/Guardian permission is required.");
-          return;
-        }
+      await insertStudentProfile(user, details);
+      window.location.href = "student-zone.html";
 
-        if (!dob || new Date(dob + "T00:00:00") >= new Date()) {
-          showMessage("Please enter a valid date of birth.");
-          return;
-        }
+    } catch (error) {
+      showMessage(error.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Save Profile";
+    }
+  });
 
+  // LOGOUT
+  document.getElementById("logoutBtn").addEventListener("click", async () => {
+    const { error } = await supabase.auth.signOut();
 
-        button.disabled = true;
-        button.textContent = "Creating account...";
+    if (error) {
+      showMessage(error.message);
+      return;
+    }
 
-        showMessage("Please wait...");
+    showSection("login");
+    showMessage("You have been logged out.");
+  });
 
-        try {
-
-          const registrationDetails = {
-            student_name: studentName,
-            school_name: schoolName,
-            mobile_number: mobile,
-            date_of_birth: dob
-          };
-
-          const { data, error } =
-            await supabase.auth.signUp({
-
-              email,
-              password,
-
-              options: {
-
-                emailRedirectTo:
-                  window.location.origin +
-                  "/onehub/student-login.html",
-
-                data: registrationDetails
-
-              }
-
-            });
-
-          if (error) throw error;
-
-          if (!data.user) {
-            throw new Error("Account creation could not be confirmed.");
-          }
-
-          if (data.session) {
-
-            await saveStudentProfile(data.user);
-
-            window.location.href = "student-zone.html";
-
-            return;
-
-          }
-
-          showMessage(
-            "Registration successful! Please verify your email. " +
-            "After verification, return here and login."
-          );
-
-        } catch (error) {
-
-          showMessage(error.message);
-
-        } finally {
-
-          button.disabled = false;
-          button.textContent = "Create Student Account";
-
-        }
-
-      });
-
-  </script>
-
+</script>
 </body>
 </html>
