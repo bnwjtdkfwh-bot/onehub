@@ -53,7 +53,7 @@
       border-radius: 22px;
       background: linear-gradient(135deg, #172554, #4338ca);
       color: white;
-      margin: 20px 0 35px;
+      margin: 20px 0 25px;
     }
 
     .student-hero h1 {
@@ -67,6 +67,46 @@
       font-size: 16px;
       line-height: 1.6;
       margin: 8px 0;
+    }
+
+    .profile-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 35px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .profile-card h2 {
+      margin: 0 0 15px;
+      font-size: 21px;
+      color: #172033;
+    }
+
+    .profile-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 15px;
+    }
+
+    .profile-item {
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    .profile-item span {
+      display: block;
+      color: #64748b;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .profile-item strong {
+      color: #172033;
+      font-size: 14px;
+      overflow-wrap: anywhere;
     }
 
     .student-section { margin-top: 35px; }
@@ -151,15 +191,41 @@
     </div>
 
     <section class="student-hero">
-      <h1>Student Zone 🎓</h1>
-      <p>Your digital space to learn, practise, organise and grow.</p>
+      <h1 id="welcomeTitle">Welcome to Student Zone 🎓</h1>
+      <p id="welcomeMessage">Your digital space to learn, practise, organise and grow.</p>
       <p>Everything students need, all in one place.</p>
+    </section>
+
+    <section class="profile-card">
+      <h2>👤 My Student Profile</h2>
+
+      <div class="profile-details">
+        <div class="profile-item">
+          <span>Student Name</span>
+          <strong id="profileName">Loading...</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Email Address</span>
+          <strong id="profileEmail">Loading...</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>School / Institution</span>
+          <strong id="profileSchool">Not added</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Mobile Number</span>
+          <strong id="profileMobile">Not added</strong>
+        </div>
+      </div>
     </section>
 
     <section class="student-section">
       <h2>📚 Learning Resources</h2>
-      <div class="student-grid">
 
+      <div class="student-grid">
         <div class="student-card">
           <div class="student-icon">🏫</div>
           <h3>School Students</h3>
@@ -183,12 +249,12 @@
           <h3>Professional Courses</h3>
           <p>Explore professional learning opportunities.</p>
         </div>
-
       </div>
     </section>
 
     <section class="student-section">
       <h2>🛠️ Study Tools</h2>
+
       <div class="student-grid">
 
         <a class="student-card" href="/onehub/calculator.html">
@@ -281,6 +347,40 @@
       window.location.replace("/onehub/student-login.html");
       return;
     }
+
+    const user = data.session.user;
+
+    const { data: profile, error: profileError } = await supabase
+      .from("student_profiles")
+      .select("student_name, school_name, mobile_number")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (profileError) {
+      console.error("Profile loading error:", profileError.message);
+    }
+
+    const studentName =
+      profile?.student_name ||
+      user.user_metadata?.student_name ||
+      user.user_metadata?.full_name ||
+      "Student";
+
+    document.getElementById("welcomeTitle").textContent =
+      `Welcome back, ${studentName}! 🎓`;
+
+    document.getElementById("welcomeMessage").textContent =
+      "Great to see you! Ready to learn something new today?";
+
+    document.getElementById("profileName").textContent = studentName;
+    document.getElementById("profileEmail").textContent =
+      user.email || "Not available";
+
+    document.getElementById("profileSchool").textContent =
+      profile?.school_name || "Not added";
+
+    document.getElementById("profileMobile").textContent =
+      profile?.mobile_number || "Not added";
 
     loadingMessage.style.display = "none";
     studentContent.hidden = false;
