@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade Calculator | OneHub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
+header{background:#111827;color:white;padding:18px 20px}
+header a{color:#a5b4fc;text-decoration:none}
+main{max-width:800px;margin:25px auto;padding:16px}
+.card{background:white;padding:20px;border-radius:16px;margin:18px 0;box-shadow:0 4px 18px #0000000b}
+h1{margin-bottom:6px}
+.subtitle{color:#64748b}
+.subject{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px;align-items:center;margin:12px 0}
+input{width:100%;min-width:0;padding:12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+button{border:0;background:#4f46e5;color:white;padding:12px 16px;border-radius:9px;cursor:pointer;font-size:14px}
+.remove{background:#fee2e2;color:#b91c1c;padding:10px}
+.add{background:#e0e7ff;color:#3730a3}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.resultbox{background:#f1f5f9;padding:16px;border-radius:12px}
+.resultbox small{color:#64748b}
+.value{font-size:24px;font-weight:bold;margin-top:7px}
+.grade{font-size:36px;color:#4f46e5;font-weight:bold}
+.status{color:#64748b;margin-top:12px;font-size:14px}
+@media(max-width:520px){
+.subject{grid-template-columns:1fr 1fr}
+.subject input:first-child{grid-column:span 2}
+.remove{grid-column:span 2}
+.results{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<a href="/onehub/student-zone.html">← Back to Student Zone</a>
+</header>
+
+<main>
+<h1>Grade Calculator</h1>
+<p class="subtitle">Calculate your marks, percentage and grade easily.</p>
+
+<section class="card">
+<h2>Enter Subject Marks</h2>
+<p class="subtitle">Enter the subject name, maximum marks and marks obtained.</p>
+
+<div id="subjects"></div>
+
+<button class="add" onclick="addSubject()">+ Add Subject</button>
+<button onclick="calculate()">Calculate Result</button>
+<p id="error" class="status"></p>
+</section>
+
+<section class="card" id="result" style="display:none">
+<h2>Your Result</h2>
+<div class="results">
+<div class="resultbox">
+<small>Total Obtained</small>
+<div class="value" id="obtained"></div>
+</div>
+<div class="resultbox">
+<small>Maximum Marks</small>
+<div class="value" id="maximum"></div>
+</div>
+<div class="resultbox">
+<small>Percentage</small>
+<div class="value" id="percentage"></div>
+</div>
+<div class="resultbox">
+<small>Average Marks</small>
+<div class="value" id="average"></div>
+</div>
+</div>
+<div style="text-align:center;margin-top:25px">
+<small>Overall Grade</small>
+<div class="grade" id="grade"></div>
+<p id="remark"></p>
+</div>
+<button onclick="window.print()">Print Result</button>
+</section>
+</main>
+
+<script>
+let subjectCount=0;
+
+function addSubject(name="",max="",marks=""){
+ subjectCount++;
+ const id=subjectCount;
+ const div=document.createElement("div");
+ div.className="subject";
+ div.id="subject-"+id;
+
+ const nameInput=document.createElement("input");
+ nameInput.placeholder="Subject name";
+ nameInput.value=name;
+ nameInput.className="subject-name";
+
+ const maxInput=document.createElement("input");
+ maxInput.type="number";
+ maxInput.min="1";
+ maxInput.placeholder="Max marks";
+ maxInput.value=max;
+ maxInput.className="max-marks";
+
+ const marksInput=document.createElement("input");
+ marksInput.type="number";
+ marksInput.min="0";
+ marksInput.placeholder="Obtained";
+ marksInput.value=marks;
+ marksInput.className="obtained-marks";
+
+ const remove=document.createElement("button");
+ remove.className="remove";
+ remove.textContent="Remove";
+ remove.onclick=()=>div.remove();
+
+ div.append(nameInput,maxInput,marksInput,remove);
+ document.getElementById("subjects").appendChild(div);
+}
+
+function getGrade(p){
+ if(p>=90)return ["A+","Excellent work!"];
+ if(p>=80)return ["A","Very good work!"];
+ if(p>=70)return ["B","Good work!"];
+ if(p>=60)return ["C","Keep improving!"];
+ if(p>=50)return ["D","Keep practising!"];
+ if(p>=33)return ["E","You have passed."];
+ return ["F","Below the 33% pass threshold."];
+}
+
+function calculate(){
+ const rows=document.querySelectorAll(".subject");
+ const error=document.getElementById("error");
+ let totalObtained=0;
+ let totalMaximum=0;
+ let subjectTotal=0;
+
+ if(rows.length===0){
+  error.textContent="Please add at least one subject.";
+  return;
+ }
+
+ for(const row of rows){
+  const name=row.querySelector(".subject-name").value.trim();
+  const max=row.querySelector(".max-marks").value;
+  const marks=row.querySelector(".obtained-marks").value;
+
+  if(!name||max===""||marks===""){
+   error.textContent="Please fill all fields for every subject.";
+   return;
+  }
+
+  const maxNum=Number(max);
+  const marksNum=Number(marks);
+
+  if(!Number.isFinite(maxNum)||!Number.isFinite(marksNum)||
+     maxNum<=0||marksNum<0||marksNum>maxNum){
+   error.textContent="Check your marks. Obtained marks cannot exceed maximum marks.";
+   return;
+  }
+
+  totalMaximum+=maxNum;
+  totalObtained+=marksNum;
+  subjectTotal++;
+ }
+
+ const percentage=(totalObtained/totalMaximum)*100;
+ const average=totalObtained/subjectTotal;
+ const [grade,remark]=getGrade(percentage);
+
+ document.getElementById("obtained").textContent=
+ totalObtained.toFixed(2);
+ document.getElementById("maximum").textContent=
+ totalMaximum.toFixed(2);
+ document.getElementById("percentage").textContent=
+ percentage.toFixed(2)+"%";
+ document.getElementById("average").textContent=
+ average.toFixed(2);
+ document.getElementById("grade").textContent=grade;
+ document.getElementById("remark").textContent=remark;
+
+ document.getElementById("result").style.display="block";
+ error.textContent="";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+addSubject("English",100,"");
+addSubject("Mathematics",100,"");
+addSubject("Science",100,"");
+addSubject("Social Science",100,"");
+addSubject("Computer",100,"");
+</script>
+</body>
+</html>
