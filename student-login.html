@@ -65,11 +65,6 @@
       cursor: pointer;
     }
 
-    button.secondary {
-      background: #e0e7ff;
-      color: #3730a3;
-    }
-
     button:disabled {
       opacity: .6;
       cursor: not-allowed;
@@ -150,8 +145,6 @@
 
   <main class="login-box">
 
-    <!-- LOGIN SECTION -->
-
     <section id="loginSection">
       <h1>🎓 Student Login</h1>
 
@@ -177,9 +170,7 @@
             data-target="loginPassword">Show</button>
         </div>
 
-        <button type="submit" id="loginBtn">
-          Login
-        </button>
+        <button type="submit" id="loginBtn">Login</button>
 
       </form>
 
@@ -189,8 +180,6 @@
       </p>
     </section>
 
-
-    <!-- REGISTRATION SECTION -->
 
     <section id="registerSection" hidden>
 
@@ -257,7 +246,6 @@
 
         <label class="consent">
           <input id="guardianConsent" type="checkbox" required>
-
           <span>
             I am the parent/guardian or have their permission
             to submit this student's information and create
@@ -339,7 +327,7 @@
       });
 
 
-    // SWITCH BETWEEN LOGIN AND REGISTER
+    // SWITCH LOGIN AND REGISTER
 
     document.getElementById("showRegister")
       .addEventListener("click", () => {
@@ -368,6 +356,21 @@
 
       const profile = user.user_metadata || {};
 
+      const studentName = profile.student_name;
+      const schoolName = profile.school_name;
+      const mobile = profile.mobile_number;
+      const dob = profile.date_of_birth;
+
+      if (!studentName || !schoolName || !mobile || !dob) {
+
+        throw new Error(
+          "Student profile details are missing. " +
+          "This account may have been created before registration " +
+          "details were saved. Please contact the administrator."
+        );
+
+      }
+
       const { data: existing, error: checkError } =
         await supabase
           .from("student_profiles")
@@ -384,10 +387,10 @@
         .insert({
           id: user.id,
           email: user.email,
-          student_name: profile.student_name,
-          school_name: profile.school_name,
-          mobile_number: profile.mobile_number,
-          date_of_birth: profile.date_of_birth
+          student_name: studentName,
+          school_name: schoolName,
+          mobile_number: mobile,
+          date_of_birth: dob
         });
 
       if (error) throw error;
@@ -444,7 +447,7 @@
       });
 
 
-    // FIRST-TIME STUDENT REGISTRATION
+    // STUDENT REGISTRATION
 
     document.getElementById("registerForm")
       .addEventListener("submit", async (e) => {
@@ -491,7 +494,7 @@
           return;
         }
 
-        if (new Date(dob) >= new Date()) {
+        if (!dob || new Date(dob) >= new Date()) {
           showMessage("Please enter a valid date of birth.");
           return;
         }
@@ -517,12 +520,10 @@
                   "/onehub/student-login.html",
 
                 data: {
-
                   student_name: studentName,
                   school_name: schoolName,
                   mobile_number: mobile,
                   date_of_birth: dob
-
                 }
 
               }
