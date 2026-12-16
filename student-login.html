@@ -103,6 +103,27 @@
       margin-top: 3px;
     }
 
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 65px;
+    }
+
+    .password-wrap .toggle-password {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: auto;
+      margin: 0;
+      padding: 6px 8px;
+      background: transparent;
+      color: #4338ca;
+      font-size: 13px;
+    }
+
     #message {
       margin-top: 18px;
       line-height: 1.5;
@@ -129,24 +150,37 @@
 
   <main class="login-box">
 
+    <!-- LOGIN SECTION -->
+
     <section id="loginSection">
       <h1>🎓 Student Login</h1>
+
       <p class="subtitle">
         Sign in to access OneHub Student Zone.
       </p>
 
       <form id="loginForm">
+
         <label for="loginEmail">Email Address</label>
         <input id="loginEmail" type="email"
           required autocomplete="email"
           placeholder="Enter your email">
 
         <label for="loginPassword">Password</label>
-        <input id="loginPassword" type="password"
-          required autocomplete="current-password"
-          placeholder="Enter password">
 
-        <button type="submit" id="loginBtn">Login</button>
+        <div class="password-wrap">
+          <input id="loginPassword" type="password"
+            required autocomplete="current-password"
+            placeholder="Enter password">
+
+          <button type="button" class="toggle-password"
+            data-target="loginPassword">Show</button>
+        </div>
+
+        <button type="submit" id="loginBtn">
+          Login
+        </button>
+
       </form>
 
       <p class="switch-text">
@@ -155,8 +189,13 @@
       </p>
     </section>
 
+
+    <!-- REGISTRATION SECTION -->
+
     <section id="registerSection" hidden>
+
       <h1>📝 Student Registration</h1>
+
       <p class="subtitle">
         Complete the form to create your OneHub Student account.
       </p>
@@ -179,9 +218,12 @@
           required maxlength="150"
           placeholder="Enter school name">
 
-        <label for="parentMobile">Parent/Guardian Mobile Number</label>
+        <label for="parentMobile">
+          Parent/Guardian Mobile Number
+        </label>
+
         <input id="parentMobile" type="tel"
-          required inputmode="tel"
+          required inputmode="numeric"
           pattern="[0-9]{10}"
           maxlength="10"
           placeholder="Enter 10-digit mobile number">
@@ -190,19 +232,32 @@
         <input id="dateOfBirth" type="date" required>
 
         <label for="registerPassword">Create Password</label>
-        <input id="registerPassword" type="password"
-          required minlength="8"
-          autocomplete="new-password"
-          placeholder="Minimum 8 characters">
+
+        <div class="password-wrap">
+          <input id="registerPassword" type="password"
+            required minlength="8"
+            autocomplete="new-password"
+            placeholder="Minimum 8 characters">
+
+          <button type="button" class="toggle-password"
+            data-target="registerPassword">Show</button>
+        </div>
 
         <label for="confirmPassword">Confirm Password</label>
-        <input id="confirmPassword" type="password"
-          required minlength="8"
-          autocomplete="new-password"
-          placeholder="Enter password again">
+
+        <div class="password-wrap">
+          <input id="confirmPassword" type="password"
+            required minlength="8"
+            autocomplete="new-password"
+            placeholder="Enter password again">
+
+          <button type="button" class="toggle-password"
+            data-target="confirmPassword">Show</button>
+        </div>
 
         <label class="consent">
           <input id="guardianConsent" type="checkbox" required>
+
           <span>
             I am the parent/guardian or have their permission
             to submit this student's information and create
@@ -213,19 +268,24 @@
         <button type="submit" id="registerBtn">
           Create Student Account
         </button>
+
       </form>
 
       <p class="switch-text">
         Already registered?
         <a id="showLogin">Login here</a>
       </p>
+
     </section>
 
     <p id="message" role="status" aria-live="polite"></p>
 
-    <a class="back" href="index.html">← Back to OneHub</a>
+    <a class="back" href="index.html">
+      ← Back to OneHub
+    </a>
 
   </main>
+
 
   <script type="module">
 
@@ -256,19 +316,53 @@
       message.textContent = text;
     }
 
+
+    // SHOW / HIDE PASSWORD
+
+    document.querySelectorAll(".toggle-password")
+      .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+          const input = document.getElementById(
+            button.dataset.target
+          );
+
+          const isHidden = input.type === "password";
+
+          input.type = isHidden ? "text" : "password";
+
+          button.textContent = isHidden ? "Hide" : "Show";
+
+        });
+
+      });
+
+
+    // SWITCH BETWEEN LOGIN AND REGISTER
+
     document.getElementById("showRegister")
       .addEventListener("click", () => {
+
         loginSection.hidden = true;
         registerSection.hidden = false;
+
         showMessage("");
+
       });
 
     document.getElementById("showLogin")
       .addEventListener("click", () => {
+
         registerSection.hidden = true;
         loginSection.hidden = false;
+
         showMessage("");
+
       });
+
+
+    // SAVE STUDENT PROFILE
 
     async function saveStudentProfile(user) {
 
@@ -297,7 +391,9 @@
         });
 
       if (error) throw error;
+
     }
+
 
     // STUDENT LOGIN
 
@@ -317,9 +413,11 @@
 
         button.disabled = true;
         button.textContent = "Logging in...";
+
         showMessage("Please wait...");
 
         try {
+
           const { data, error } =
             await supabase.auth.signInWithPassword({
               email,
@@ -333,13 +431,18 @@
           window.location.href = "student-zone.html";
 
         } catch (error) {
+
           showMessage(error.message);
+
         } finally {
+
           button.disabled = false;
           button.textContent = "Login";
+
         }
 
       });
+
 
     // FIRST-TIME STUDENT REGISTRATION
 
@@ -372,6 +475,7 @@
         const button =
           document.getElementById("registerBtn");
 
+
         if (password !== confirmPassword) {
           showMessage("Passwords do not match.");
           return;
@@ -392,47 +496,66 @@
           return;
         }
 
+
         button.disabled = true;
         button.textContent = "Creating account...";
+
         showMessage("Please wait...");
 
         try {
+
           const { data, error } =
             await supabase.auth.signUp({
+
               email,
               password,
+
               options: {
+
                 emailRedirectTo:
                   window.location.origin +
                   "/onehub/student-login.html",
 
                 data: {
+
                   student_name: studentName,
                   school_name: schoolName,
                   mobile_number: mobile,
                   date_of_birth: dob
+
                 }
+
               }
+
             });
 
           if (error) throw error;
 
           if (data.session && data.user) {
+
             await saveStudentProfile(data.user);
+
             window.location.href = "student-zone.html";
+
             return;
+
           }
 
           showMessage(
-            "Registration successful! Please verify your email. " +
-            "After verification, return here and login with your email and password."
+            "Registration successful! Please check your email " +
+            "to verify your account. After verification, return " +
+            "here and login with your email and password."
           );
 
         } catch (error) {
+
           showMessage(error.message);
+
         } finally {
+
           button.disabled = false;
           button.textContent = "Create Student Account";
+
         }
 
       });
