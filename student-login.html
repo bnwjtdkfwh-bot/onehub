@@ -145,7 +145,10 @@
 
   <main class="login-box">
 
+    <!-- LOGIN -->
+
     <section id="loginSection">
+
       <h1>🎓 Student Login</h1>
 
       <p class="subtitle">
@@ -170,7 +173,9 @@
             data-target="loginPassword">Show</button>
         </div>
 
-        <button type="submit" id="loginBtn">Login</button>
+        <button type="submit" id="loginBtn">
+          Login
+        </button>
 
       </form>
 
@@ -178,8 +183,11 @@
         First time here?
         <a id="showRegister">Create an account</a>
       </p>
+
     </section>
 
+
+    <!-- REGISTRATION -->
 
     <section id="registerSection" hidden>
 
@@ -327,7 +335,7 @@
       });
 
 
-    // SWITCH LOGIN AND REGISTER
+    // SWITCH SECTIONS
 
     document.getElementById("showRegister")
       .addEventListener("click", () => {
@@ -364,9 +372,8 @@
       if (!studentName || !schoolName || !mobile || !dob) {
 
         throw new Error(
-          "Student profile details are missing. " +
-          "This account may have been created before registration " +
-          "details were saved. Please contact the administrator."
+          "Your student details are missing from this account. " +
+          "Please contact the administrator to complete your profile."
         );
 
       }
@@ -398,7 +405,7 @@
     }
 
 
-    // STUDENT LOGIN
+    // LOGIN
 
     document.getElementById("loginForm")
       .addEventListener("submit", async (e) => {
@@ -437,6 +444,9 @@
 
           showMessage(error.message);
 
+          // Do not leave an incomplete login session active.
+          await supabase.auth.signOut();
+
         } finally {
 
           button.disabled = false;
@@ -447,7 +457,7 @@
       });
 
 
-    // STUDENT REGISTRATION
+    // REGISTRATION
 
     document.getElementById("registerForm")
       .addEventListener("submit", async (e) => {
@@ -494,7 +504,7 @@
           return;
         }
 
-        if (!dob || new Date(dob) >= new Date()) {
+        if (!dob || new Date(dob + "T00:00:00") >= new Date()) {
           showMessage("Please enter a valid date of birth.");
           return;
         }
@@ -506,6 +516,13 @@
         showMessage("Please wait...");
 
         try {
+
+          const registrationDetails = {
+            student_name: studentName,
+            school_name: schoolName,
+            mobile_number: mobile,
+            date_of_birth: dob
+          };
 
           const { data, error } =
             await supabase.auth.signUp({
@@ -519,12 +536,7 @@
                   window.location.origin +
                   "/onehub/student-login.html",
 
-                data: {
-                  student_name: studentName,
-                  school_name: schoolName,
-                  mobile_number: mobile,
-                  date_of_birth: dob
-                }
+                data: registrationDetails
 
               }
 
@@ -532,7 +544,11 @@
 
           if (error) throw error;
 
-          if (data.session && data.user) {
+          if (!data.user) {
+            throw new Error("Account creation could not be confirmed.");
+          }
+
+          if (data.session) {
 
             await saveStudentProfile(data.user);
 
@@ -543,9 +559,8 @@
           }
 
           showMessage(
-            "Registration successful! Please check your email " +
-            "to verify your account. After verification, return " +
-            "here and login with your email and password."
+            "Registration successful! Please verify your email. " +
+            "After verification, return here and login."
           );
 
         } catch (error) {
