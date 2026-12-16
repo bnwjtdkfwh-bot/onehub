@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Tools | OneHub</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
+header{background:#111827;color:white;padding:18px 20px}
+header a{color:#a5b4fc;text-decoration:none}
+main{max-width:850px;margin:25px auto;padding:16px}
+h1{margin-bottom:8px}
+.subtitle{color:#64748b;margin-top:0}
+.tool{background:white;padding:20px;margin:18px 0;border-radius:16px;box-shadow:0 4px 18px #0000000b}
+h2{font-size:19px;margin-top:0}
+input,button{font:inherit}
+input[type=file],input[type=text]{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:9px;margin:10px 0}
+button{background:#4f46e5;color:white;border:0;padding:12px 18px;border-radius:9px;cursor:pointer;margin-top:8px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.status{font-size:14px;color:#475569;margin-top:12px;white-space:pre-wrap}
+.hint{font-size:13px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<a href="/onehub/student-zone.html">← Back to Student Zone</a>
+</header>
+<main>
+<h1>PDF Tools</h1>
+<p class="subtitle">Manage your PDF files easily with OneHub.</p>
+
+<section class="tool">
+<h2>1. Merge PDFs</h2>
+<p class="hint">Select two or more PDF files to combine them.</p>
+<input id="mergeFiles" type="file" accept="application/pdf,.pdf" multiple>
+<button onclick="mergePDFs()">Merge PDFs</button>
+<div id="mergeStatus" class="status"></div>
+</section>
+
+<section class="tool">
+<h2>2. Split PDF</h2>
+<p class="hint">Enter the page numbers you want to extract. Example: 1,3,5 or 2-4.</p>
+<input id="splitFile" type="file" accept="application/pdf,.pdf">
+<input id="pageRange" type="text" placeholder="Example: 1-3,5">
+<button onclick="splitPDF()">Extract Pages</button>
+<div id="splitStatus" class="status"></div>
+</section>
+
+<section class="tool">
+<h2>3. PDF to PNG Images</h2>
+<p class="hint">Each page will be converted into a separate PNG image.</p>
+<input id="imageFile" type="file" accept="application/pdf,.pdf">
+<button onclick="convertImages()">Convert to Images</button>
+<div id="imageStatus" class="status"></div>
+<div id="imageOutput"></div>
+</section>
+
+<section class="tool">
+<h2>4. Basic PDF Compression</h2>
+<p class="hint">This removes unused document objects where possible. It may not reduce every PDF's size.</p>
+<input id="compressFile" type="file" accept="application/pdf,.pdf">
+<button onclick="compressPDF()">Compress PDF</button>
+<div id="compressStatus" class="status"></div>
+</section>
+</main>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function readFile(file){return file.arrayBuffer()}
+function parsePages(text,total){
+ const pages=new Set();
+ for(const part of text.split(",")){
+  const p=part.trim();
+  if(!p)continue;
+  if(/^\d+-\d+$/.test(p)){
+   const [a,b]=p.split("-").map(Number);
+   if(a<1||b<a||b>total)throw Error("Invalid page range: "+p);
+   for(let i=a;i<=b;i++)pages.add(i-1);
+  }else if(/^\d+$/.test(p)){
+   const n=Number(p);
+   if(n<1||n>total)throw Error("Invalid page number: "+p);
+   pages.add(n-1);
+  }else throw Error("Please enter a valid page range.");
+ }
+ return [...pages].sort((a,b)=>a-b);
+}
+
+async function mergePDFs(){
+ const status=document.getElementById("mergeStatus");
+ try{
+  const files=[...document.getElementById("mergeFiles").files];
+  if(files.length<2)throw Error("Please select at least two PDF files.");
+  status.textContent="Merging PDFs...";
+  const merged=await PDFLib.PDFDocument.create();
+  for(const file of files){
+   const pdf=await PDFLib.PDFDocument.load(await readFile(file));
+   const pages=await merged.copyPages(pdf,pdf.getPageIndices());
+   pages.forEach(p=>merged.addPage(p));
+  }
+  const bytes=await merged.save();
+  downloadBlob(new Blob([bytes],{type:"application/pdf"}),"onehub-merged.pdf");
+  status.textContent="PDFs merged successfully!";
+ }catch(e){status.textContent="Error: "+e.message}
+}
+
+async function splitPDF(){
+ const status=document.getElementById("splitStatus");
+ try{
+  const file=document.getElementById("splitFile").files[0];
+  if(!file)throw Error("Please select a PDF.");
+  const source=await PDFLib.PDFDocument.load(await readFile(file));
+  const pages=parsePages(document.getElementById("pageRange").value,source.getPageCount());
+  if(!pages.length)throw Error("Enter the pages to extract.");
+  status.textContent="Extracting pages...";
+  const output=await PDFLib.PDFDocument.create();
+  const copied=await output.copyPages(source,pages);
+  copied.forEach(p=>output.addPage(p));
+  const bytes=await output.save();
+  downloadBlob(new Blob([bytes],{type:"application/pdf"}),"onehub-extracted.pdf");
+  status.textContent="Selected pages extracted successfully!";
+ }catch(e){status.textContent="Error: "+e.message}
+}
+
+async function convertImages(){
+ const status=document.getElementById("imageStatus");
+ const output=document.getElementById("imageOutput");
+ output.innerHTML="";
+ try{
+  const file=document.getElementById("imageFile").files[0];
+  if(!file)throw Error("Please select a PDF.");
+  status.textContent="Converting pages...";
+  const pdf=await pdfjsLib.getDocument({data:await readFile(file)}).promise;
+  for(let i=1;i<=pdf.numPages;i++){
+   status.textContent=`Converting page ${i} of ${pdf.numPages}...`;
+   const page=await pdf.getPage(i);
+   const viewport=page.getViewport({scale:1.5});
+   const canvas=document.createElement("canvas");
+   canvas.width=viewport.width;canvas.height=viewport.height;
+   await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+   if(!blob)throw Error("Could not create image for page "+i);
+   const url=URL.createObjectURL(blob);
+   const link=document.createElement("a");
+   link.href=url;link.download=`onehub-page-${i}.png`;
+   link.textContent=`Download Page ${i} PNG`;
+   link.style.display="block";link.style.margin="10px 0";
+   output.appendChild(link);
+  }
+  status.textContent="Conversion complete!";
+ }catch(e){status.textContent="Error: "+e.message}
+}
+
+async function compressPDF(){
+ const status=document.getElementById("compressStatus");
+ try{
+  const file=document.getElementById("compressFile").files[0];
+  if(!file)throw Error("Please select a PDF.");
+  status.textContent="Processing PDF...";
+  const pdf=await PDFLib.PDFDocument.load(await readFile(file));
+  const bytes=await pdf.save({useObjectStreams:true});
+  downloadBlob(new Blob([bytes],{type:"application/pdf"}),"onehub-compressed.pdf");
+  const before=(file.size/1024).toFixed(1);
+  const after=(bytes.length/1024).toFixed(1);
+  status.textContent=`Original: ${before} KB\nProcessed: ${after} KB\nThis method may not reduce image-heavy PDFs.`;
+ }catch(e){status.textContent="Error: "+e.message}
+}
+</script>
+</body>
+</html>
