@@ -11,13 +11,9 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-    }
+    body { margin: 0; }
 
     .student-page {
       min-height: 100vh;
@@ -31,16 +27,31 @@
       margin: auto;
     }
 
+    .student-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
     .student-back {
       display: inline-block;
       color: #4338ca;
       font-weight: 600;
       text-decoration: none;
-      margin-bottom: 10px;
     }
 
-    .student-back:hover {
-      text-decoration: underline;
+    .student-back:hover { text-decoration: underline; }
+
+    .logout-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 17px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .student-hero {
@@ -64,9 +75,7 @@
       margin: 8px 0;
     }
 
-    .student-section {
-      margin-top: 35px;
-    }
+    .student-section { margin-top: 35px; }
 
     .student-section h2 {
       color: #172033;
@@ -114,54 +123,29 @@
       margin: 0;
     }
 
-    .student-login-note {
-      margin-top: 35px;
-      padding: 24px;
-      border-radius: 16px;
-      background: #ffffff;
-      color: #172033;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
-    }
-
-    .student-login-note h3 {
-      color: #172033;
-      margin-top: 0;
-    }
-
-    .student-login-note p {
-      color: #64748b;
-      line-height: 1.6;
-    }
-
     @media (max-width: 600px) {
-      .student-page {
-        padding: 20px 14px;
-      }
-
-      .student-hero {
-        padding: 32px 22px;
-      }
-
-      .student-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .student-section h2 {
-        font-size: 21px;
-      }
+      .student-page { padding: 20px 14px; }
+      .student-hero { padding: 32px 22px; }
+      .student-grid { grid-template-columns: 1fr; }
+      .student-section h2 { font-size: 21px; }
     }
   </style>
 </head>
 
 <body>
 
-  <main class="student-page">
+  <main class="student-page" id="studentContent" hidden>
     <div class="student-container">
 
-      <a class="student-back" href="index.html">
-        ← Back to OneHub
-      </a>
+      <div class="student-top">
+        <a class="student-back" href="index.html">
+          ← Back to OneHub
+        </a>
+
+        <button class="logout-btn" id="logoutBtn">
+          Logout
+        </button>
+      </div>
 
       <section class="student-hero">
         <h1>Student Zone 🎓</h1>
@@ -257,14 +241,69 @@
         </div>
       </section>
 
-      <section class="student-login-note">
-        <h3>🔐 Student Login</h3>
-        <p>Sign in to access your personal student dashboard and save your study progress.</p>
-        <p><strong>Login functionality is coming soon.</strong></p>
-      </section>
-
     </div>
   </main>
+
+  <p id="loadingMessage" style="text-align:center;padding:50px;">
+    Checking student login...
+  </p>
+
+  <script type="module">
+    import { createClient } from
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const SUPABASE_URL =
+      "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const studentContent =
+      document.getElementById("studentContent");
+
+    const loadingMessage =
+      document.getElementById("loadingMessage");
+
+    async function checkStudentLogin() {
+      const { data, error } =
+        await supabase.auth.getSession();
+
+      if (error) {
+        loadingMessage.textContent =
+          "Unable to verify login. Please refresh and try again.";
+        return;
+      }
+
+      if (!data.session) {
+        window.location.replace("student-login.html");
+        return;
+      }
+
+      loadingMessage.style.display = "none";
+      studentContent.hidden = false;
+    }
+
+    checkStudentLogin();
+
+    document.getElementById("logoutBtn")
+      .addEventListener("click", async () => {
+
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+          alert("Logout failed. Please try again.");
+          return;
+        }
+
+        window.location.replace("student-login.html");
+      });
+
+  </script>
 
 </body>
 </html>
