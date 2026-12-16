@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
   <title>Notes Maker | OneHub</title>
-  <link rel="stylesheet" href="styles.css">
 
   <style>
     * { box-sizing: border-box; }
@@ -26,7 +25,6 @@
     .topbar {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -45,16 +43,8 @@
       color: white;
     }
 
-    .notes-hero h1 {
-      margin: 0 0 10px;
-      font-size: 34px;
-    }
-
-    .notes-hero p {
-      color: #e0e7ff;
-      margin: 0;
-      line-height: 1.6;
-    }
+    .notes-hero h1 { margin-top: 0; }
+    .notes-hero p { line-height: 1.6; }
 
     .editor, .note-card {
       background: white;
@@ -73,10 +63,7 @@
       font: inherit;
     }
 
-    textarea {
-      min-height: 180px;
-      resize: vertical;
-    }
+    textarea { min-height: 180px; }
 
     button {
       border: 0;
@@ -92,21 +79,11 @@
     .delete-btn { background: #dc2626; }
     .edit-btn { background: #0f766e; }
 
-    .note-card h3 { margin-top: 0; }
     .note-card p { white-space: pre-wrap; overflow-wrap: anywhere; }
-
-    .note-date {
-      color: #64748b;
-      font-size: 12px;
-    }
-
-    #status {
-      color: #15803d;
-      font-size: 14px;
-    }
+    .note-date { color: #64748b; font-size: 12px; }
+    #status { color: #15803d; }
 
     @media(max-width: 600px) {
-      .notes-hero h1 { font-size: 27px; }
       .notes-container { padding: 18px 13px; }
     }
   </style>
@@ -128,34 +105,37 @@
     <section class="editor">
       <h2 id="formHeading">Create New Note</h2>
 
-      <input
-        type="text"
-        id="noteTitle"
-        placeholder="Enter note title"
-        maxlength="120"
-      >
+      <input type="text" id="noteTitle"
+        placeholder="Enter note title" maxlength="120">
 
-      <textarea
-        id="noteContent"
-        placeholder="Write your notes here..."
-      ></textarea>
+      <textarea id="noteContent"
+        placeholder="Write your notes here..."></textarea>
 
       <button id="saveBtn">Save Note</button>
-      <button id="cancelBtn" style="display:none;background:#64748b;">
+      <button id="cancelBtn"
+        style="display:none;background:#64748b;">
         Cancel Edit
       </button>
 
-      <p id="status" aria-live="polite"></p>
+      <p id="status"></p>
     </section>
 
     <section>
       <h2>My Saved Notes</h2>
-      <div id="notesList"></div>
+      <div id="notesList">Loading...</div>
     </section>
 
   </main>
 
-  <script>
+  <script type="module">
+    import { createClient } from
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const supabase = createClient(
+      "https://gxrxeuslzqfjtpgqprpf.supabase.co",
+      "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs"
+    );
+
     const titleInput = document.getElementById("noteTitle");
     const contentInput = document.getElementById("noteContent");
     const notesList = document.getElementById("notesList");
@@ -165,45 +145,33 @@
 
     let notes = [];
     let editingId = null;
-
-    // Keep notes separate for each signed-in student.
-    async function getStudentKey() {
-      const { createClient } = await import(
-        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
-      );
-
-      const supabase = createClient(
-        "https://gxrxeuslzqfjtpgqprpf.supabase.co",
-        "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs"
-      );
-
-      const { data } = await supabase.auth.getUser();
-
-      if (!data.user) {
-        window.location.replace("student-login.html");
-        return null;
-      }
-
-      return "onehub_notes_" + data.user.id;
-    }
-
     let storageKey = null;
 
     async function initialise() {
-      storageKey = await getStudentKey();
-
-      if (!storageKey) return;
-
       try {
-        notes = JSON.parse(localStorage.getItem(storageKey)) || [];
-      } catch {
-        notes = [];
-      }
+        const { data, error } = await supabase.auth.getSession();
 
-      renderNotes();
+        if (error) throw error;
+
+        if (!data.session) {
+          window.location.replace("student-login.html");
+          return;
+        }
+
+        storageKey = "onehub_notes_" + data.session.user.id;
+
+        notes = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+        renderNotes();
+
+      } catch (error) {
+        notesList.textContent = "Error loading Notes Maker. Please refresh.";
+        console.error(error);
+      }
     }
 
     function saveToStorage() {
+      if (!storageKey) return;
       localStorage.setItem(storageKey, JSON.stringify(notes));
     }
 
@@ -241,12 +209,12 @@
         const edit = document.createElement("button");
         edit.className = "edit-btn";
         edit.textContent = "Edit";
-        edit.onclick = () => editNote(note.id);
+        edit.addEventListener("click", () => editNote(note.id));
 
         const remove = document.createElement("button");
         remove.className = "delete-btn";
         remove.textContent = "Delete";
-        remove.onclick = () => deleteNote(note.id);
+        remove.addEventListener("click", () => deleteNote(note.id));
 
         card.append(heading, date, content, edit, remove);
         notesList.appendChild(card);
@@ -254,29 +222,35 @@
     }
 
     saveBtn.addEventListener("click", () => {
+      if (!storageKey) return;
+
       const title = titleInput.value.trim();
       const content = contentInput.value.trim();
 
       if (!title || !content) {
-        status.textContent = "Please enter both title and note content.";
+        status.textContent = "Please enter both title and content.";
         return;
       }
 
       if (editingId !== null) {
         const note = notes.find(n => n.id === editingId);
+
         if (note) {
           note.title = title;
           note.content = content;
           note.date = "Updated: " + new Date().toLocaleString();
         }
+
         status.textContent = "Note updated successfully!";
+
       } else {
         notes.push({
-          id: Date.now().toString() + Math.random().toString(36).slice(2),
+          id: Date.now().toString(),
           title,
           content,
           date: new Date().toLocaleString()
         });
+
         status.textContent = "Note saved successfully!";
       }
 
@@ -292,7 +266,6 @@
       editingId = id;
       titleInput.value = note.title;
       contentInput.value = note.content;
-
       saveBtn.textContent = "Update Note";
       cancelBtn.style.display = "inline-block";
       document.getElementById("formHeading").textContent = "Edit Note";
