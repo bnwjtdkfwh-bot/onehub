@@ -1,290 +1,432 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>Notes Maker | OneHub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Calculator | OneHub</title>
 
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #f8fafc;
-      color: #172033;
-      font-family: Arial, sans-serif;
-    }
-
-    .notes-container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 25px 18px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    a {
-      color: #4338ca;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .notes-hero {
-      margin: 25px 0;
-      padding: 35px 25px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #172554, #4338ca);
-      color: white;
-    }
-
-    .notes-hero h1 { margin-top: 0; }
-    .notes-hero p { line-height: 1.6; }
-
-    .editor, .note-card {
-      background: white;
-      padding: 22px;
-      border: 1px solid #e2e8f0;
-      border-radius: 15px;
-      margin-bottom: 20px;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      margin: 10px 0;
-      font: inherit;
-    }
-
-    textarea { min-height: 180px; }
-
-    button {
-      border: 0;
-      border-radius: 9px;
-      padding: 11px 17px;
-      margin: 5px 5px 5px 0;
-      cursor: pointer;
-      font-weight: 600;
-      background: #4338ca;
-      color: white;
-    }
-
-    .delete-btn { background: #dc2626; }
-    .edit-btn { background: #0f766e; }
-
-    .note-card p { white-space: pre-wrap; overflow-wrap: anywhere; }
-    .note-date { color: #64748b; font-size: 12px; }
-    #status { color: #15803d; }
-
-    @media(max-width: 600px) {
-      .notes-container { padding: 18px 13px; }
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#172033;
+  padding:20px;
+}
+.container{
+  max-width:440px;
+  margin:25px auto;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+a{
+  color:#4338ca;
+  text-decoration:none;
+  font-weight:bold;
+}
+.calculator{
+  background:#fff;
+  padding:22px;
+  border-radius:22px;
+  box-shadow:0 8px 30px #00000012;
+}
+h1{margin:0;font-size:25px}
+.display{
+  background:#101827;
+  color:white;
+  padding:22px 15px;
+  border-radius:14px;
+  text-align:right;
+  margin:20px 0;
+  min-height:95px;
+  overflow-wrap:anywhere;
+}
+#expression{color:#94a3b8;font-size:15px;min-height:20px}
+#result{font-size:32px;margin-top:8px}
+.modes{
+  display:flex;
+  gap:8px;
+  margin-bottom:15px;
+}
+.mode{
+  flex:1;
+  padding:11px;
+  border:0;
+  border-radius:9px;
+  background:#e2e8f0;
+  cursor:pointer;
+  font-weight:bold;
+}
+.mode.active{background:#4338ca;color:white}
+.keys{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+}
+.keys.scientific{
+  grid-template-columns:repeat(5,1fr);
+}
+.key{
+  border:0;
+  border-radius:11px;
+  min-height:53px;
+  background:#f1f5f9;
+  font-size:17px;
+  font-weight:600;
+  cursor:pointer;
+  color:#172033;
+}
+.key:hover{background:#e0e7ff}
+.operator{background:#e0e7ff;color:#4338ca}
+.danger{background:#fee2e2;color:#b91c1c}
+.equal{background:#4338ca;color:white}
+.scientific .key{font-size:14px}
+.note{
+  color:#64748b;
+  font-size:12px;
+  text-align:center;
+  margin-top:16px;
+}
+@media(max-width:380px){
+  .calculator{padding:14px}
+  .key{min-height:47px;font-size:15px}
+}
+</style>
 </head>
 
 <body>
-  <main class="notes-container">
+<div class="container">
 
-    <div class="topbar">
-      <a href="student-zone.html">← Back to Student Zone</a>
-      <a href="index.html">OneHub Home</a>
+  <div class="top">
+    <a href="student-zone.html">← Student Zone</a>
+    <a href="index.html">OneHub</a>
+  </div>
+
+  <div class="calculator">
+    <h1>Scientific Calculator</h1>
+
+    <div class="display">
+      <div id="expression">Ready</div>
+      <div id="result">0</div>
     </div>
 
-    <section class="notes-hero">
-      <h1>📝 Notes Maker</h1>
-      <p>Create, organise and save your study notes in one place.</p>
-    </section>
+    <div class="modes">
+      <button class="mode active" id="standardMode">Standard</button>
+      <button class="mode" id="scientificMode">Scientific</button>
+    </div>
 
-    <section class="editor">
-      <h2 id="formHeading">Create New Note</h2>
+    <div class="keys" id="keys"></div>
 
-      <input type="text" id="noteTitle"
-        placeholder="Enter note title" maxlength="120">
+    <p class="note">OneHub • Smart Study Tools</p>
+  </div>
+</div>
 
-      <textarea id="noteContent"
-        placeholder="Write your notes here..."></textarea>
+<script>
+const keys = document.getElementById("keys");
+const expression = document.getElementById("expression");
+const result = document.getElementById("result");
+const standardMode = document.getElementById("standardMode");
+const scientificMode = document.getElementById("scientificMode");
 
-      <button id="saveBtn">Save Note</button>
-      <button id="cancelBtn"
-        style="display:none;background:#64748b;">
-        Cancel Edit
-      </button>
+let input = "";
+let scientific = false;
+let degreeMode = true;
 
-      <p id="status"></p>
-    </section>
+const standardButtons = [
+  "AC","DEL","%","÷",
+  "7","8","9","×",
+  "4","5","6","-",
+  "1","2","3","+",
+  "±","0",".","="
+];
 
-    <section>
-      <h2>My Saved Notes</h2>
-      <div id="notesList">Loading...</div>
-    </section>
+const scientificButtons = [
+  "sin","cos","tan","log","ln",
+  "asin","acos","atan","√","x²",
+  "π","e","(",")","!",
+  "AC","DEL","%","÷","×",
+  "7","8","9","-","+",
+  "4","5","6",".","=",
+  "1","2","3","±","^",
+  "0","abs","DEG","RAD","Ans"
+];
 
-  </main>
+function render(){
+  keys.innerHTML = "";
+  keys.className = scientific ? "keys scientific" : "keys";
 
-  <script type="module">
-    import { createClient } from
-      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+  const buttons = scientific ? scientificButtons : standardButtons;
 
-    const supabase = createClient(
-      "https://gxrxeuslzqfjtpgqprpf.supabase.co",
-      "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs"
-    );
+  buttons.forEach(value=>{
+    const button = document.createElement("button");
+    button.className = "key";
 
-    const titleInput = document.getElementById("noteTitle");
-    const contentInput = document.getElementById("noteContent");
-    const notesList = document.getElementById("notesList");
-    const status = document.getElementById("status");
-    const saveBtn = document.getElementById("saveBtn");
-    const cancelBtn = document.getElementById("cancelBtn");
+    if(["÷","×","-","+","^"].includes(value)) button.classList.add("operator");
+    if(["AC","DEL"].includes(value)) button.classList.add("danger");
+    if(value==="=") button.classList.add("equal");
 
-    let notes = [];
-    let editingId = null;
-    let storageKey = null;
+    button.textContent = value;
+    button.addEventListener("click",()=>press(value));
+    keys.appendChild(button);
+  });
+}
 
-    async function initialise() {
-      try {
-        const { data, error } = await supabase.auth.getSession();
+function show(){
+  expression.textContent = input || "Ready";
+}
 
-        if (error) throw error;
+function press(value){
+  if(value==="AC"){
+    input="";
+    result.textContent="0";
+    show();
+    return;
+  }
 
-        if (!data.session) {
-          window.location.replace("student-login.html");
-          return;
-        }
+  if(value==="DEL"){
+    input=input.slice(0,-1);
+    show();
+    return;
+  }
 
-        storageKey = "onehub_notes_" + data.session.user.id;
+  if(value==="="){
+    calculate();
+    return;
+  }
 
-        notes = JSON.parse(localStorage.getItem(storageKey) || "[]");
+  if(value==="DEG" || value==="RAD"){
+    degreeMode=value==="DEG";
+    show();
+    render();
+    return;
+  }
 
-        renderNotes();
+  if(value==="±"){
+    if(input.startsWith("-")) input=input.slice(1);
+    else input="-("+input+")";
+    show();
+    return;
+  }
 
-      } catch (error) {
-        notesList.textContent = "Error loading Notes Maker. Please refresh.";
-        console.error(error);
+  if(value==="Ans"){
+    input+=result.textContent;
+    show();
+    return;
+  }
+
+  if(value==="π") input+="pi";
+  else if(value==="√") input+="sqrt(";
+  else if(value==="x²") input+="^2";
+  else if(value==="sin" || value==="cos" || value==="tan" ||
+          value==="log" || value==="ln" || value==="asin" ||
+          value==="acos" || value==="atan" || value==="abs"){
+    input+=value+"(";
+  }
+  else if(value==="!") input+="!";
+  else if(value==="×") input+="*";
+  else if(value==="÷") input+="/";
+  else if(value==="%") input+="%";
+  else input+=value;
+
+  show();
+}
+
+function tokenize(str){
+  const tokens=[];
+  let i=0;
+
+  while(i<str.length){
+    if(/\s/.test(str[i])){i++;continue;}
+
+    const rest=str.slice(i);
+    const number=rest.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+
+    if(number){
+      tokens.push({type:"number",value:Number(number[0])});
+      i+=number[0].length;
+      continue;
+    }
+
+    const word=rest.match(/^(sin|cos|tan|asin|acos|atan|log|ln|sqrt|abs|pi|e)/i);
+
+    if(word){
+      tokens.push({type:"word",value:word[0].toLowerCase()});
+      i+=word[0].length;
+      continue;
+    }
+
+    if("+-*/^()%!".includes(str[i])){
+      tokens.push({type:"symbol",value:str[i]});
+      i++;
+      continue;
+    }
+
+    throw Error("Invalid character");
+  }
+
+  return tokens;
+}
+
+function parse(tokens){
+  let pos=0;
+
+  function peek(){return tokens[pos]?.value}
+  function take(){return tokens[pos++]}
+
+  function primary(){
+    const t=take();
+    if(!t) throw Error("Incomplete expression");
+
+    if(t.type==="number") return t.value;
+
+    if(t.value==="("){
+      const v=addSub();
+      if(peek()!==")") throw Error("Missing )");
+      take();
+      return v;
+    }
+
+    if(t.value==="pi") return Math.PI;
+    if(t.value==="e") return Math.E;
+
+    if(t.type==="word"){
+      if(peek()!=="(") throw Error("Function needs brackets");
+      take();
+      const v=addSub();
+      if(peek()!==")") throw Error("Missing )");
+      take();
+      return applyFunction(t.value,v);
+    }
+
+    if(t.value==="+") return unary();
+    if(t.value==="-") return -unary();
+
+    throw Error("Invalid expression");
+  }
+
+  function postfix(){
+    let v=primary();
+
+    while(peek()==="!" || peek()==="%"){
+      const op=take();
+
+      if(op.value==="!"){
+        if(!Number.isInteger(v) || v<0 || v>170)
+          throw Error("Factorial requires an integer from 0 to 170");
+        let n=1;
+        for(let i=2;i<=v;i++) n*=i;
+        v=n;
+      }else{
+        v/=100;
       }
     }
+    return v;
+  }
 
-    function saveToStorage() {
-      if (!storageKey) return;
-      localStorage.setItem(storageKey, JSON.stringify(notes));
+  function unary(){
+    return postfix();
+  }
+
+  function power(){
+    let v=unary();
+    if(peek()==="^"){
+      take();
+      v=Math.pow(v,power());
     }
+    return v;
+  }
 
-    function resetForm() {
-      titleInput.value = "";
-      contentInput.value = "";
-      editingId = null;
-      saveBtn.textContent = "Save Note";
-      cancelBtn.style.display = "none";
-      document.getElementById("formHeading").textContent = "Create New Note";
+  function multiply(){
+    let v=power();
+    while(peek()==="*" || peek()==="/"){
+      const op=take().value;
+      const b=power();
+      v=op==="*"?v*b:v/b;
     }
+    return v;
+  }
 
-    function renderNotes() {
-      notesList.innerHTML = "";
-
-      if (notes.length === 0) {
-        notesList.textContent = "No notes yet. Create your first note!";
-        return;
-      }
-
-      [...notes].reverse().forEach(note => {
-        const card = document.createElement("article");
-        card.className = "note-card";
-
-        const heading = document.createElement("h3");
-        heading.textContent = note.title;
-
-        const date = document.createElement("div");
-        date.className = "note-date";
-        date.textContent = note.date;
-
-        const content = document.createElement("p");
-        content.textContent = note.content;
-
-        const edit = document.createElement("button");
-        edit.className = "edit-btn";
-        edit.textContent = "Edit";
-        edit.addEventListener("click", () => editNote(note.id));
-
-        const remove = document.createElement("button");
-        remove.className = "delete-btn";
-        remove.textContent = "Delete";
-        remove.addEventListener("click", () => deleteNote(note.id));
-
-        card.append(heading, date, content, edit, remove);
-        notesList.appendChild(card);
-      });
+  function addSub(){
+    let v=multiply();
+    while(peek()==="+" || peek()==="-"){
+      const op=take().value;
+      const b=multiply();
+      v=op==="+"?v+b:v-b;
     }
+    return v;
+  }
 
-    saveBtn.addEventListener("click", () => {
-      if (!storageKey) return;
+  const answer=addSub();
+  if(pos!==tokens.length) throw Error("Invalid expression");
+  return answer;
+}
 
-      const title = titleInput.value.trim();
-      const content = contentInput.value.trim();
+function applyFunction(fn,x){
+  const angle=degreeMode?Math.PI/180:1;
 
-      if (!title || !content) {
-        status.textContent = "Please enter both title and content.";
-        return;
-      }
+  switch(fn){
+    case "sin":return Math.sin(x*angle);
+    case "cos":return Math.cos(x*angle);
+    case "tan":return Math.tan(x*angle);
+    case "asin":return Math.asin(x)/angle;
+    case "acos":return Math.acos(x)/angle;
+    case "atan":return Math.atan(x)/angle;
+    case "log":return Math.log10(x);
+    case "ln":return Math.log(x);
+    case "sqrt":return Math.sqrt(x);
+    case "abs":return Math.abs(x);
+    default:throw Error("Unknown function");
+  }
+}
 
-      if (editingId !== null) {
-        const note = notes.find(n => n.id === editingId);
+function calculate(){
+  try{
+    if(!input.trim()) return;
 
-        if (note) {
-          note.title = title;
-          note.content = content;
-          note.date = "Updated: " + new Date().toLocaleString();
-        }
+    const tokens=tokenize(input);
+    const answer=parse(tokens);
 
-        status.textContent = "Note updated successfully!";
+    if(!Number.isFinite(answer)) throw Error("Math error");
 
-      } else {
-        notes.push({
-          id: Date.now().toString(),
-          title,
-          content,
-          date: new Date().toLocaleString()
-        });
+    const rounded=Number(answer.toPrecision(12));
+    result.textContent=String(rounded);
+    expression.textContent=input+" =";
+    input=String(rounded);
+  }catch(error){
+    result.textContent="Error";
+    expression.textContent=error.message;
+  }
+}
 
-        status.textContent = "Note saved successfully!";
-      }
+standardMode.addEventListener("click",()=>{
+  scientific=false;
+  standardMode.classList.add("active");
+  scientificMode.classList.remove("active");
+  render();
+});
 
-      saveToStorage();
-      renderNotes();
-      resetForm();
-    });
+scientificMode.addEventListener("click",()=>{
+  scientific=true;
+  scientificMode.classList.add("active");
+  standardMode.classList.remove("active");
+  render();
+});
 
-    function editNote(id) {
-      const note = notes.find(n => n.id === id);
-      if (!note) return;
+document.addEventListener("keydown",e=>{
+  if(/^[0-9.]$/.test(e.key)) press(e.key);
+  else if(["+","-","/","*","(",")","%","^"].includes(e.key)) press(e.key);
+  else if(e.key==="Enter" || e.key==="=") press("=");
+  else if(e.key==="Backspace") press("DEL");
+  else if(e.key==="Escape") press("AC");
+});
 
-      editingId = id;
-      titleInput.value = note.title;
-      contentInput.value = note.content;
-      saveBtn.textContent = "Update Note";
-      cancelBtn.style.display = "inline-block";
-      document.getElementById("formHeading").textContent = "Edit Note";
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function deleteNote(id) {
-      if (!confirm("Are you sure you want to delete this note?")) return;
-
-      notes = notes.filter(n => n.id !== id);
-      saveToStorage();
-      renderNotes();
-      status.textContent = "Note deleted.";
-    }
-
-    cancelBtn.addEventListener("click", resetForm);
-
-    initialise();
-  </script>
+render();
+</script>
 </body>
 </html>
