@@ -71,7 +71,7 @@ body { margin: 0; }
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 22px;
-  margin-bottom: 35px;
+  margin-bottom: 25px;
   box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
 }
 
@@ -189,11 +189,19 @@ body { margin: 0; }
   border-color: #6366f1;
 }
 
-#profileMessage {
+#profileMessage,
+#passwordMessage {
   margin-top: 15px;
   font-size: 14px;
   line-height: 1.5;
   overflow-wrap: anywhere;
+}
+
+.password-description {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
 }
 
 .student-section { margin-top: 35px; }
@@ -283,6 +291,7 @@ body { margin: 0; }
 <p>Everything students need, all in one place.</p>
 </section>
 
+<!-- STUDENT PROFILE -->
 <section class="profile-card">
 <h2>👤 My Student Profile</h2>
 
@@ -334,6 +343,42 @@ pattern="[0-9]{10}" maxlength="10" required>
 <p id="profileMessage" role="status" aria-live="polite"></p>
 </section>
 
+<!-- CHANGE PASSWORD -->
+<section class="profile-card">
+<h2>🔐 Change Password</h2>
+<p class="password-description">
+Choose a new password for your OneHub account.
+Use at least 8 characters.
+</p>
+
+<form class="edit-form" id="passwordForm">
+<label for="newPassword">New Password</label>
+<input
+  id="newPassword"
+  type="password"
+  minlength="8"
+  autocomplete="new-password"
+  required
+>
+
+<label for="confirmPassword">Confirm New Password</label>
+<input
+  id="confirmPassword"
+  type="password"
+  minlength="8"
+  autocomplete="new-password"
+  required
+>
+
+<button type="submit" class="save-btn" id="changePasswordBtn">
+Update Password
+</button>
+</form>
+
+<p id="passwordMessage" role="status" aria-live="polite"></p>
+</section>
+
+<!-- LEARNING RESOURCES -->
 <section class="student-section">
 <h2>📚 Learning Resources</h2>
 <div class="student-grid">
@@ -344,25 +389,36 @@ pattern="[0-9]{10}" maxlength="10" required>
 </div>
 </section>
 
+<!-- STUDY TOOLS -->
 <section class="student-section">
 <h2>🛠️ Study Tools</h2>
 <div class="student-grid">
 
 <a class="student-card" href="/onehub/calculator.html"><div class="student-icon">🧮</div><h3>Calculator</h3><p>Useful calculations for everyday study.</p><span class="tool-hint">Open Calculator →</span></a>
+
 <a class="student-card" href="/onehub/notes.html"><div class="student-icon">📝</div><h3>Notes Maker</h3><p>Create and organise study notes.</p><span class="tool-hint">Open Notes Maker →</span></a>
+
 <a class="student-card" href="/onehub/planner.html"><div class="student-icon">📅</div><h3>Study Planner</h3><p>Organise your study schedule.</p><span class="tool-hint">Open Study Planner →</span></a>
+
 <a class="student-card" href="/onehub/timer.html"><div class="student-icon">⏱️</div><h3>Study Timer</h3><p>Manage your study sessions.</p><span class="tool-hint">Open Study Timer →</span></a>
+
 <a class="student-card" href="/onehub/pdf-tools.html"><div class="student-icon">📄</div><h3>PDF Tools</h3><p>Useful tools for PDF documents.</p><span class="tool-hint">Open PDF Tools →</span></a>
+
 <a class="student-card" href="/onehub/dictionary.html"><div class="student-icon">📚</div><h3>Dictionary</h3><p>Learn new words and meanings.</p><span class="tool-hint">Open Dictionary →</span></a>
+
 <a class="student-card" href="/onehub/quiz.html"><div class="student-icon">❓</div><h3>Quiz & MCQs</h3><p>Practise questions and test your knowledge.</p><span class="tool-hint">Start Quiz →</span></a>
+
 <a class="student-card" href="/onehub/grade-calculator.html"><div class="student-icon">📊</div><h3>Grade Calculator</h3><p>Calculate marks and grades.</p><span class="tool-hint">Open Grade Calculator →</span></a>
 
 </div>
 </section>
+
 </div>
 </main>
 
-<p id="loadingMessage" style="text-align:center;padding:50px;">Checking student login...</p>
+<p id="loadingMessage" style="text-align:center;padding:50px;">
+Checking student login...
+</p>
 
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -388,6 +444,12 @@ function showAvatarMessage(message, isError = false) {
   const element = document.getElementById("avatarMessage");
   element.textContent = message;
   element.style.color = isError ? "#b91c1c" : "#64748b";
+}
+
+function showPasswordMessage(message, isError = false) {
+  const element = document.getElementById("passwordMessage");
+  element.textContent = message;
+  element.style.color = isError ? "#b91c1c" : "#166534";
 }
 
 function validDob(dob) {
@@ -535,6 +597,7 @@ async function checkStudentLogin() {
   }
 }
 
+// PROFILE PHOTO
 document.getElementById("avatarInput").addEventListener("change", event => {
   const file = event.target.files[0];
   if (!file) return;
@@ -546,6 +609,7 @@ document.getElementById("avatarInput").addEventListener("change", event => {
   uploadAvatar(file);
 });
 
+// EDIT PROFILE
 document.getElementById("editProfileBtn").addEventListener("click", openEditForm);
 document.getElementById("cancelEditBtn").addEventListener("click", closeEditForm);
 
@@ -609,6 +673,60 @@ document.getElementById("editProfileForm").addEventListener("submit", async even
   }
 });
 
+// CHANGE PASSWORD
+document.getElementById("passwordForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const newPassword = document.getElementById("newPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const button = document.getElementById("changePasswordBtn");
+
+  if (newPassword.length < 8) {
+    showPasswordMessage("Password must contain at least 8 characters.", true);
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    showPasswordMessage("The passwords do not match. Please try again.", true);
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Updating...";
+  showPasswordMessage("");
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      throw new Error("Your session has expired. Please log in again.");
+    }
+
+    const { error } = await supabase.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) throw error;
+
+    document.getElementById("passwordForm").reset();
+    showPasswordMessage("Password changed successfully!");
+
+  } catch (error) {
+    console.error(error);
+    showPasswordMessage(
+      error.message || "Unable to change password. Please try again.",
+      true
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "Update Password";
+  }
+});
+
+// LOGOUT
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   const { error } = await supabase.auth.signOut();
 
