@@ -167,7 +167,8 @@ body { margin: 0; }
   border-top: 1px solid #e2e8f0;
 }
 
-.edit-form label {
+.edit-form label,
+.paper-filters label {
   display: block;
   margin: 14px 0 7px;
   font-size: 14px;
@@ -175,16 +176,20 @@ body { margin: 0; }
   color: #334155;
 }
 
-.edit-form input {
+.edit-form input,
+.paper-filters select {
   width: 100%;
   padding: 13px;
   border: 1px solid #cbd5e1;
   border-radius: 9px;
   font-size: 15px;
   font-family: inherit;
+  background: white;
+  color: #172033;
 }
 
-.edit-form input:focus {
+.edit-form input:focus,
+.paper-filters select:focus {
   outline: 2px solid #a5b4fc;
   border-color: #6366f1;
 }
@@ -264,6 +269,79 @@ body { margin: 0; }
   font-weight: 600;
 }
 
+/* QUESTION PAPER LIBRARY */
+
+.paper-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.paper-filters label {
+  margin-top: 0;
+}
+
+.paper-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.paper-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  background: #f8fafc;
+}
+
+.paper-item h3 {
+  margin: 0 0 9px;
+  color: #172033;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.paper-meta {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 10px;
+}
+
+.paper-description {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.paper-open-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #4338ca;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.paper-open-btn:hover {
+  background: #3730a3;
+}
+
+#paperListMessage {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
 [hidden] { display: none !important; }
 
 @media (max-width: 600px) {
@@ -277,6 +355,7 @@ body { margin: 0; }
 </head>
 
 <body>
+
 <main class="student-page" id="studentContent" hidden>
 <div class="student-container">
 
@@ -292,6 +371,7 @@ body { margin: 0; }
 </section>
 
 <!-- STUDENT PROFILE -->
+
 <section class="profile-card">
 <h2>👤 My Student Profile</h2>
 
@@ -344,6 +424,7 @@ pattern="[0-9]{10}" maxlength="10" required>
 </section>
 
 <!-- CHANGE PASSWORD -->
+
 <section class="profile-card">
 <h2>🔐 Change Password</h2>
 <p class="password-description">
@@ -379,36 +460,167 @@ Update Password
 </section>
 
 <!-- LEARNING RESOURCES -->
+
 <section class="student-section">
 <h2>📚 Learning Resources</h2>
+
 <div class="student-grid">
-<div class="student-card"><div class="student-icon">🏫</div><h3>School Students</h3><p>Class-wise learning resources and study materials.</p></div>
-<div class="student-card"><div class="student-icon">📖</div><h3>Higher Secondary</h3><p>Arts, Science and Commerce resources.</p></div>
-<div class="student-card"><div class="student-icon">🎓</div><h3>College Students</h3><p>Learning resources for college students.</p></div>
-<div class="student-card"><div class="student-icon">💼</div><h3>Professional Courses</h3><p>Explore professional learning opportunities.</p></div>
+
+<div class="student-card">
+<div class="student-icon">🏫</div>
+<h3>School Students</h3>
+<p>Class-wise learning resources and study materials.</p>
+<span class="tool-hint">Classes 1–10</span>
+</div>
+
+<div class="student-card">
+<div class="student-icon">📖</div>
+<h3>Higher Secondary</h3>
+<p>Arts, Science and Commerce resources.</p>
+<span class="tool-hint">Classes 11–12</span>
+</div>
+
+<div class="student-card">
+<div class="student-icon">🎓</div>
+<h3>College Students</h3>
+<p>Learning resources for college students.</p>
+<span class="tool-hint">Semester-wise learning</span>
+</div>
+
+<div class="student-card">
+<div class="student-icon">💼</div>
+<h3>Professional Courses</h3>
+<p>Explore professional learning opportunities.</p>
+<span class="tool-hint">Skills and career learning</span>
+</div>
+
+</div>
+</section>
+
+<!-- QUESTION PAPER LIBRARY -->
+
+<section class="student-section" id="questionPaperLibrary">
+
+<h2>📄 Question Paper Library</h2>
+
+<p class="password-description">
+Explore question papers, mock tests and revision papers
+uploaded by OneHub teachers.
+</p>
+
+<div class="profile-card">
+
+<div class="paper-filters">
+
+<div>
+<label for="paperClassFilter">Select Class</label>
+<select id="paperClassFilter">
+<option value="">All Classes</option>
+<option value="Class 1">Class 1</option>
+<option value="Class 2">Class 2</option>
+<option value="Class 3">Class 3</option>
+<option value="Class 4">Class 4</option>
+<option value="Class 5">Class 5</option>
+<option value="Class 6">Class 6</option>
+<option value="Class 7">Class 7</option>
+<option value="Class 8">Class 8</option>
+<option value="Class 9">Class 9</option>
+<option value="Class 10">Class 10</option>
+<option value="Class 11">Class 11</option>
+<option value="Class 12">Class 12</option>
+</select>
+</div>
+
+<div>
+<label for="paperSubjectFilter">Select Subject</label>
+<select id="paperSubjectFilter">
+<option value="">All Subjects</option>
+</select>
+</div>
+
+<div>
+<label for="paperTypeFilter">Paper Type</label>
+<select id="paperTypeFilter">
+<option value="">All Types</option>
+<option value="question_paper">Question Paper</option>
+<option value="mock_test">Mock Test</option>
+<option value="revision_paper">Revision Paper</option>
+</select>
+</div>
+
+</div>
+
+<p id="paperListMessage" role="status" aria-live="polite">
+Loading approved papers...
+</p>
+
+<div id="studentPaperList" class="paper-list"></div>
+
 </div>
 </section>
 
 <!-- STUDY TOOLS -->
+
 <section class="student-section">
 <h2>🛠️ Study Tools</h2>
+
 <div class="student-grid">
 
-<a class="student-card" href="/onehub/calculator.html"><div class="student-icon">🧮</div><h3>Calculator</h3><p>Useful calculations for everyday study.</p><span class="tool-hint">Open Calculator →</span></a>
+<a class="student-card" href="/onehub/calculator.html">
+<div class="student-icon">🧮</div>
+<h3>Calculator</h3>
+<p>Useful calculations for everyday study.</p>
+<span class="tool-hint">Open Calculator →</span>
+</a>
 
-<a class="student-card" href="/onehub/notes.html"><div class="student-icon">📝</div><h3>Notes Maker</h3><p>Create and organise study notes.</p><span class="tool-hint">Open Notes Maker →</span></a>
+<a class="student-card" href="/onehub/notes.html">
+<div class="student-icon">📝</div>
+<h3>Notes Maker</h3>
+<p>Create and organise study notes.</p>
+<span class="tool-hint">Open Notes Maker →</span>
+</a>
 
-<a class="student-card" href="/onehub/planner.html"><div class="student-icon">📅</div><h3>Study Planner</h3><p>Organise your study schedule.</p><span class="tool-hint">Open Study Planner →</span></a>
+<a class="student-card" href="/onehub/planner.html">
+<div class="student-icon">📅</div>
+<h3>Study Planner</h3>
+<p>Organise your study schedule.</p>
+<span class="tool-hint">Open Study Planner →</span>
+</a>
 
-<a class="student-card" href="/onehub/timer.html"><div class="student-icon">⏱️</div><h3>Study Timer</h3><p>Manage your study sessions.</p><span class="tool-hint">Open Study Timer →</span></a>
+<a class="student-card" href="/onehub/timer.html">
+<div class="student-icon">⏱️</div>
+<h3>Study Timer</h3>
+<p>Manage your study sessions.</p>
+<span class="tool-hint">Open Study Timer →</span>
+</a>
 
-<a class="student-card" href="/onehub/pdf-tools.html"><div class="student-icon">📄</div><h3>PDF Tools</h3><p>Useful tools for PDF documents.</p><span class="tool-hint">Open PDF Tools →</span></a>
+<a class="student-card" href="/onehub/pdf-tools.html">
+<div class="student-icon">📄</div>
+<h3>PDF Tools</h3>
+<p>Useful tools for PDF documents.</p>
+<span class="tool-hint">Open PDF Tools →</span>
+</a>
 
-<a class="student-card" href="/onehub/dictionary.html"><div class="student-icon">📚</div><h3>Dictionary</h3><p>Learn new words and meanings.</p><span class="tool-hint">Open Dictionary →</span></a>
+<a class="student-card" href="/onehub/dictionary.html">
+<div class="student-icon">📚</div>
+<h3>Dictionary</h3>
+<p>Learn new words and meanings.</p>
+<span class="tool-hint">Open Dictionary →</span>
+</a>
 
-<a class="student-card" href="/onehub/quiz.html"><div class="student-icon">❓</div><h3>Quiz & MCQs</h3><p>Practise questions and test your knowledge.</p><span class="tool-hint">Start Quiz →</span></a>
+<a class="student-card" href="/onehub/quiz.html">
+<div class="student-icon">❓</div>
+<h3>Quiz & MCQs</h3>
+<p>Practise questions and test your knowledge.</p>
+<span class="tool-hint">Start Quiz →</span>
+</a>
 
-<a class="student-card" href="/onehub/grade-calculator.html"><div class="student-icon">📊</div><h3>Grade Calculator</h3><p>Calculate marks and grades.</p><span class="tool-hint">Open Grade Calculator →</span></a>
+<a class="student-card" href="/onehub/grade-calculator.html">
+<div class="student-icon">📊</div>
+<h3>Grade Calculator</h3>
+<p>Calculate marks and grades.</p>
+<span class="tool-hint">Open Grade Calculator →</span>
+</a>
 
 </div>
 </section>
@@ -421,10 +633,12 @@ Checking student login...
 </p>
 
 <script type="module">
+
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const studentContent = document.getElementById("studentContent");
@@ -433,6 +647,9 @@ const loadingMessage = document.getElementById("loadingMessage");
 let currentUser = null;
 let currentProfile = null;
 let avatarObjectUrl = null;
+let allApprovedPapers = [];
+
+/* MESSAGES */
 
 function showProfileMessage(message, isError = false) {
   const element = document.getElementById("profileMessage");
@@ -456,7 +673,10 @@ function validDob(dob) {
   return Boolean(dob && dob < new Date().toISOString().slice(0, 10));
 }
 
+/* PROFILE */
+
 function displayProfile(profile) {
+
   document.getElementById("welcomeTitle").textContent =
     `Welcome back, ${profile.student_name}! 🎓`;
 
@@ -480,12 +700,22 @@ function displayProfile(profile) {
 }
 
 function openEditForm() {
-  document.getElementById("editName").value = currentProfile.student_name || "";
-  document.getElementById("editSchool").value = currentProfile.school_name || "";
-  document.getElementById("editMobile").value = currentProfile.mobile_number || "";
-  document.getElementById("editDob").value = currentProfile.date_of_birth || "";
+
+  document.getElementById("editName").value =
+    currentProfile.student_name || "";
+
+  document.getElementById("editSchool").value =
+    currentProfile.school_name || "";
+
+  document.getElementById("editMobile").value =
+    currentProfile.mobile_number || "";
+
+  document.getElementById("editDob").value =
+    currentProfile.date_of_birth || "";
+
   document.getElementById("editProfileForm").hidden = false;
   document.getElementById("editProfileBtn").hidden = true;
+
   showProfileMessage("");
 }
 
@@ -495,7 +725,10 @@ function closeEditForm() {
   showProfileMessage("");
 }
 
+/* PROFILE PHOTO */
+
 async function loadAvatar() {
+
   const filePath = `${currentUser.id}/avatar`;
 
   const { data, error } = await supabase.storage
@@ -511,9 +744,14 @@ async function loadAvatar() {
 }
 
 async function uploadAvatar(file) {
+
   if (!file) return;
 
-  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
 
   if (!allowedTypes.includes(file.type)) {
     showAvatarMessage("Please select a JPG, PNG or WebP image.", true);
@@ -530,9 +768,11 @@ async function uploadAvatar(file) {
 
   avatarButton.style.opacity = "0.6";
   avatarButton.style.pointerEvents = "none";
+
   showAvatarMessage("Uploading photo...");
 
   try {
+
     const filePath = `${currentUser.id}/avatar`;
 
     const { error } = await supabase.storage
@@ -546,21 +786,265 @@ async function uploadAvatar(file) {
     if (error) throw error;
 
     await loadAvatar();
+
     showAvatarMessage("Profile photo uploaded successfully!");
 
   } catch (error) {
+
     console.error(error);
     showAvatarMessage(error.message || "Photo upload failed.", true);
+
   } finally {
+
     avatarButton.style.opacity = "1";
     avatarButton.style.pointerEvents = "auto";
     avatarInput.value = "";
+
   }
 }
 
-async function checkStudentLogin() {
+/* QUESTION PAPER LIBRARY */
+
+function paperTypeLabel(type) {
+
+  const labels = {
+    question_paper: "Question Paper",
+    mock_test: "Mock Test",
+    revision_paper: "Revision Paper"
+  };
+
+  return labels[type] || "Study Paper";
+}
+
+function formatPaperDate(dateValue) {
+
+  if (!dateValue) return "Date not available";
+
+  const date = new Date(dateValue);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Date not available";
+  }
+
+  return date.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function populateSubjectFilter() {
+
+  const subjectSelect =
+    document.getElementById("paperSubjectFilter");
+
+  const previousValue = subjectSelect.value;
+
+  const subjects = [
+    ...new Set(
+      allApprovedPapers
+        .map(paper => paper.subject)
+        .filter(Boolean)
+    )
+  ].sort((a, b) => a.localeCompare(b));
+
+  subjectSelect.replaceChildren();
+
+  const allOption = document.createElement("option");
+  allOption.value = "";
+  allOption.textContent = "All Subjects";
+  subjectSelect.appendChild(allOption);
+
+  subjects.forEach(subject => {
+
+    const option = document.createElement("option");
+    option.value = subject;
+    option.textContent = subject;
+
+    subjectSelect.appendChild(option);
+
+  });
+
+  if (subjects.includes(previousValue)) {
+    subjectSelect.value = previousValue;
+  }
+}
+
+function renderPaperList() {
+
+  const list = document.getElementById("studentPaperList");
+  const message = document.getElementById("paperListMessage");
+
+  const classValue =
+    document.getElementById("paperClassFilter").value;
+
+  const subjectValue =
+    document.getElementById("paperSubjectFilter").value;
+
+  const typeValue =
+    document.getElementById("paperTypeFilter").value;
+
+  const filteredPapers = allApprovedPapers.filter(paper => {
+
+    const classMatch =
+      !classValue || paper.class_name === classValue;
+
+    const subjectMatch =
+      !subjectValue || paper.subject === subjectValue;
+
+    const typeMatch =
+      !typeValue || paper.paper_type === typeValue;
+
+    return classMatch && subjectMatch && typeMatch;
+
+  });
+
+  list.replaceChildren();
+
+  if (filteredPapers.length === 0) {
+
+    message.textContent =
+      allApprovedPapers.length === 0
+        ? "No approved papers are available yet. Please check again later."
+        : "No papers match your selected filters.";
+
+    return;
+  }
+
+  message.textContent =
+    `${filteredPapers.length} approved paper(s) found.`;
+
+  filteredPapers.forEach(paper => {
+
+    const card = document.createElement("article");
+    card.className = "paper-item";
+
+    const title = document.createElement("h3");
+    title.textContent = `📄 ${paper.title || "Untitled Paper"}`;
+
+    const meta = document.createElement("p");
+    meta.className = "paper-meta";
+    meta.textContent =
+      `${paper.class_name || "Class not specified"} · ` +
+      `${paper.subject || "Subject not specified"} · ` +
+      `${paperTypeLabel(paper.paper_type)} · ` +
+      `${formatPaperDate(paper.created_at)}`;
+
+    card.appendChild(title);
+    card.appendChild(meta);
+
+    if (paper.description) {
+
+      const description = document.createElement("p");
+      description.className = "paper-description";
+      description.textContent = paper.description;
+
+      card.appendChild(description);
+
+    }
+
+    const openButton = document.createElement("button");
+    openButton.type = "button";
+    openButton.className = "paper-open-btn";
+    openButton.textContent = "Open PDF ↗";
+
+    openButton.addEventListener("click", async () => {
+
+      openButton.disabled = true;
+      openButton.textContent = "Preparing PDF...";
+
+      try {
+
+        const { data, error } = await supabase.storage
+          .from("question-papers")
+          .createSignedUrl(paper.file_path, 300);
+
+        if (error) throw error;
+
+        if (!data || !data.signedUrl) {
+          throw new Error("Unable to create PDF link.");
+        }
+
+        const openedWindow = window.open(
+          data.signedUrl,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+        if (!openedWindow) {
+          throw new Error("Please allow pop-ups to open the PDF.");
+        }
+
+      } catch (error) {
+
+        console.error("PDF opening error:", error);
+        alert(error.message || "Unable to open this paper.");
+
+      } finally {
+
+        openButton.disabled = false;
+        openButton.textContent = "Open PDF ↗";
+
+      }
+
+    });
+
+    card.appendChild(openButton);
+    list.appendChild(card);
+
+  });
+
+}
+
+async function loadApprovedPapers() {
+
+  const message = document.getElementById("paperListMessage");
+
+  message.textContent = "Loading approved papers...";
+
   try {
+
+    const { data, error } = await supabase
+      .from("question_papers")
+      .select(`
+        id,
+        title,
+        class_name,
+        subject,
+        paper_type,
+        file_path,
+        description,
+        created_at
+      `)
+      .eq("status", "approved")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    allApprovedPapers = data || [];
+
+    populateSubjectFilter();
+    renderPaperList();
+
+  } catch (error) {
+
+    console.error("Paper loading error:", error);
+
+    message.textContent =
+      "Unable to load papers. Please refresh the page and try again.";
+
+  }
+
+}
+
+/* STUDENT LOGIN */
+
+async function checkStudentLogin() {
+
+  try {
+
     const { data, error } = await supabase.auth.getSession();
+
     if (error) throw error;
 
     if (!data.session) {
@@ -579,166 +1063,284 @@ async function checkStudentLogin() {
     if (profileError) throw profileError;
 
     if (!profile) {
-      loadingMessage.textContent = "Student profile not found. Please login again.";
+
+      loadingMessage.textContent =
+        "Student profile not found. Please login again.";
+
       return;
     }
 
     currentProfile = profile;
+
     displayProfile(currentProfile);
+
     await loadAvatar();
 
     loadingMessage.style.display = "none";
     studentContent.hidden = false;
 
+    // Load papers after student dashboard opens.
+    await loadApprovedPapers();
+
   } catch (error) {
+
     console.error(error);
+
     loadingMessage.textContent =
       "Unable to load your profile. Please refresh and try again.";
+
   }
+
 }
 
-// PROFILE PHOTO
-document.getElementById("avatarInput").addEventListener("change", event => {
-  const file = event.target.files[0];
-  if (!file) return;
+/* PROFILE PHOTO EVENT */
 
-  if (avatarObjectUrl) URL.revokeObjectURL(avatarObjectUrl);
-  avatarObjectUrl = URL.createObjectURL(file);
-  document.getElementById("profileAvatar").src = avatarObjectUrl;
+document.getElementById("avatarInput")
+  .addEventListener("change", event => {
 
-  uploadAvatar(file);
-});
+    const file = event.target.files[0];
 
-// EDIT PROFILE
-document.getElementById("editProfileBtn").addEventListener("click", openEditForm);
-document.getElementById("cancelEditBtn").addEventListener("click", closeEditForm);
+    if (!file) return;
 
-document.getElementById("editProfileForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const button = document.getElementById("saveProfileBtn");
-
-  const updatedProfile = {
-    student_name: document.getElementById("editName").value.trim(),
-    school_name: document.getElementById("editSchool").value.trim(),
-    mobile_number: document.getElementById("editMobile").value.trim(),
-    date_of_birth: document.getElementById("editDob").value
-  };
-
-  if (!updatedProfile.student_name || !updatedProfile.school_name) {
-    showProfileMessage("Please fill in all required fields.", true);
-    return;
-  }
-
-  if (!/^[0-9]{10}$/.test(updatedProfile.mobile_number)) {
-    showProfileMessage("Please enter a valid 10-digit mobile number.", true);
-    return;
-  }
-
-  if (!validDob(updatedProfile.date_of_birth)) {
-    showProfileMessage("Please enter a valid date of birth.", true);
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Saving...";
-
-  try {
-    const { data: sessionData, error: sessionError } =
-      await supabase.auth.getSession();
-
-    if (sessionError) throw sessionError;
-    if (!sessionData.session) throw new Error("Session expired. Please login again.");
-
-    const { data, error } = await supabase
-      .from("student_profiles")
-      .update(updatedProfile)
-      .eq("id", currentUser.id)
-      .select("student_name, school_name, mobile_number, date_of_birth")
-      .single();
-
-    if (error) throw error;
-
-    currentProfile = data;
-    displayProfile(currentProfile);
-    closeEditForm();
-    showProfileMessage("Profile updated successfully!");
-
-  } catch (error) {
-    console.error(error);
-    showProfileMessage(error.message || "Unable to update profile.", true);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Save Changes";
-  }
-});
-
-// CHANGE PASSWORD
-document.getElementById("passwordForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const newPassword = document.getElementById("newPassword").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
-  const button = document.getElementById("changePasswordBtn");
-
-  if (newPassword.length < 8) {
-    showPasswordMessage("Password must contain at least 8 characters.", true);
-    return;
-  }
-
-  if (newPassword !== confirmPassword) {
-    showPasswordMessage("The passwords do not match. Please try again.", true);
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Updating...";
-  showPasswordMessage("");
-
-  try {
-    const { data: sessionData, error: sessionError } =
-      await supabase.auth.getSession();
-
-    if (sessionError) throw sessionError;
-
-    if (!sessionData.session) {
-      throw new Error("Your session has expired. Please log in again.");
+    if (avatarObjectUrl) {
+      URL.revokeObjectURL(avatarObjectUrl);
     }
 
-    const { error } = await supabase.auth.updateUser({
-      password: newPassword
-    });
+    avatarObjectUrl = URL.createObjectURL(file);
 
-    if (error) throw error;
+    document.getElementById("profileAvatar").src =
+      avatarObjectUrl;
 
-    document.getElementById("passwordForm").reset();
-    showPasswordMessage("Password changed successfully!");
+    uploadAvatar(file);
 
-  } catch (error) {
-    console.error(error);
-    showPasswordMessage(
-      error.message || "Unable to change password. Please try again.",
-      true
-    );
-  } finally {
-    button.disabled = false;
-    button.textContent = "Update Password";
-  }
-});
+  });
 
-// LOGOUT
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  const { error } = await supabase.auth.signOut();
+/* EDIT PROFILE EVENTS */
 
-  if (error) {
-    alert("Logout failed. Please try again.");
-    return;
-  }
+document.getElementById("editProfileBtn")
+  .addEventListener("click", openEditForm);
 
-  window.location.replace("/onehub/student-login.html");
-});
+document.getElementById("cancelEditBtn")
+  .addEventListener("click", closeEditForm);
+
+document.getElementById("editProfileForm")
+  .addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const button = document.getElementById("saveProfileBtn");
+
+    const updatedProfile = {
+
+      student_name:
+        document.getElementById("editName").value.trim(),
+
+      school_name:
+        document.getElementById("editSchool").value.trim(),
+
+      mobile_number:
+        document.getElementById("editMobile").value.trim(),
+
+      date_of_birth:
+        document.getElementById("editDob").value
+
+    };
+
+    if (!updatedProfile.student_name || !updatedProfile.school_name) {
+
+      showProfileMessage(
+        "Please fill in all required fields.",
+        true
+      );
+
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(updatedProfile.mobile_number)) {
+
+      showProfileMessage(
+        "Please enter a valid 10-digit mobile number.",
+        true
+      );
+
+      return;
+    }
+
+    if (!validDob(updatedProfile.date_of_birth)) {
+
+      showProfileMessage(
+        "Please enter a valid date of birth.",
+        true
+      );
+
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      if (!sessionData.session) {
+        throw new Error("Session expired. Please login again.");
+      }
+
+      const { data, error } = await supabase
+        .from("student_profiles")
+        .update(updatedProfile)
+        .eq("id", currentUser.id)
+        .select("student_name, school_name, mobile_number, date_of_birth")
+        .single();
+
+      if (error) throw error;
+
+      currentProfile = data;
+
+      displayProfile(currentProfile);
+
+      closeEditForm();
+
+      showProfileMessage("Profile updated successfully!");
+
+    } catch (error) {
+
+      console.error(error);
+
+      showProfileMessage(
+        error.message || "Unable to update profile.",
+        true
+      );
+
+    } finally {
+
+      button.disabled = false;
+      button.textContent = "Save Changes";
+
+    }
+
+  });
+
+/* CHANGE PASSWORD */
+
+document.getElementById("passwordForm")
+  .addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const newPassword =
+      document.getElementById("newPassword").value;
+
+    const confirmPassword =
+      document.getElementById("confirmPassword").value;
+
+    const button =
+      document.getElementById("changePasswordBtn");
+
+    if (newPassword.length < 8) {
+
+      showPasswordMessage(
+        "Password must contain at least 8 characters.",
+        true
+      );
+
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+
+      showPasswordMessage(
+        "The passwords do not match. Please try again.",
+        true
+      );
+
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    showPasswordMessage("");
+
+    try {
+
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      if (!sessionData.session) {
+        throw new Error(
+          "Your session has expired. Please log in again."
+        );
+      }
+
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword
+      });
+
+      if (error) throw error;
+
+      document.getElementById("passwordForm").reset();
+
+      showPasswordMessage("Password changed successfully!");
+
+    } catch (error) {
+
+      console.error(error);
+
+      showPasswordMessage(
+        error.message || "Unable to change password. Please try again.",
+        true
+      );
+
+    } finally {
+
+      button.disabled = false;
+      button.textContent = "Update Password";
+
+    }
+
+  });
+
+/* PAPER FILTER EVENTS */
+
+document.getElementById("paperClassFilter")
+  .addEventListener("change", renderPaperList);
+
+document.getElementById("paperSubjectFilter")
+  .addEventListener("change", renderPaperList);
+
+document.getElementById("paperTypeFilter")
+  .addEventListener("change", renderPaperList);
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn")
+  .addEventListener("click", async () => {
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+
+      alert("Logout failed. Please try again.");
+      return;
+
+    }
+
+    window.location.replace("/onehub/student-login.html");
+
+  });
+
+/* START */
 
 checkStudentLogin();
+
 </script>
+
 </body>
 </html>
