@@ -77,6 +77,38 @@ button:hover {
   background: #3730a3;
 }
 
+/* Password Show/Hide */
+.password-wrapper {
+  position: relative;
+  margin-top: 12px;
+}
+
+.password-wrapper input {
+  width: 100%;
+  margin-top: 0;
+  padding-right: 55px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  margin: 0;
+  padding: 7px;
+  background: transparent;
+  color: #475569;
+  font-size: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: transparent;
+  color: #4f46e5;
+}
+
 .secondary {
   background: #64748b;
 }
@@ -122,7 +154,15 @@ footer {
 
     <input id="name" placeholder="Full Name">
     <input id="email" type="email" placeholder="Email Address">
-    <input id="password" type="password" placeholder="Password">
+
+    <div class="password-wrapper">
+      <input id="password" type="password" placeholder="Password">
+      <button type="button" class="password-toggle"
+        onclick="togglePassword('password', this)"
+        aria-label="Show registration password"
+        aria-pressed="false">👁️</button>
+    </div>
+
     <input id="school" placeholder="School Name">
     <input id="subject" placeholder="Subject">
     <input id="qualification" placeholder="Qualification">
@@ -134,7 +174,14 @@ footer {
     <h2>Teacher Login</h2>
 
     <input id="loginEmail" type="email" placeholder="Email Address">
-    <input id="loginPassword" type="password" placeholder="Password">
+
+    <div class="password-wrapper">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button type="button" class="password-toggle"
+        onclick="togglePassword('loginPassword', this)"
+        aria-label="Show login password"
+        aria-pressed="false">👁️</button>
+    </div>
 
     <button onclick="loginTeacher()">Login</button>
 
@@ -176,7 +223,7 @@ footer {
 </main>
 
 <footer>
-  © 2026 OneHub. All rights reserved.
+  ©️ 2026 OneHub. All rights reserved.
 </footer>
 
 <script>
@@ -189,6 +236,27 @@ const client = window.supabase.createClient(
 );
 
 const $ = id => document.getElementById(id);
+
+/* Password Show/Hide Function */
+function togglePassword(inputId, button) {
+  const passwordInput = $(inputId);
+
+  const isHidden = passwordInput.type === "password";
+
+  passwordInput.type = isHidden ? "text" : "password";
+
+  button.textContent = isHidden ? "🙈" : "👁️";
+
+  button.setAttribute(
+    "aria-label",
+    isHidden ? "Hide password" : "Show password"
+  );
+
+  button.setAttribute(
+    "aria-pressed",
+    String(isHidden)
+  );
+}
 
 function showMessage(message) {
   $("message").textContent = message;
@@ -259,6 +327,11 @@ async function registerTeacher() {
 async function loginTeacher() {
   const email = $("loginEmail").value.trim();
   const password = $("loginPassword").value;
+
+  if (!email || !password) {
+    showMessage("Please enter your email and password.");
+    return;
+  }
 
   showMessage("Logging in...");
 
