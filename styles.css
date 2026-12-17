@@ -70,20 +70,100 @@ button, input { font: inherit; }
   background: linear-gradient(140deg,#b5a8ff,#5c82ff); border-radius: 4px;
 }
 .brand-mark span:nth-child(2), .brand-mark span:nth-child(3) { opacity: .65; }
+
 .desktop-nav { display: flex; gap: 34px; margin-left: 80px; }
 .nav-link { font-size: 13px; color: var(--muted); transition: .2s; }
 .nav-link:hover, .nav-link.active { color: white; }
+
 .header-right {
   display: flex; align-items: center; gap: 9px;
   color: var(--muted); font-size: 11px;
+  position: relative;
 }
+
 .online-dot {
   width: 7px; height: 7px; border-radius: 50%;
   background: #5cdbac; box-shadow: 0 0 12px #5cdbac;
 }
+
 .icon-button {
   display: none; background: none; border: 0;
   color: white; font-size: 22px; cursor: pointer;
+}
+
+/* EDUCATION HUB DROPDOWN */
+
+.education-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.education-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.education-dropdown-toggle span {
+  font-size: 10px;
+  transition: transform .2s ease;
+}
+
+.education-dropdown.open .education-dropdown-toggle span {
+  transform: rotate(180deg);
+}
+
+.education-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 13px);
+  right: 0;
+  min-width: 195px;
+  padding: 7px;
+  background: rgba(17,26,45,.98);
+  border: 1px solid rgba(180,198,230,.17);
+  border-radius: 13px;
+  box-shadow: 0 18px 45px rgba(0,0,0,.42);
+  backdrop-filter: blur(18px);
+  z-index: 100;
+  animation: educationDropdownIn .18s ease;
+}
+
+.education-dropdown-menu[hidden] {
+  display: none !important;
+}
+
+.education-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 9px;
+  color: #dce5f7;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: .2s ease;
+}
+
+.education-dropdown-menu a:hover {
+  background: rgba(139,123,255,.14);
+  color: white;
+  transform: translateX(2px);
+}
+
+@keyframes educationDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* MAIN LAYOUT */
@@ -246,7 +326,6 @@ h1 span, .bottom-cta h2 span {
 .section-heading h2, .feature-copy h2, .bottom-cta h2 {
   font: 750 30px var(--display); letter-spacing: -1.2px; margin: 8px 0 0;
 }
-.section-heading > p { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
 
 /* TOP APPS */
 .top-apps-grid {
@@ -441,15 +520,40 @@ h1 span, .bottom-cta h2 span {
 /* MOBILE */
 @media(max-width:650px) {
   .topbar { height: 65px; padding: 0 18px; }
+
   .desktop-nav {
     display: none; position: absolute; top: 64px; left: 12px; right: 12px;
     margin: 0; padding: 16px; background: #151e32;
     border: 1px solid var(--line); border-radius: 13px;
     flex-direction: column; gap: 17px;
   }
+
   .desktop-nav.open { display: flex; }
   .header-note { display: none; }
   .mobile-menu { display: block; }
+
+  /* EDUCATION HUB MOBILE */
+  .header-right {
+    gap: 7px;
+  }
+
+  .education-dropdown-toggle {
+    font-size: 10px;
+    padding: 8px 9px;
+    gap: 4px;
+  }
+
+  .education-dropdown-menu {
+    top: calc(100% + 11px);
+    right: 0;
+    min-width: 180px;
+  }
+
+  .education-dropdown-menu a {
+    padding: 12px 11px;
+    font-size: 11px;
+  }
+
   main { padding: 0 18px; }
   .hero { grid-template-columns: 1fr; padding: 60px 0 25px; min-height: unset; }
   .hero-copy { max-width: 560px; }
@@ -500,4 +604,13 @@ h1 span, .bottom-cta h2 span {
   .app-grid { grid-template-columns: 1fr; }
   .app-card { min-height: 145px; }
   .category-button span:last-child { font-size: 10px; }
+
+  .education-dropdown-toggle {
+    font-size: 9px;
+    padding: 7px 6px;
+  }
+
+  .header-right {
+    gap: 5px;
+  }
 }
