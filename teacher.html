@@ -77,7 +77,6 @@ button:hover {
   background: #3730a3;
 }
 
-/* Password Show/Hide */
 .password-wrapper {
   position: relative;
   margin-top: 12px;
@@ -117,7 +116,8 @@ button:hover {
   display: none;
 }
 
-#message {
+#message,
+#recoveryMessage {
   margin-top: 15px;
   font-size: 14px;
   line-height: 1.5;
@@ -129,6 +129,13 @@ button:hover {
   border-radius: 8px;
   margin: 15px 0;
   line-height: 1.5;
+}
+
+.info-text {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
 }
 
 footer {
@@ -149,7 +156,10 @@ footer {
 
 <main class="container">
 
+  <!-- REGISTRATION AND LOGIN -->
+
   <section class="card" id="authSection">
+
     <h2>Teacher Registration</h2>
 
     <input id="name" placeholder="Full Name">
@@ -186,14 +196,53 @@ footer {
     <button onclick="loginTeacher()">Login</button>
 
     <p id="message"></p>
+
   </section>
 
+  <!-- PROFILE RECOVERY -->
+
+  <section class="card hidden" id="profileSetupSection">
+
+    <h2>Complete Teacher Profile</h2>
+
+    <p class="info-text">
+      Your OneHub account already exists, but your teacher profile
+      is incomplete. Please enter your details below.
+    </p>
+
+    <input id="recoveryName" placeholder="Full Name">
+
+    <input id="recoveryEmail" type="email"
+      placeholder="Email Address" readonly>
+
+    <input id="recoverySchool" placeholder="School Name">
+
+    <input id="recoverySubject" placeholder="Subject">
+
+    <input id="recoveryQualification" placeholder="Qualification">
+
+    <button onclick="completeTeacherProfile()">
+      Complete Profile
+    </button>
+
+    <p id="recoveryMessage"></p>
+
+    <button class="secondary" onclick="logoutTeacher()">
+      Logout
+    </button>
+
+  </section>
+
+  <!-- TEACHER DASHBOARD -->
+
   <section class="card hidden" id="dashboard">
+
     <h2>Welcome, <span id="teacherName"></span></h2>
 
     <div class="status" id="approvalStatus"></div>
 
     <section id="uploadSection" class="hidden">
+
       <h2>Upload Study Material</h2>
 
       <input id="paperTitle" placeholder="Paper Title">
@@ -202,22 +251,36 @@ footer {
 
       <input id="paperSubject" placeholder="Subject">
 
-      <select id="paperType" style="width:100%;padding:13px;margin-top:12px;border:1px solid #d7dce5;border-radius:8px;">
+      <select id="paperType"
+        style="width:100%;padding:13px;margin-top:12px;border:1px solid #d7dce5;border-radius:8px;">
+
         <option value="question_paper">Question Paper</option>
         <option value="mock_test">Mock Test</option>
         <option value="revision_paper">Revision Paper</option>
+
       </select>
 
-      <input id="description" placeholder="Description (optional)">
+      <input id="description"
+        placeholder="Description (optional)">
 
-      <label style="display:block;margin-top:18px;">Select PDF file</label>
+      <label style="display:block;margin-top:18px;">
+        Select PDF file
+      </label>
+
       <input id="paperFile" type="file" accept="application/pdf">
 
-      <button onclick="uploadPaper()">Submit for Approval</button>
+      <button onclick="uploadPaper()">
+        Submit for Approval
+      </button>
+
     </section>
 
-    <button class="secondary" onclick="logoutTeacher()">Logout</button>
+    <button class="secondary" onclick="logoutTeacher()">
+      Logout
+    </button>
+
     <p id="dashboardMessage"></p>
+
   </section>
 
 </main>
@@ -227,8 +290,12 @@ footer {
 </footer>
 
 <script>
-const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
+const SUPABASE_URL =
+  "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
@@ -237,8 +304,11 @@ const client = window.supabase.createClient(
 
 const $ = id => document.getElementById(id);
 
-/* Password Show/Hide Function */
+
+/* PASSWORD SHOW / HIDE */
+
 function togglePassword(inputId, button) {
+
   const passwordInput = $(inputId);
 
   const isHidden = passwordInput.type === "password";
@@ -258,11 +328,40 @@ function togglePassword(inputId, button) {
   );
 }
 
+
+/* MESSAGE */
+
 function showMessage(message) {
   $("message").textContent = message;
 }
 
+
+/* SHOW PROFILE RECOVERY */
+
+function showProfileSetup(user, details = {}) {
+
+  $("authSection").classList.add("hidden");
+  $("dashboard").classList.add("hidden");
+
+  $("profileSetupSection").classList.remove("hidden");
+
+  $("recoveryEmail").value = user.email || "";
+
+  $("recoveryName").value = details.full_name || "";
+  $("recoverySchool").value = details.school_name || "";
+  $("recoverySubject").value = details.subject || "";
+  $("recoveryQualification").value =
+    details.qualification || "";
+
+  $("recoveryMessage").textContent =
+    "Please complete your teacher profile.";
+}
+
+
+/* TEACHER REGISTRATION */
+
 async function registerTeacher() {
+
   const full_name = $("name").value.trim();
   const email = $("email").value.trim();
   const password = $("password").value;
@@ -293,7 +392,23 @@ async function registerTeacher() {
   }
 
   if (!data.user) {
-    showMessage("Account creation could not be confirmed. Please try again.");
+    showMessage(
+      "Account creation could not be confirmed. Please try again."
+    );
+    return;
+  }
+
+  const profileDetails = {
+    full_name,
+    school_name,
+    subject,
+    qualification
+  };
+
+  if (!data.session) {
+    showMessage(
+      "Account created. Please log in after completing any required email verification."
+    );
     return;
   }
 
@@ -302,7 +417,7 @@ async function registerTeacher() {
     .insert({
       id: data.user.id,
       full_name,
-      email,
+      email: data.user.email,
       school_name,
       subject,
       qualification,
@@ -310,21 +425,25 @@ async function registerTeacher() {
     });
 
   if (profileError) {
-    showMessage(
-      "Account created, but profile setup failed: " + profileError.message +
-      ". Please contact the administrator before registering again."
-    );
+
+    showProfileSetup(data.user, profileDetails);
+
+    $("recoveryMessage").textContent =
+      "Your account was created, but profile saving failed: " +
+      profileError.message +
+      ". Please complete the profile again.";
+
     return;
   }
 
-  showMessage("Registration successful! Your application is pending admin approval.");
-
-  if (data.session) {
-    await loadDashboard(data.user);
-  }
+  await loadDashboard(data.user);
 }
 
+
+/* TEACHER LOGIN */
+
 async function loginTeacher() {
+
   const email = $("loginEmail").value.trim();
   const password = $("loginPassword").value;
 
@@ -348,31 +467,121 @@ async function loginTeacher() {
   await loadDashboard(data.user);
 }
 
+
+/* COMPLETE MISSING TEACHER PROFILE */
+
+async function completeTeacherProfile() {
+
+  const { data: authData, error: authError } =
+    await client.auth.getUser();
+
+  if (authError || !authData.user) {
+    $("recoveryMessage").textContent =
+      "Your session has expired. Please log in again.";
+    return;
+  }
+
+  const user = authData.user;
+
+  const full_name = $("recoveryName").value.trim();
+  const school_name = $("recoverySchool").value.trim();
+  const subject = $("recoverySubject").value.trim();
+  const qualification =
+    $("recoveryQualification").value.trim();
+
+  if (
+    !full_name ||
+    !school_name ||
+    !subject ||
+    !qualification
+  ) {
+    $("recoveryMessage").textContent =
+      "Please complete all fields.";
+    return;
+  }
+
+  $("recoveryMessage").textContent = "Saving your profile...";
+
+  const { error } = await client
+    .from("teachers")
+    .insert({
+      id: user.id,
+      full_name,
+      email: user.email,
+      school_name,
+      subject,
+      qualification,
+      status: "pending"
+    });
+
+  if (error) {
+
+    if (error.code === "23505") {
+      $("recoveryMessage").textContent =
+        "A teacher profile already exists. Please refresh and log in again.";
+    } else {
+      $("recoveryMessage").textContent =
+        "Profile could not be saved: " + error.message;
+    }
+
+    return;
+  }
+
+  $("recoveryMessage").textContent =
+    "Profile created successfully! Awaiting admin approval.";
+
+  await loadDashboard(user);
+}
+
+
+/* LOAD DASHBOARD OR PROFILE RECOVERY */
+
 async function loadDashboard(user) {
+
   const { data: teacher, error } = await client
     .from("teachers")
     .select("*")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (error || !teacher) {
-    showMessage("Teacher profile not found. Please contact the administrator.");
+  if (error) {
+    showMessage(
+      "Could not load teacher profile: " + error.message
+    );
+    return;
+  }
+
+  if (!teacher) {
+    showProfileSetup(user);
     return;
   }
 
   $("authSection").classList.add("hidden");
+  $("profileSetupSection").classList.add("hidden");
+
   $("dashboard").classList.remove("hidden");
+
   $("teacherName").textContent = teacher.full_name;
 
   const statusMessages = {
-    pending: "Your registration is awaiting administrator approval.",
-    rejected: "Your registration was not approved. Please contact the administrator.",
-    inactive: "Your teacher account is currently inactive.",
-    approved: "Your account is approved. You can now upload study materials."
+
+    pending:
+      "Your registration is awaiting administrator approval.",
+
+    rejected:
+      "Your registration was not approved. Please contact the administrator.",
+
+    inactive:
+      "Your teacher account is currently inactive.",
+
+    approved:
+      "Your account is approved. You can now upload study materials."
+
   };
 
   $("approvalStatus").textContent =
-    statusMessages[teacher.status] || "Please contact the administrator.";
+    statusMessages[teacher.status] ||
+    "Please contact the administrator.";
 
   $("uploadSection").classList.toggle(
     "hidden",
@@ -380,12 +589,18 @@ async function loadDashboard(user) {
   );
 }
 
+
+/* UPLOAD PAPER */
+
 async function uploadPaper() {
+
   const { data: authData } = await client.auth.getUser();
+
   const user = authData.user;
 
   if (!user) {
-    $("dashboardMessage").textContent = "Please log in again.";
+    $("dashboardMessage").textContent =
+      "Please log in again.";
     return;
   }
 
@@ -403,7 +618,8 @@ async function uploadPaper() {
   }
 
   if (file.type !== "application/pdf") {
-    $("dashboardMessage").textContent = "Only PDF files are allowed.";
+    $("dashboardMessage").textContent =
+      "Only PDF files are allowed.";
     return;
   }
 
@@ -415,7 +631,11 @@ async function uploadPaper() {
 
   $("dashboardMessage").textContent = "Uploading PDF...";
 
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const safeName = file.name.replace(
+    /[^a-zA-Z0-9._-]/g,
+    "_"
+  );
+
   const filePath =
     user.id + "/" + crypto.randomUUID() + "-" + safeName;
 
@@ -427,7 +647,8 @@ async function uploadPaper() {
     });
 
   if (uploadError) {
-    $("dashboardMessage").textContent = uploadError.message;
+    $("dashboardMessage").textContent =
+      uploadError.message;
     return;
   }
 
@@ -460,13 +681,27 @@ async function uploadPaper() {
   $("paperFile").value = "";
 }
 
+
+/* LOGOUT */
+
 async function logoutTeacher() {
+
   await client.auth.signOut();
+
   location.reload();
 }
 
+
+/* CHECK EXISTING SESSION */
+
 async function checkSession() {
-  const { data } = await client.auth.getSession();
+
+  const { data, error } = await client.auth.getSession();
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
 
   if (data.session) {
     await loadDashboard(data.session.user);
@@ -474,6 +709,7 @@ async function checkSession() {
 }
 
 checkSession();
+
 </script>
 
 </body>
