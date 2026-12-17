@@ -167,8 +167,7 @@ body { margin: 0; }
   border-top: 1px solid #e2e8f0;
 }
 
-.edit-form label,
-.paper-filters label {
+.edit-form label {
   display: block;
   margin: 14px 0 7px;
   font-size: 14px;
@@ -176,8 +175,7 @@ body { margin: 0; }
   color: #334155;
 }
 
-.edit-form input,
-.paper-filters select {
+.edit-form input {
   width: 100%;
   padding: 13px;
   border: 1px solid #cbd5e1;
@@ -188,8 +186,7 @@ body { margin: 0; }
   color: #172033;
 }
 
-.edit-form input:focus,
-.paper-filters select:focus {
+.edit-form input:focus {
   outline: 2px solid #a5b4fc;
   border-color: #6366f1;
 }
@@ -269,18 +266,123 @@ body { margin: 0; }
   font-weight: 600;
 }
 
-/* QUESTION PAPER LIBRARY */
+/* LEARNING RESOURCE NAVIGATION */
 
-.paper-filters {
+.resource-panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 20px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.resource-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.resource-breadcrumb button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #4338ca;
+  font-weight: 600;
+  cursor: pointer;
+  font: inherit;
+}
+
+.resource-heading {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #172033;
+}
+
+.resource-description {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.resource-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
-  margin: 20px 0;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
 }
 
-.paper-filters label {
-  margin-top: 0;
+.resource-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 100px;
+  padding: 17px;
+  text-align: left;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  color: #172033;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
+
+.resource-option:hover {
+  border-color: #818cf8;
+  background: #eef2ff;
+  transform: translateY(-2px);
+}
+
+.resource-option:focus-visible {
+  outline: 3px solid #6366f1;
+  outline-offset: 3px;
+}
+
+.resource-option:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.resource-option-icon {
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+.resource-option h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.resource-option p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.resource-back-btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 15px;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 18px;
+}
+
+.resource-back-btn:hover {
+  background: #c7d2fe;
+}
+
+/* PAPER RESULTS */
 
 .paper-list {
   display: grid;
@@ -331,8 +433,11 @@ body { margin: 0; }
   cursor: pointer;
 }
 
-.paper-open-btn:hover {
-  background: #3730a3;
+.paper-open-btn:hover { background: #3730a3; }
+
+.paper-open-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 #paperListMessage {
@@ -350,6 +455,8 @@ body { margin: 0; }
   .student-grid { grid-template-columns: 1fr; }
   .student-section h2 { font-size: 21px; }
   .cancel-btn { margin-left: 0; }
+  .resource-panel { padding: 16px; }
+  .resource-options { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -434,22 +541,12 @@ Use at least 8 characters.
 
 <form class="edit-form" id="passwordForm">
 <label for="newPassword">New Password</label>
-<input
-  id="newPassword"
-  type="password"
-  minlength="8"
-  autocomplete="new-password"
-  required
->
+<input id="newPassword" type="password" minlength="8"
+autocomplete="new-password" required>
 
 <label for="confirmPassword">Confirm New Password</label>
-<input
-  id="confirmPassword"
-  type="password"
-  minlength="8"
-  autocomplete="new-password"
-  required
->
+<input id="confirmPassword" type="password" minlength="8"
+autocomplete="new-password" required>
 
 <button type="submit" class="save-btn" id="changePasswordBtn">
 Update Password
@@ -463,98 +560,68 @@ Update Password
 
 <section class="student-section">
 <h2>📚 Learning Resources</h2>
+<p class="password-description">
+Choose your learning category to explore study materials and papers.
+</p>
 
 <div class="student-grid">
 
-<div class="student-card">
-<div class="student-icon">🏫</div>
+<button type="button" class="student-card resource-option"
+id="schoolStudentsBtn">
+<span class="resource-option-icon">🏫</span>
+<span>
 <h3>School Students</h3>
-<p>Class-wise learning resources and study materials.</p>
-<span class="tool-hint">Classes 1–10</span>
-</div>
+<p>Learning resources for Classes 1 to 10.</p>
+<span class="tool-hint">Explore Classes →</span>
+</span>
+</button>
 
-<div class="student-card">
-<div class="student-icon">📖</div>
+<button type="button" class="student-card resource-option"
+id="higherSecondaryBtn">
+<span class="resource-option-icon">📖</span>
+<span>
 <h3>Higher Secondary</h3>
-<p>Arts, Science and Commerce resources.</p>
-<span class="tool-hint">Classes 11–12</span>
-</div>
+<p>Arts, Science and Commerce resources for Classes 11 and 12.</p>
+<span class="tool-hint">Explore Classes →</span>
+</span>
+</button>
 
 <div class="student-card">
 <div class="student-icon">🎓</div>
 <h3>College Students</h3>
 <p>Learning resources for college students.</p>
-<span class="tool-hint">Semester-wise learning</span>
+<span class="tool-hint">Coming Soon</span>
 </div>
 
 <div class="student-card">
 <div class="student-icon">💼</div>
 <h3>Professional Courses</h3>
 <p>Explore professional learning opportunities.</p>
-<span class="tool-hint">Skills and career learning</span>
-</div>
-
-</div>
-</section>
-
-<!-- QUESTION PAPER LIBRARY -->
-
-<section class="student-section" id="questionPaperLibrary">
-
-<h2>📄 Question Paper Library</h2>
-
-<p class="password-description">
-Explore question papers, mock tests and revision papers
-uploaded by OneHub teachers.
-</p>
-
-<div class="profile-card">
-
-<div class="paper-filters">
-
-<div>
-<label for="paperClassFilter">Select Class</label>
-<select id="paperClassFilter">
-<option value="">All Classes</option>
-<option value="Class 1">Class 1</option>
-<option value="Class 2">Class 2</option>
-<option value="Class 3">Class 3</option>
-<option value="Class 4">Class 4</option>
-<option value="Class 5">Class 5</option>
-<option value="Class 6">Class 6</option>
-<option value="Class 7">Class 7</option>
-<option value="Class 8">Class 8</option>
-<option value="Class 9">Class 9</option>
-<option value="Class 10">Class 10</option>
-<option value="Class 11">Class 11</option>
-<option value="Class 12">Class 12</option>
-</select>
-</div>
-
-<div>
-<label for="paperSubjectFilter">Select Subject</label>
-<select id="paperSubjectFilter">
-<option value="">All Subjects</option>
-</select>
-</div>
-
-<div>
-<label for="paperTypeFilter">Paper Type</label>
-<select id="paperTypeFilter">
-<option value="">All Types</option>
-<option value="question_paper">Question Paper</option>
-<option value="mock_test">Mock Test</option>
-<option value="revision_paper">Revision Paper</option>
-</select>
+<span class="tool-hint">Coming Soon</span>
 </div>
 
 </div>
 
+<!-- DYNAMIC RESOURCE NAVIGATION -->
+
+<div class="resource-panel" id="resourcePanel" hidden>
+
+<div class="resource-breadcrumb" id="resourceBreadcrumb"></div>
+
+<button type="button" class="resource-back-btn"
+id="resourceBackBtn" hidden>← Back</button>
+
+<h3 class="resource-heading" id="resourceHeading"></h3>
+<p class="resource-description" id="resourceDescription"></p>
+
+<div class="resource-options" id="resourceOptions"></div>
+
+<div id="paperResults" hidden>
 <p id="paperListMessage" role="status" aria-live="polite">
 Loading approved papers...
 </p>
-
 <div id="studentPaperList" class="paper-list"></div>
+</div>
 
 </div>
 </section>
@@ -647,7 +714,6 @@ const loadingMessage = document.getElementById("loadingMessage");
 let currentUser = null;
 let currentProfile = null;
 let avatarObjectUrl = null;
-let allApprovedPapers = [];
 
 /* MESSAGES */
 
@@ -803,7 +869,233 @@ async function uploadAvatar(file) {
   }
 }
 
-/* QUESTION PAPER LIBRARY */
+/* LEARNING RESOURCE NAVIGATION */
+
+const resourcePanel = document.getElementById("resourcePanel");
+const resourceHeading = document.getElementById("resourceHeading");
+const resourceDescription = document.getElementById("resourceDescription");
+const resourceOptions = document.getElementById("resourceOptions");
+const resourceBreadcrumb = document.getElementById("resourceBreadcrumb");
+const resourceBackBtn = document.getElementById("resourceBackBtn");
+const paperResults = document.getElementById("paperResults");
+const paperListMessage = document.getElementById("paperListMessage");
+const studentPaperList = document.getElementById("studentPaperList");
+
+const paperTypes = [
+  {
+    value: "question_paper",
+    title: "Question Papers",
+    description: "Previous and practice question papers.",
+    icon: "📄"
+  },
+  {
+    value: "mock_test",
+    title: "Mock Papers / Mock Tests",
+    description: "Test your preparation with mock papers.",
+    icon: "📝"
+  },
+  {
+    value: "revision_paper",
+    title: "Revision Papers",
+    description: "Revise important topics and concepts.",
+    icon: "📚"
+  }
+];
+
+let navigation = {
+  category: "",
+  className: "",
+  paperType: ""
+};
+
+function showResourcePanel() {
+  resourcePanel.hidden = false;
+  resourcePanel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function createResourceOption(icon, title, description, callback) {
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "resource-option";
+
+  const iconElement = document.createElement("span");
+  iconElement.className = "resource-option-icon";
+  iconElement.textContent = icon;
+
+  const content = document.createElement("span");
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = description;
+
+  content.appendChild(heading);
+  content.appendChild(paragraph);
+
+  button.appendChild(iconElement);
+  button.appendChild(content);
+
+  button.addEventListener("click", callback);
+
+  return button;
+}
+
+function updateBreadcrumb() {
+
+  resourceBreadcrumb.replaceChildren();
+
+  const homeButton = document.createElement("button");
+  homeButton.type = "button";
+  homeButton.textContent = "Learning Resources";
+  homeButton.addEventListener("click", resetResourceNavigation);
+
+  resourceBreadcrumb.appendChild(homeButton);
+
+  if (navigation.category) {
+
+    const separator = document.createTextNode(" / ");
+    resourceBreadcrumb.appendChild(separator);
+
+    const categoryButton = document.createElement("button");
+    categoryButton.type = "button";
+    categoryButton.textContent = navigation.category;
+
+    categoryButton.addEventListener("click", () => {
+      navigation.className = "";
+      navigation.paperType = "";
+      showClassOptions();
+    });
+
+    resourceBreadcrumb.appendChild(categoryButton);
+  }
+
+  if (navigation.className) {
+
+    resourceBreadcrumb.appendChild(
+      document.createTextNode(" / ")
+    );
+
+    const classText = document.createElement("span");
+    classText.textContent = navigation.className;
+    resourceBreadcrumb.appendChild(classText);
+  }
+
+  if (navigation.paperType) {
+
+    resourceBreadcrumb.appendChild(
+      document.createTextNode(" / ")
+    );
+
+    const typeText = document.createElement("span");
+    typeText.textContent = paperTypes.find(
+      type => type.value === navigation.paperType
+    )?.title || "Papers";
+
+    resourceBreadcrumb.appendChild(typeText);
+  }
+}
+
+function resetResourceNavigation() {
+
+  navigation = {
+    category: "",
+    className: "",
+    paperType: ""
+  };
+
+  resourcePanel.hidden = true;
+  resourceOptions.replaceChildren();
+  paperResults.hidden = true;
+}
+
+function showCategoryOptions(category) {
+
+  navigation.category = category;
+  navigation.className = "";
+  navigation.paperType = "";
+
+  paperResults.hidden = true;
+  resourceOptions.replaceChildren();
+
+  resourceHeading.textContent = category;
+  resourceDescription.textContent =
+    "Select your class to explore available study papers.";
+
+  resourceBackBtn.hidden = false;
+  resourceBackBtn.onclick = resetResourceNavigation;
+
+  updateBreadcrumb();
+
+  let classes = [];
+
+  if (category === "School Students") {
+    classes = Array.from(
+      { length: 10 },
+      (_, index) => `Class ${index + 1}`
+    );
+  }
+
+  if (category === "Higher Secondary") {
+    classes = ["Class 11", "Class 12"];
+  }
+
+  classes.forEach(className => {
+
+    const option = createResourceOption(
+      "📘",
+      className,
+      "Open learning papers for " + className + ".",
+      () => showPaperTypes(className)
+    );
+
+    resourceOptions.appendChild(option);
+
+  });
+
+  showResourcePanel();
+}
+
+function showClassOptions() {
+  showCategoryOptions(navigation.category);
+}
+
+function showPaperTypes(className) {
+
+  navigation.className = className;
+  navigation.paperType = "";
+
+  paperResults.hidden = true;
+  resourceOptions.replaceChildren();
+
+  resourceHeading.textContent = className;
+  resourceDescription.textContent =
+    "Choose the type of paper you want to explore.";
+
+  resourceBackBtn.hidden = false;
+  resourceBackBtn.onclick = showClassOptions;
+
+  updateBreadcrumb();
+
+  paperTypes.forEach(type => {
+
+    const option = createResourceOption(
+      type.icon,
+      type.title,
+      type.description,
+      () => showPapers(type.value)
+    );
+
+    resourceOptions.appendChild(option);
+
+  });
+
+  showResourcePanel();
+}
 
 function paperTypeLabel(type) {
 
@@ -833,101 +1125,60 @@ function formatPaperDate(dateValue) {
   });
 }
 
-function populateSubjectFilter() {
+function showPapers(typeValue) {
 
-  const subjectSelect =
-    document.getElementById("paperSubjectFilter");
+  navigation.paperType = typeValue;
 
-  const previousValue = subjectSelect.value;
+  resourceOptions.replaceChildren();
+  paperResults.hidden = false;
 
-  const subjects = [
-    ...new Set(
-      allApprovedPapers
-        .map(paper => paper.subject)
-        .filter(Boolean)
-    )
-  ].sort((a, b) => a.localeCompare(b));
+  resourceHeading.textContent =
+    paperTypeLabel(typeValue) + " – " + navigation.className;
 
-  subjectSelect.replaceChildren();
+  resourceDescription.textContent =
+    "Only approved papers uploaded by approved teachers are shown here.";
 
-  const allOption = document.createElement("option");
-  allOption.value = "";
-  allOption.textContent = "All Subjects";
-  subjectSelect.appendChild(allOption);
+  resourceBackBtn.hidden = false;
+  resourceBackBtn.onclick = () => showPaperTypes(navigation.className);
 
-  subjects.forEach(subject => {
+  updateBreadcrumb();
 
-    const option = document.createElement("option");
-    option.value = subject;
-    option.textContent = subject;
+  loadSelectedPapers(
+    navigation.className,
+    navigation.paperType
+  );
 
-    subjectSelect.appendChild(option);
-
-  });
-
-  if (subjects.includes(previousValue)) {
-    subjectSelect.value = previousValue;
-  }
+  showResourcePanel();
 }
 
-function renderPaperList() {
+function renderSelectedPapers(papers) {
 
-  const list = document.getElementById("studentPaperList");
-  const message = document.getElementById("paperListMessage");
+  studentPaperList.replaceChildren();
 
-  const classValue =
-    document.getElementById("paperClassFilter").value;
+  if (!papers || papers.length === 0) {
 
-  const subjectValue =
-    document.getElementById("paperSubjectFilter").value;
-
-  const typeValue =
-    document.getElementById("paperTypeFilter").value;
-
-  const filteredPapers = allApprovedPapers.filter(paper => {
-
-    const classMatch =
-      !classValue || paper.class_name === classValue;
-
-    const subjectMatch =
-      !subjectValue || paper.subject === subjectValue;
-
-    const typeMatch =
-      !typeValue || paper.paper_type === typeValue;
-
-    return classMatch && subjectMatch && typeMatch;
-
-  });
-
-  list.replaceChildren();
-
-  if (filteredPapers.length === 0) {
-
-    message.textContent =
-      allApprovedPapers.length === 0
-        ? "No approved papers are available yet. Please check again later."
-        : "No papers match your selected filters.";
+    paperListMessage.textContent =
+      "No approved papers are available in this section yet. Please check again later.";
 
     return;
   }
 
-  message.textContent =
-    `${filteredPapers.length} approved paper(s) found.`;
+  paperListMessage.textContent =
+    `${papers.length} approved paper(s) found.`;
 
-  filteredPapers.forEach(paper => {
+  papers.forEach(paper => {
 
     const card = document.createElement("article");
     card.className = "paper-item";
 
     const title = document.createElement("h3");
-    title.textContent = `📄 ${paper.title || "Untitled Paper"}`;
+    title.textContent = "📄 " + (paper.title || "Untitled Paper");
 
     const meta = document.createElement("p");
     meta.className = "paper-meta";
     meta.textContent =
       `${paper.class_name || "Class not specified"} · ` +
       `${paper.subject || "Subject not specified"} · ` +
-      `${paperTypeLabel(paper.paper_type)} · ` +
       `${formatPaperDate(paper.created_at)}`;
 
     card.appendChild(title);
@@ -950,6 +1201,21 @@ function renderPaperList() {
 
     openButton.addEventListener("click", async () => {
 
+      /*
+       * Open a blank tab immediately during the click.
+       * This avoids most browser popup-blocker problems
+       * while the secure PDF link is being prepared.
+       */
+
+      const openedWindow = window.open("about:blank", "_blank");
+
+      if (!openedWindow) {
+        alert("Please allow pop-ups for OneHub to open the PDF.");
+        return;
+      }
+
+      openedWindow.opener = null;
+
       openButton.disabled = true;
       openButton.textContent = "Preparing PDF...";
 
@@ -965,19 +1231,14 @@ function renderPaperList() {
           throw new Error("Unable to create PDF link.");
         }
 
-        const openedWindow = window.open(
-          data.signedUrl,
-          "_blank",
-          "noopener,noreferrer"
-        );
-
-        if (!openedWindow) {
-          throw new Error("Please allow pop-ups to open the PDF.");
-        }
+        openedWindow.location.href = data.signedUrl;
 
       } catch (error) {
 
         console.error("PDF opening error:", error);
+
+        openedWindow.close();
+
         alert(error.message || "Unable to open this paper.");
 
       } finally {
@@ -990,17 +1251,16 @@ function renderPaperList() {
     });
 
     card.appendChild(openButton);
-    list.appendChild(card);
+    studentPaperList.appendChild(card);
 
   });
 
 }
 
-async function loadApprovedPapers() {
+async function loadSelectedPapers(className, typeValue) {
 
-  const message = document.getElementById("paperListMessage");
-
-  message.textContent = "Loading approved papers...";
+  paperListMessage.textContent = "Loading approved papers...";
+  studentPaperList.replaceChildren();
 
   try {
 
@@ -1017,25 +1277,36 @@ async function loadApprovedPapers() {
         created_at
       `)
       .eq("status", "approved")
+      .eq("class_name", className)
+      .eq("paper_type", typeValue)
       .order("created_at", { ascending: false });
 
     if (error) throw error;
 
-    allApprovedPapers = data || [];
-
-    populateSubjectFilter();
-    renderPaperList();
+    renderSelectedPapers(data || []);
 
   } catch (error) {
 
     console.error("Paper loading error:", error);
 
-    message.textContent =
+    paperListMessage.textContent =
       "Unable to load papers. Please refresh the page and try again.";
 
   }
 
 }
+
+/* CATEGORY BUTTON EVENTS */
+
+document.getElementById("schoolStudentsBtn")
+  .addEventListener("click", () => {
+    showCategoryOptions("School Students");
+  });
+
+document.getElementById("higherSecondaryBtn")
+  .addEventListener("click", () => {
+    showCategoryOptions("Higher Secondary");
+  });
 
 /* STUDENT LOGIN */
 
@@ -1078,9 +1349,6 @@ async function checkStudentLogin() {
 
     loadingMessage.style.display = "none";
     studentContent.hidden = false;
-
-    // Load papers after student dashboard opens.
-    await loadApprovedPapers();
 
   } catch (error) {
 
@@ -1307,17 +1575,6 @@ document.getElementById("passwordForm")
 
   });
 
-/* PAPER FILTER EVENTS */
-
-document.getElementById("paperClassFilter")
-  .addEventListener("change", renderPaperList);
-
-document.getElementById("paperSubjectFilter")
-  .addEventListener("change", renderPaperList);
-
-document.getElementById("paperTypeFilter")
-  .addEventListener("change", renderPaperList);
-
 /* LOGOUT */
 
 document.getElementById("logoutBtn")
@@ -1326,10 +1583,8 @@ document.getElementById("logoutBtn")
     const { error } = await supabase.auth.signOut();
 
     if (error) {
-
       alert("Logout failed. Please try again.");
       return;
-
     }
 
     window.location.replace("/onehub/student-login.html");
