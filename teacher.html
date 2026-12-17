@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneHub | Teacher Portal</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #172033;
+}
+
+header {
+  background: #111827;
+  color: white;
+  padding: 22px;
+}
+
+header h1 {
+  font-size: 25px;
+}
+
+header p {
+  color: #b8c2d6;
+  margin-top: 6px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #0000000c;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-bottom: 18px;
+}
+
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+input {
+  border: 1px solid #d7dce5;
+}
+
+button {
+  border: none;
+  background: #4f46e5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3730a3;
+}
+
+.secondary {
+  background: #64748b;
+}
+
+.hidden {
+  display: none;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.status {
+  padding: 12px;
+  background: #fff7d6;
+  border-radius: 8px;
+  margin: 15px 0;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  color: #778096;
+  padding: 25px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>OneHub</h1>
+  <p>Teacher Portal</p>
+</header>
+
+<main class="container">
+
+  <section class="card" id="authSection">
+    <h2>Teacher Registration</h2>
+
+    <input id="name" placeholder="Full Name">
+    <input id="email" type="email" placeholder="Email Address">
+    <input id="password" type="password" placeholder="Password">
+    <input id="school" placeholder="School Name">
+    <input id="subject" placeholder="Subject">
+    <input id="qualification" placeholder="Qualification">
+
+    <button onclick="registerTeacher()">Create Account</button>
+
+    <hr style="margin:25px 0;border:0;border-top:1px solid #eee;">
+
+    <h2>Teacher Login</h2>
+
+    <input id="loginEmail" type="email" placeholder="Email Address">
+    <input id="loginPassword" type="password" placeholder="Password">
+
+    <button onclick="loginTeacher()">Login</button>
+
+    <p id="message"></p>
+  </section>
+
+  <section class="card hidden" id="dashboard">
+    <h2>Welcome, <span id="teacherName"></span></h2>
+
+    <div class="status" id="approvalStatus"></div>
+
+    <section id="uploadSection" class="hidden">
+      <h2>Upload Study Material</h2>
+
+      <input id="paperTitle" placeholder="Paper Title">
+
+      <input id="className" placeholder="Class (e.g. Class 10)">
+
+      <input id="paperSubject" placeholder="Subject">
+
+      <select id="paperType" style="width:100%;padding:13px;margin-top:12px;border:1px solid #d7dce5;border-radius:8px;">
+        <option value="question_paper">Question Paper</option>
+        <option value="mock_test">Mock Test</option>
+        <option value="revision_paper">Revision Paper</option>
+      </select>
+
+      <input id="description" placeholder="Description (optional)">
+
+      <label style="display:block;margin-top:18px;">Select PDF file</label>
+      <input id="paperFile" type="file" accept="application/pdf">
+
+      <button onclick="uploadPaper()">Submit for Approval</button>
+    </section>
+
+    <button class="secondary" onclick="logoutTeacher()">Logout</button>
+    <p id="dashboardMessage"></p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 OneHub. All rights reserved.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message) {
+  $("message").textContent = message;
+}
+
+async function registerTeacher() {
+  const full_name = $("name").value.trim();
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const school_name = $("school").value.trim();
+  const subject = $("subject").value.trim();
+  const qualification = $("qualification").value.trim();
+
+  if (!full_name || !email || !password) {
+    showMessage("Please enter your name, email and password.");
+    return;
+  }
+
+  if (password.length < 8) {
+    showMessage("Password must contain at least 8 characters.");
+    return;
+  }
+
+  showMessage("Creating your account...");
+
+  const { data, error } = await client.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  if (!data.user) {
+    showMessage("Account creation could not be confirmed. Please try again.");
+    return;
+  }
+
+  const { error: profileError } = await client
+    .from("teachers")
+    .insert({
+      id: data.user.id,
+      full_name,
+      email,
+      school_name,
+      subject,
+      qualification,
+      status: "pending"
+    });
+
+  if (profileError) {
+    showMessage(
+      "Account created, but profile setup failed: " + profileError.message +
+      ". Please contact the administrator before registering again."
+    );
+    return;
+  }
+
+  showMessage("Registration successful! Your application is pending admin approval.");
+
+  if (data.session) {
+    await loadDashboard(data.user);
+  }
+}
+
+async function loginTeacher() {
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
+
+  showMessage("Logging in...");
+
+  const { data, error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  await loadDashboard(data.user);
+}
+
+async function loadDashboard(user) {
+  const { data: teacher, error } = await client
+    .from("teachers")
+    .select("*")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error || !teacher) {
+    showMessage("Teacher profile not found. Please contact the administrator.");
+    return;
+  }
+
+  $("authSection").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("teacherName").textContent = teacher.full_name;
+
+  const statusMessages = {
+    pending: "Your registration is awaiting administrator approval.",
+    rejected: "Your registration was not approved. Please contact the administrator.",
+    inactive: "Your teacher account is currently inactive.",
+    approved: "Your account is approved. You can now upload study materials."
+  };
+
+  $("approvalStatus").textContent =
+    statusMessages[teacher.status] || "Please contact the administrator.";
+
+  $("uploadSection").classList.toggle(
+    "hidden",
+    teacher.status !== "approved"
+  );
+}
+
+async function uploadPaper() {
+  const { data: authData } = await client.auth.getUser();
+  const user = authData.user;
+
+  if (!user) {
+    $("dashboardMessage").textContent = "Please log in again.";
+    return;
+  }
+
+  const title = $("paperTitle").value.trim();
+  const class_name = $("className").value.trim();
+  const subject = $("paperSubject").value.trim();
+  const paper_type = $("paperType").value;
+  const description = $("description").value.trim();
+  const file = $("paperFile").files[0];
+
+  if (!title || !class_name || !subject || !file) {
+    $("dashboardMessage").textContent =
+      "Please complete all required fields and select a PDF.";
+    return;
+  }
+
+  if (file.type !== "application/pdf") {
+    $("dashboardMessage").textContent = "Only PDF files are allowed.";
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    $("dashboardMessage").textContent =
+      "PDF size must be 10 MB or less.";
+    return;
+  }
+
+  $("dashboardMessage").textContent = "Uploading PDF...";
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const filePath =
+    user.id + "/" + crypto.randomUUID() + "-" + safeName;
+
+  const { error: uploadError } = await client.storage
+    .from("question-papers")
+    .upload(filePath, file, {
+      contentType: "application/pdf",
+      upsert: false
+    });
+
+  if (uploadError) {
+    $("dashboardMessage").textContent = uploadError.message;
+    return;
+  }
+
+  const { error: insertError } = await client
+    .from("question_papers")
+    .insert({
+      teacher_id: user.id,
+      title,
+      class_name,
+      subject,
+      paper_type,
+      file_path: filePath,
+      description,
+      status: "pending"
+    });
+
+  if (insertError) {
+    $("dashboardMessage").textContent =
+      "PDF uploaded, but its database record could not be saved. Please contact the administrator.";
+    return;
+  }
+
+  $("dashboardMessage").textContent =
+    "Paper submitted successfully! It is now awaiting admin approval.";
+
+  $("paperTitle").value = "";
+  $("className").value = "";
+  $("paperSubject").value = "";
+  $("description").value = "";
+  $("paperFile").value = "";
+}
+
+async function logoutTeacher() {
+  await client.auth.signOut();
+  location.reload();
+}
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    await loadDashboard(data.session.user);
+  }
+}
+
+checkSession();
+</script>
+
+</body>
+</html>
