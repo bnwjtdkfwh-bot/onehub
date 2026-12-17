@@ -39,215 +39,490 @@
 
   <style>
     .account-link {
-      display:inline-flex;align-items:center;justify-content:center;
-      padding:10px 17px;border-radius:10px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 17px;
+      border-radius:10px;
       background:linear-gradient(135deg,#6675f5,#8b5cf6);
-      color:white;text-decoration:none;font-size:13px;
-      font-weight:700;white-space:nowrap;
+      color:white;
+      text-decoration:none;
+      font-size:13px;
+      font-weight:700;
+      white-space:nowrap;
       transition:transform .2s,opacity .2s;
     }
-    .account-link:hover{transform:translateY(-2px);opacity:.9}
 
-    .student-zone-link {
-      background:linear-gradient(135deg,#0ea5e9,#2563eb);
+    .account-link:hover {
+      transform:translateY(-2px);
+      opacity:.9;
     }
-    .student-zone-link:hover {opacity:.9}
 
-    /* EDUCATION HUB */
-    .education-hub {
-      max-width:1100px;
-      margin:70px auto;
-      padding:38px 28px;
+    /* EDUCATION HUB DROPDOWN */
+
+    .education-menu {
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+    }
+
+    .education-trigger {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 16px;
+      border-radius:10px;
+      border:1px solid rgba(124,140,255,.35);
+      background:rgba(124,140,255,.12);
+      color:#c5ccff;
+      font:inherit;
+      font-size:13px;
+      font-weight:700;
+      white-space:nowrap;
+      cursor:pointer;
+      transition:background .2s,border-color .2s,transform .2s;
+    }
+
+    .education-trigger:hover,
+    .education-trigger[aria-expanded="true"] {
+      background:rgba(124,140,255,.23);
+      border-color:rgba(124,140,255,.65);
+      transform:translateY(-2px);
+    }
+
+    .education-arrow {
+      font-size:11px;
+      transition:transform .2s;
+    }
+
+    .education-trigger[aria-expanded="true"] .education-arrow {
+      transform:rotate(180deg);
+    }
+
+    .education-dropdown {
+      display:none;
+      position:absolute;
+      top:calc(100% + 12px);
+      right:0;
+      width:270px;
+      padding:10px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:16px;
+      background:#151c32;
+      box-shadow:0 18px 45px rgba(0,0,0,.4);
+      z-index:1000;
+    }
+
+    .education-dropdown.open {
+      display:block;
+      animation:educationDrop .18s ease;
+    }
+
+    @keyframes educationDrop {
+      from {
+        opacity:0;
+        transform:translateY(-7px);
+      }
+      to {
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .education-dropdown-heading {
+      padding:10px 12px;
+      color:#929db8;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1.2px;
+    }
+
+    .education-option {
+      display:flex;
+      align-items:center;
+      gap:13px;
+      padding:13px 12px;
+      border-radius:11px;
+      color:#fff;
+      text-decoration:none;
+      transition:background .2s;
+    }
+
+    .education-option:hover {
+      background:rgba(124,140,255,.15);
+    }
+
+    .education-option-icon {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:42px;
+      height:42px;
+      flex-shrink:0;
+      border-radius:12px;
+      font-size:21px;
+    }
+
+    .student-option-icon {
+      background:rgba(14,165,233,.16);
+    }
+
+    .teacher-option-icon {
+      background:rgba(139,92,246,.17);
+    }
+
+    .education-option-text {
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+
+    .education-option-text strong {
+      font-size:14px;
+    }
+
+    .education-option-text small {
+      color:#9ba6bf;
+      font-size:11px;
+    }
+
+    .education-option-arrow {
+      margin-left:auto;
+      color:#929db8;
+      font-size:17px;
+    }
+
+    /* FEEDBACK */
+
+    .onehub-feedback {
+      max-width:900px;
+      margin:90px auto;
+      padding:42px 28px;
       border:1px solid rgba(255,255,255,.10);
       border-radius:24px;
       background:rgba(255,255,255,.035);
     }
 
-    .education-hub-heading {
+    .feedback-heading,.feedback-summary,.feedback-rating {
       text-align:center;
-      margin-bottom:28px;
     }
 
-    .education-hub-heading h2 {
+    .feedback-heading {
+      margin-bottom:30px;
+    }
+
+    .feedback-heading h2 {
       font-family:'Manrope',sans-serif;
-      font-size:clamp(26px,4vw,34px);
+      font-size:clamp(25px,4vw,34px);
       margin:10px 0;
     }
 
-    .education-hub-heading p {
+    .feedback-heading p {
       opacity:.7;
       line-height:1.7;
     }
 
-    .education-hub-grid {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:20px;
+    .feedback-summary {
+      margin:25px 0;
+      padding:20px;
+      border-radius:16px;
+      background:rgba(255,255,255,.04);
     }
 
-    .education-card {
-      display:flex;
-      flex-direction:column;
-      padding:26px;
-      border:1px solid rgba(255,255,255,.10);
-      border-radius:18px;
-      background:rgba(255,255,255,.035);
-      text-decoration:none;
-      color:inherit;
-      transition:transform .2s,border-color .2s,background .2s;
-    }
-
-    .education-card:hover {
-      transform:translateY(-5px);
-      border-color:rgba(124,140,255,.5);
-      background:rgba(124,140,255,.07);
-    }
-
-    .education-icon {
-      font-size:34px;
-      margin-bottom:15px;
-    }
-
-    .education-card h3 {
+    .feedback-average {
       font-family:'Manrope',sans-serif;
-      font-size:21px;
-      margin-bottom:9px;
+      font-size:42px;
+      font-weight:800;
     }
 
-    .education-card p {
+    .feedback-average-stars {
+      color:#f5b942;
+      font-size:23px;
+      letter-spacing:3px;
+    }
+
+    .feedback-total {
+      font-size:13px;
+      opacity:.7;
+      margin-top:5px;
+    }
+
+    .feedback-rating {
+      margin:25px 0;
+    }
+
+    .feedback-stars {
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin:16px 0;
+    }
+
+    .feedback-star {
+      background:none;
+      border:none;
+      padding:3px;
+      font-size:36px;
+      color:#687080;
+      cursor:pointer;
+      transition:transform .2s,color .2s;
+    }
+
+    .feedback-star:hover {
+      transform:scale(1.15);
+    }
+
+    .feedback-star.selected {
+      color:#f5b942;
+    }
+
+    .feedback-label {
+      font-size:14px;
+      opacity:.7;
+    }
+
+    .feedback-form {
+      max-width:580px;
+      margin:30px auto 0;
+    }
+
+    .feedback-form label {
+      display:block;
+      font-size:14px;
+      font-weight:600;
+      margin-bottom:10px;
+    }
+
+    .feedback-form textarea {
+      width:100%;
+      min-height:125px;
+      resize:vertical;
+      padding:16px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.15);
+      background:rgba(255,255,255,.055);
+      color:inherit;
+      font:inherit;
+      outline:none;
+      box-sizing:border-box;
+    }
+
+    .feedback-form textarea:focus {
+      border-color:#7c8cff;
+    }
+
+    .feedback-form textarea::placeholder {
+      color:#999;
+    }
+
+    .feedback-submit {
+      width:100%;
+      margin-top:16px;
+      padding:14px 20px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(135deg,#6675f5,#8b5cf6);
+      color:white;
+      font:inherit;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .feedback-submit:disabled {
+      opacity:.5;
+      cursor:not-allowed;
+    }
+
+    .feedback-status {
+      text-align:center;
+      margin-top:14px;
+      font-size:13px;
+      opacity:.8;
+    }
+
+    .feedback-reviews {
+      max-width:650px;
+      margin:35px auto 0;
+    }
+
+    .feedback-reviews h3 {
+      margin-bottom:18px;
+      font-family:'Manrope',sans-serif;
+    }
+
+    .feedback-review {
+      padding:16px;
+      margin-bottom:12px;
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:12px;
+      background:rgba(255,255,255,.025);
+    }
+
+    .feedback-review-stars {
+      color:#f5b942;
+      letter-spacing:2px;
+      margin-bottom:8px;
+    }
+
+    .feedback-review-text {
+      font-size:14px;
+      line-height:1.6;
+      overflow-wrap:anywhere;
+    }
+
+    .feedback-review-date {
+      font-size:11px;
+      opacity:.55;
+      margin-top:9px;
+    }
+
+    /* ABOUT AND CONTACT */
+
+    .info-section {
+      max-width:1100px;
+      margin:70px auto;
+      padding:42px 28px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:24px;
+      background:rgba(255,255,255,.035);
+    }
+
+    .info-section h2 {
+      font-family:'Manrope',sans-serif;
+      font-size:clamp(26px,4vw,34px);
+      margin:10px 0 16px;
+    }
+
+    .info-section>p {
+      line-height:1.8;
+      opacity:.75;
+      max-width:800px;
+    }
+
+    .info-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      margin-top:25px;
+    }
+
+    .info-card {
+      padding:22px;
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:16px;
+      background:rgba(255,255,255,.025);
+      transition:transform .2s,border-color .2s;
+    }
+
+    .info-card:hover {
+      transform:translateY(-4px);
+      border-color:rgba(124,140,255,.4);
+    }
+
+    .info-card h3 {
+      font-family:'Manrope',sans-serif;
+      margin-bottom:10px;
+    }
+
+    .info-card p {
       font-size:14px;
       line-height:1.7;
       opacity:.7;
-      margin-bottom:18px;
+      margin:0;
     }
 
-    .education-card span:last-child {
+    .contact-coming-soon {
+      display:inline-block;
+      margin-top:25px;
+      padding:11px 17px;
+      border-radius:10px;
+      background:rgba(124,140,255,.12);
       color:#aab5ff;
-      font-size:13px;
-      font-weight:700;
-      margin-top:auto;
+      font-size:14px;
     }
 
-    .onehub-feedback{
-      max-width:900px;margin:90px auto;padding:42px 28px;
-      border:1px solid rgba(255,255,255,.10);
-      border-radius:24px;background:rgba(255,255,255,.035);
-    }
-    .feedback-heading,.feedback-summary,.feedback-rating{text-align:center}
-    .feedback-heading{margin-bottom:30px}
-    .feedback-heading h2{
-      font-family:'Manrope',sans-serif;
-      font-size:clamp(25px,4vw,34px);margin:10px 0;
-    }
-    .feedback-heading p{opacity:.7;line-height:1.7}
-    .feedback-summary{
-      margin:25px 0;padding:20px;border-radius:16px;
-      background:rgba(255,255,255,.04);
-    }
-    .feedback-average{
-      font-family:'Manrope',sans-serif;font-size:42px;font-weight:800;
-    }
-    .feedback-average-stars{
-      color:#f5b942;font-size:23px;letter-spacing:3px;
-    }
-    .feedback-total{font-size:13px;opacity:.7;margin-top:5px}
-    .feedback-rating{margin:25px 0}
-    .feedback-stars{
-      display:flex;justify-content:center;gap:10px;margin:16px 0;
-    }
-    .feedback-star{
-      background:none;border:none;padding:3px;font-size:36px;
-      color:#687080;cursor:pointer;transition:transform .2s,color .2s;
-    }
-    .feedback-star:hover{transform:scale(1.15)}
-    .feedback-star.selected{color:#f5b942}
-    .feedback-label{font-size:14px;opacity:.7}
-    .feedback-form{max-width:580px;margin:30px auto 0}
-    .feedback-form label{
-      display:block;font-size:14px;font-weight:600;margin-bottom:10px;
-    }
-    .feedback-form textarea{
-      width:100%;min-height:125px;resize:vertical;padding:16px;
-      border-radius:12px;border:1px solid rgba(255,255,255,.15);
-      background:rgba(255,255,255,.055);color:inherit;
-      font:inherit;outline:none;box-sizing:border-box;
-    }
-    .feedback-form textarea:focus{border-color:#7c8cff}
-    .feedback-form textarea::placeholder{color:#999}
-    .feedback-submit{
-      width:100%;margin-top:16px;padding:14px 20px;border:none;
-      border-radius:12px;
-      background:linear-gradient(135deg,#6675f5,#8b5cf6);
-      color:white;font:inherit;font-weight:700;cursor:pointer;
-    }
-    .feedback-submit:disabled{opacity:.5;cursor:not-allowed}
-    .feedback-status{text-align:center;margin-top:14px;font-size:13px;opacity:.8}
-    .feedback-reviews{max-width:650px;margin:35px auto 0}
-    .feedback-reviews h3{margin-bottom:18px;font-family:'Manrope',sans-serif}
-    .feedback-review{
-      padding:16px;margin-bottom:12px;
-      border:1px solid rgba(255,255,255,.09);
-      border-radius:12px;background:rgba(255,255,255,.025);
-    }
-    .feedback-review-stars{color:#f5b942;letter-spacing:2px;margin-bottom:8px}
-    .feedback-review-text{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-    .feedback-review-date{font-size:11px;opacity:.55;margin-top:9px}
-
-    .info-section{
-      max-width:1100px;margin:70px auto;padding:42px 28px;
-      border:1px solid rgba(255,255,255,.10);
-      border-radius:24px;background:rgba(255,255,255,.035);
-    }
-    .info-section h2{
-      font-family:'Manrope',sans-serif;
-      font-size:clamp(26px,4vw,34px);margin:10px 0 16px;
-    }
-    .info-section>p{line-height:1.8;opacity:.75;max-width:800px}
-    .info-grid{
-      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-      gap:18px;margin-top:25px;
-    }
-    .info-card{
-      padding:22px;border:1px solid rgba(255,255,255,.09);
-      border-radius:16px;background:rgba(255,255,255,.025);
-      transition:transform .2s,border-color .2s;
-    }
-    .info-card:hover{
-      transform:translateY(-4px);border-color:rgba(124,140,255,.4);
-    }
-    .info-card h3{font-family:'Manrope',sans-serif;margin-bottom:10px}
-    .info-card p{font-size:14px;line-height:1.7;opacity:.7;margin:0}
-    .contact-coming-soon{
-      display:inline-block;margin-top:25px;padding:11px 17px;
-      border-radius:10px;background:rgba(124,140,255,.12);
-      color:#aab5ff;font-size:14px;
-    }
-    .info-action,.submit-app-link{
-      display:inline-flex;align-items:center;gap:7px;margin-top:18px;
-      padding:10px 15px;border-radius:10px;
+    .info-action,.submit-app-link {
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      margin-top:18px;
+      padding:10px 15px;
+      border-radius:10px;
       background:rgba(124,140,255,.13);
       border:1px solid rgba(124,140,255,.25);
-      color:#aab5ff;font-size:14px;font-weight:700;
-      text-decoration:none;transition:background .2s,transform .2s;
+      color:#aab5ff;
+      font-size:14px;
+      font-weight:700;
+      text-decoration:none;
+      transition:background .2s,transform .2s;
     }
-    .info-action:hover,.submit-app-link:hover{
-      background:rgba(124,140,255,.25);color:white;
+
+    .info-action:hover,.submit-app-link:hover {
+      background:rgba(124,140,255,.25);
+      color:white;
       transform:translateY(-2px);
     }
-    .footer-links{
-      display:flex;justify-content:center;flex-wrap:wrap;gap:22px;
-    }
-    .footer-links a{text-decoration:none}
-    .footer-links a:hover{color:#aab5ff}
 
-    @media(max-width:600px){
-      .onehub-feedback{margin:55px 16px;padding:30px 18px}
-      .feedback-star{font-size:32px}
-      .info-section{margin:45px 16px;padding:28px 20px}
-      .education-hub{margin:45px 16px;padding:28px 20px}
-      .education-hub-grid{grid-template-columns:1fr}
-      .account-link{padding:9px 11px;font-size:11px}
-      .header-note{display:none}
+    .footer-links {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:22px;
+    }
+
+    .footer-links a {
+      text-decoration:none;
+    }
+
+    .footer-links a:hover {
+      color:#aab5ff;
+    }
+
+    @media(max-width:900px) {
+      .education-trigger {
+        padding:9px 11px;
+        font-size:12px;
+      }
+
+      .account-link {
+        padding:9px 11px;
+        font-size:11px;
+      }
+    }
+
+    @media(max-width:600px) {
+      .onehub-feedback {
+        margin:55px 16px;
+        padding:30px 18px;
+      }
+
+      .feedback-star {
+        font-size:32px;
+      }
+
+      .info-section {
+        margin:45px 16px;
+        padding:28px 20px;
+      }
+
+      .header-note {
+        display:none;
+      }
+
+      .education-dropdown {
+        right:-75px;
+        width:260px;
+      }
+
+      .education-trigger {
+        padding:9px 10px;
+        font-size:11px;
+      }
+
+      .account-link {
+        padding:9px 10px;
+        font-size:11px;
+      }
     }
   </style>
 </head>
@@ -266,7 +541,6 @@
       <a class="nav-link active" href="#explore">Explore</a>
       <a class="nav-link" href="#categories">Categories</a>
       <a class="nav-link" href="#favorites">My favourites</a>
-      <a class="nav-link" href="#educationHub">Education Hub</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
@@ -275,9 +549,41 @@
       <span class="online-dot"></span>
       <span class="header-note">Your internet, organised.</span>
 
-      <a href="student-zone.html" class="account-link student-zone-link">
-        🎓 Student Zone
-      </a>
+      <!-- EDUCATION HUB BUTTON -->
+      <div class="education-menu">
+        <button
+          type="button"
+          class="education-trigger"
+          id="educationTrigger"
+          aria-expanded="false"
+          aria-controls="educationDropdown"
+        >
+          🎓 Education Hub
+          <span class="education-arrow">▼</span>
+        </button>
+
+        <div class="education-dropdown" id="educationDropdown">
+          <div class="education-dropdown-heading">CHOOSE YOUR ZONE</div>
+
+          <a href="student-zone.html" class="education-option">
+            <span class="education-option-icon student-option-icon">🎓</span>
+            <span class="education-option-text">
+              <strong>Student Zone</strong>
+              <small>Learning resources and question papers</small>
+            </span>
+            <span class="education-option-arrow">›</span>
+          </a>
+
+          <a href="teacher.html" class="education-option">
+            <span class="education-option-icon teacher-option-icon">👨‍🏫</span>
+            <span class="education-option-text">
+              <strong>Teacher Zone</strong>
+              <small>Teacher portal and paper uploads</small>
+            </span>
+            <span class="education-option-arrow">›</span>
+          </a>
+        </div>
+      </div>
 
       <a href="login.html" class="account-link">Login / My Account</a>
 
@@ -327,41 +633,6 @@
       <div><strong>Quick access</strong><span>Less searching, more doing</span></div>
       <div><strong>Your shortlist</strong><span>Save what you use most</span></div>
     </section>
-
-    <!-- EDUCATION HUB -->
-    <section class="education-hub" id="educationHub">
-      <div class="education-hub-heading">
-        <div class="section-kicker">LEARN. PRACTICE. ACHIEVE.</div>
-        <h2>OneHub Education Hub</h2>
-        <p>
-          Your academic resources, question papers and learning materials
-          in one place.
-        </p>
-      </div>
-
-      <div class="education-hub-grid">
-        <a href="student-zone.html" class="education-card">
-          <div class="education-icon">🎓</div>
-          <h3>Student Zone</h3>
-          <p>
-            Access approved question papers, mock tests and revision
-            materials to support your studies.
-          </p>
-          <span>Explore Student Zone ↗</span>
-        </a>
-
-        <a href="teacher.html" class="education-card">
-          <div class="education-icon">👨‍🏫</div>
-          <h3>Teacher Zone</h3>
-          <p>
-            Register as a teacher, upload question papers and manage
-            your academic contributions.
-          </p>
-          <span>Enter Teacher Zone ↗</span>
-        </a>
-      </div>
-    </section>
-    <!-- END EDUCATION HUB -->
 
     <section class="content-section top-apps-section" id="topApps">
       <div class="section-heading">
@@ -719,6 +990,41 @@
         totalElement.textContent = "Database connection failed.";
         status.textContent = "Please try again later.";
       }
+    })();
+  </script>
+
+  <!-- EDUCATION HUB DROPDOWN FUNCTIONALITY -->
+  <script>
+    (() => {
+      const trigger = document.getElementById("educationTrigger");
+      const dropdown = document.getElementById("educationDropdown");
+
+      if (!trigger || !dropdown) return;
+
+      function closeEducationHub() {
+        dropdown.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+      }
+
+      trigger.addEventListener("click", event => {
+        event.stopPropagation();
+
+        const isOpen = dropdown.classList.toggle("open");
+        trigger.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      dropdown.addEventListener("click", event => {
+        event.stopPropagation();
+      });
+
+      document.addEventListener("click", closeEducationHub);
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          closeEducationHub();
+          trigger.focus();
+        }
+      });
     })();
   </script>
 
