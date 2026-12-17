@@ -1,2283 +1,929 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>OneHub Admin Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>OneHub Admin Dashboard</title>
 
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #080d19;
-      color: #fff;
-      font-family: Arial, sans-serif;
-    }
-
-    .container {
-      width: min(1100px, 94%);
-      margin: 35px auto;
-    }
-
-    .header, .panel {
-      background: #111a2b;
-      border: 1px solid #29344b;
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 22px;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    h1 { margin: 0 0 7px; }
-    h2 { margin-top: 0; }
-
-    .subtitle, .muted { color: #aab5c8; }
-
-    label {
-      display: block;
-      margin: 15px 0 7px;
-      color: #dce4f2;
-    }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #394761;
-      border-radius: 9px;
-      background: #0b1322;
-      color: white;
-      font-size: 15px;
-    }
-
-    textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    button {
-      border: 0;
-      border-radius: 9px;
-      padding: 12px 17px;
-      background: #6c63ff;
-      color: white;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .secondary { background: #34435d; }
-    .danger { background: #c64252; }
-    .approve, .resolved { background: #188b58; }
-    .small { padding: 8px 12px; }
-
-    .actions {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 18px;
-    }
-
-    .full { grid-column: 1 / -1; }
-    .hidden { display: none !important; }
-
-    #status {
-      margin: 15px 0;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
-
-    .success { color: #65e6a1; }
-    .error { color: #ff8d8d; }
-
-    .app-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .app-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      padding: 15px;
-      background: #0b1322;
-      border: 1px solid #29344b;
-      border-radius: 11px;
-    }
-
-    .app-name { font-weight: bold; }
-
-    .app-meta {
-      color: #aab5c8;
-      font-size: 13px;
-      margin-top: 5px;
-      overflow-wrap: anywhere;
-    }
-
-    .app-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .login-box {
-      max-width: 420px;
-      margin: 10vh auto;
-    }
-
-    .submission-description {
-      color: #aab5c8;
-      line-height: 1.6;
-      margin-top: 10px;
-      overflow-wrap: anywhere;
-    }
-
-    .submission-link {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 13px;
-    }
-
-    .status-label {
-      display: inline-block;
-      margin-top: 9px;
-      padding: 5px 9px;
-      border-radius: 6px;
-      background: #4b3e20;
-      color: #ffd779;
-      font-size: 12px;
-      text-transform: uppercase;
-    }
-
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .analytics-card {
-      background: #0b1322;
-      border: 1px solid #29344b;
-      border-radius: 12px;
-      padding: 18px;
-    }
-
-    .analytics-card p {
-      color: #aab5c8;
-      margin: 0 0 10px;
-      font-size: 13px;
-    }
-
-    .analytics-card h2 {
-      margin: 0;
-      font-size: 28px;
-    }
-
-    .review-card {
-      padding: 14px;
-      background: #0b1322;
-      border: 1px solid #29344b;
-      border-radius: 10px;
-    }
-
-    .review-stars {
-      color: #ffd166;
-      letter-spacing: 2px;
-      margin-bottom: 7px;
-    }
-
-    .review-text {
-      color: #dce4f2;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
-
-    .review-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    a { color: #aaa4ff; }
-
-    @media (max-width: 650px) {
-      .container { margin: 15px auto; }
-      .header, .panel { padding: 18px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .full { grid-column: auto; }
-      .app-item { align-items: flex-start; }
-      .analytics-grid { grid-template-columns: repeat(2, 1fr); }
-      .analytics-card { padding: 14px; }
-      .analytics-card h2 { font-size: 24px; }
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#080d19;color:#fff;font-family:Arial,sans-serif}
+.container{width:min(1100px,94%);margin:35px auto}
+.header,.panel{background:#111a2b;border:1px solid #29344b;border-radius:16px;padding:24px;margin-bottom:22px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+h1{margin:0 0 7px}h2{margin-top:0}
+.subtitle,.muted{color:#aab5c8}
+label{display:block;margin:15px 0 7px;color:#dce4f2}
+input,textarea,select{width:100%;padding:12px;border:1px solid #394761;border-radius:9px;background:#0b1322;color:white;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:9px;padding:12px 17px;background:#6c63ff;color:white;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.secondary{background:#34435d}.danger{background:#c64252}.approve,.resolved{background:#188b58}
+.small{padding:8px 12px}
+.actions,.app-actions,.review-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.full{grid-column:1/-1}.hidden{display:none!important}
+#status{margin:15px 0;line-height:1.5;overflow-wrap:anywhere}
+.success{color:#65e6a1}.error{color:#ff8d8d}
+.app-list{display:grid;gap:12px}
+.app-item{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:15px;background:#0b1322;border:1px solid #29344b;border-radius:11px}
+.app-name{font-weight:bold}.app-meta{color:#aab5c8;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+.login-box{max-width:420px;margin:10vh auto}
+.submission-description{color:#aab5c8;line-height:1.6;margin-top:10px;overflow-wrap:anywhere}
+.submission-link{display:inline-block;margin-top:10px;font-size:13px}
+.status-label{display:inline-block;margin-top:9px;padding:5px 9px;border-radius:6px;background:#4b3e20;color:#ffd779;font-size:12px;text-transform:uppercase}
+.analytics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.analytics-card,.review-card{background:#0b1322;border:1px solid #29344b;border-radius:12px;padding:18px}
+.analytics-card p{color:#aab5c8;margin:0 0 10px;font-size:13px}
+.analytics-card h2{margin:0;font-size:28px}
+.review-stars{color:#ffd166;letter-spacing:2px;margin-bottom:7px}
+.review-text{color:#dce4f2;line-height:1.5;overflow-wrap:anywhere}
+.section-note{font-size:13px;color:#aab5c8;line-height:1.6}
+.divider{border:0;border-top:1px solid #29344b;margin:22px 0}
+a{color:#aaa4ff}
+@media(max-width:650px){
+.container{margin:15px auto}.header,.panel{padding:18px}
+.form-grid{grid-template-columns:1fr}.full{grid-column:auto}
+.app-item{align-items:flex-start}
+.analytics-grid{grid-template-columns:repeat(2,1fr)}
+.analytics-card{padding:14px}.analytics-card h2{font-size:24px}
+}
+</style>
 </head>
 
 <body>
-
 <main class="container">
 
-  <section id="loginSection" class="panel login-box">
-    <h1>OneHub Admin</h1>
-    <p class="subtitle">Sign in to manage OneHub apps.</p>
-
-    <form id="loginForm">
-      <label for="email">Email address</label>
-      <input id="email" type="email" autocomplete="username" required>
-
-      <label for="password">Password</label>
-      <input id="password" type="password"
-        autocomplete="current-password" required>
-
-      <div class="actions">
-        <button id="loginButton" type="submit">Log In</button>
-      </div>
-    </form>
-  </section>
-
-  <section id="dashboard" class="hidden">
-
-    <header class="header">
-      <div>
-        <h1>OneHub Admin</h1>
-        <p class="subtitle">Manage your app directory</p>
-        <p id="adminEmail" class="muted"></p>
-      </div>
-      <button id="logoutButton" class="secondary">Log Out</button>
-    </header>
-
-    <!-- ANALYTICS -->
-    <section class="panel">
-      <div class="header" style="padding:0;background:none;border:0;margin-bottom:18px">
-        <div>
-          <h2>OneHub Analytics</h2>
-          <p class="subtitle">Database statistics</p>
-        </div>
-        <button id="refreshAnalytics" class="secondary">Refresh</button>
-      </div>
-
-      <div class="analytics-grid">
-        <div class="analytics-card">
-          <p>Total Apps</p>
-          <h2 id="statApps">—</h2>
-        </div>
-        <div class="analytics-card">
-          <p>Pending Submissions</p>
-          <h2 id="statSubmissions">—</h2>
-        </div>
-        <div class="analytics-card">
-          <p>Total Feedback</p>
-          <h2 id="statFeedback">—</h2>
-        </div>
-        <div class="analytics-card">
-          <p>Average Rating</p>
-          <h2 id="statRating">—</h2>
-        </div>
-        <div class="analytics-card">
-          <p>Total Issue Reports</p>
-          <h2 id="statIssues">—</h2>
-        </div>
-        <div class="analytics-card">
-          <p>Pending Issues</p>
-          <h2 id="statPendingIssues">—</h2>
-        </div>
-      </div>
-
-      <h3 style="margin-top:25px">Feedback Management</h3>
-      <p class="subtitle">
-        Hide or show public feedback, or permanently delete a review.
-      </p>
-
-      <div id="recentFeedback" class="app-list">
-        <p class="muted">Loading feedback...</p>
-      </div>
-    </section>
-
-    <!-- TEACHER MANAGEMENT -->
-    <section class="panel">
-      <div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
-        <div>
-          <h2>Teacher Management</h2>
-          <p class="subtitle">
-            Approve and manage teacher accounts.
-            Pending: <strong id="teacherPendingCount">0</strong>
-          </p>
-        </div>
-        <button id="refreshTeachers" class="secondary">Refresh</button>
-      </div>
-
-      <input id="teacherSearch" type="search"
-        placeholder="Search teachers by name, email or school...">
-
-      <div id="teacherList" class="app-list" style="margin-top:18px">
-        <p class="muted">Loading teachers...</p>
-      </div>
-    </section>
-
-    <!-- PAPER MANAGEMENT -->
-    <section class="panel">
-      <div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
-        <div>
-          <h2>Paper Management</h2>
-          <p class="subtitle">
-            Review and publish teacher-submitted papers.
-            Pending: <strong id="paperPendingCount">0</strong>
-          </p>
-        </div>
-        <button id="refreshPapers" class="secondary">Refresh</button>
-      </div>
-
-      <input id="paperSearch" type="search"
-        placeholder="Search by title, class, subject or teacher...">
-
-      <div id="paperList" class="app-list" style="margin-top:18px">
-        <p class="muted">Loading papers...</p>
-      </div>
-    </section>
-
-    <!-- APP SUBMISSIONS -->
-    <section class="panel">
-      <div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
-        <div>
-          <h2>App Submissions</h2>
-          <p class="subtitle">
-            Review apps suggested by visitors.
-            Pending: <strong id="pendingCount">0</strong>
-          </p>
-        </div>
-        <button id="refreshSubmissions" class="secondary">Refresh</button>
-      </div>
-
-      <input id="submissionSearch" type="search"
-        placeholder="Search submissions...">
-
-      <div id="submissionList" class="app-list" style="margin-top:18px">
-        <p class="muted">Loading submissions...</p>
-      </div>
-    </section>
-
-    <!-- ISSUE REPORTS -->
-    <section class="panel">
-      <div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
-        <div>
-          <h2>Issue Reports</h2>
-          <p class="subtitle">
-            Review website issues reported by visitors.
-            Pending: <strong id="issuePendingCount">0</strong>
-          </p>
-        </div>
-        <button id="refreshIssues" class="secondary">Refresh</button>
-      </div>
-
-      <input id="issueSearch" type="search"
-        placeholder="Search issue reports...">
-
-      <div id="issueList" class="app-list" style="margin-top:18px">
-        <p class="muted">Loading issue reports...</p>
-      </div>
-    </section>
-
-    <!-- BUSINESS ENQUIRIES -->
-    <section class="panel">
-      <div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
-        <div>
-          <h2>Business Enquiries</h2>
-          <p class="subtitle">
-            Manage advertising and partnership enquiries.
-            Pending: <strong id="businessPendingCount">0</strong>
-          </p>
-        </div>
-        <button id="refreshBusinessEnquiries" class="secondary">
-          Refresh
-        </button>
-      </div>
-
-      <input id="businessSearch" type="search"
-        placeholder="Search business enquiries...">
-
-      <div id="businessList" class="app-list" style="margin-top:18px">
-        <p class="muted">Loading business enquiries...</p>
-      </div>
-    </section>
-
-    <!-- COLLEGE MANAGEMENT -->
-<section class="panel" id="collegeManagement">
-  <h2>🎓 College Management</h2>
-  <p>Manage universities, courses, semesters, subjects and study resources.</p>
-
-  <div class="form-grid">
-    <div>
-      <h3>Universities</h3>
-      <input id="collegeUniversityName"
-        type="text" placeholder="University name">
-      <input id="collegeUniversityLocation"
-        type="text" placeholder="University location">
-      <input id="collegeUniversityWebsite"
-        type="url" placeholder="University website">
-      <button type="button" onclick="addCollegeUniversity()">
-        Add University
-      </button>
-      <div id="collegeUniversityList"></div>
-    </div>
-
-    <div>
-      <h3>Courses</h3>
-      <select id="collegeCourseUniversity">
-        <option value="">Select University</option>
-      </select>
-      <input id="collegeCourseName"
-        type="text" placeholder="Course name (e.g. B.Com.)">
-      <input id="collegeCourseDuration"
-        type="number" min="1" placeholder="Duration in years">
-      <button type="button" onclick="addCollegeCourse()">
-        Add Course
-      </button>
-      <div id="collegeCourseList"></div>
-    </div>
-
-    <div>
-      <h3>Years / Semesters</h3>
-      <select id="collegeSemesterCourse">
-        <option value="">Select Course</option>
-      </select>
-      <select id="collegeLevelType">
-        <option value="semester">Semester System</option>
-        <option value="year">Annual System</option>
-      </select>
-      <input id="collegeLevelNumber"
-        type="number" min="1" placeholder="Level number">
-      <input id="collegeLevelName"
-        type="text" placeholder="e.g. Semester 1">
-      <button type="button" onclick="addCollegeSemester()">
-        Add Year / Semester
-      </button>
-      <div id="collegeSemesterList"></div>
-    </div>
-
-    <div>
-      <h3>Subjects</h3>
-      <select id="collegeSubjectSemester">
-        <option value="">Select Year / Semester</option>
-      </select>
-      <input id="collegeSubjectName"
-        type="text" placeholder="Subject name">
-      <input id="collegeSubjectCode"
-        type="text" placeholder="Subject code (optional)">
-      <button type="button" onclick="addCollegeSubject()">
-        Add Subject
-      </button>
-      <div id="collegeSubjectList"></div>
-    </div>
-  </div>
-
-  <hr>
-
-  <h3>Study Resource Submissions</h3>
-  <p>Review and manage resources submitted by teachers and students.</p>
-
-  <div id="collegeResourceList">
-    <p>Loading college resources...</p>
-  </div>
+<section id="loginSection" class="panel login-box">
+<h1>OneHub Admin</h1>
+<p class="subtitle">Sign in to manage OneHub.</p>
+<form id="loginForm">
+<label for="email">Email address</label>
+<input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<div class="actions"><button id="loginButton" type="submit">Log In</button></div>
+</form>
 </section>
-<!-- END COLLEGE MANAGEMENT -->
-    
-    <!-- ADD / EDIT APP -->
-    <div class="panel">
-      <h2 id="formTitle">Add a New App</h2>
-      <p class="subtitle">
-        Enter the app details below. All required fields must be completed.
-      </p>
 
-      <form id="appForm">
-        <div class="form-grid">
+<section id="dashboard" class="hidden">
 
-          <div>
-            <label for="appName">App Name *</label>
-            <input id="appName" required maxlength="80"
-              placeholder="Example: WhatsApp">
-          </div>
+<header class="header">
+<div>
+<h1>OneHub Admin</h1>
+<p class="subtitle">Manage your app directory and learning resources</p>
+<p id="adminEmail" class="muted"></p>
+</div>
+<button id="logoutButton" class="secondary">Log Out</button>
+</header>
 
-          <div>
-            <label for="appCategory">Category *</label>
-            <input id="appCategory" required maxlength="50"
-              placeholder="Example: Social">
-          </div>
+<!-- ANALYTICS AND FEEDBACK -->
+<section class="panel">
+<div class="header" style="padding:0;background:none;border:0;margin-bottom:18px">
+<div><h2>OneHub Analytics</h2><p class="subtitle">Database statistics</p></div>
+<button id="refreshAnalytics" class="secondary">Refresh</button>
+</div>
+<div class="analytics-grid">
+<div class="analytics-card"><p>Total Apps</p><h2 id="statApps">—</h2></div>
+<div class="analytics-card"><p>Pending Submissions</p><h2 id="statSubmissions">—</h2></div>
+<div class="analytics-card"><p>Total Feedback</p><h2 id="statFeedback">—</h2></div>
+<div class="analytics-card"><p>Average Rating</p><h2 id="statRating">—</h2></div>
+<div class="analytics-card"><p>Total Issue Reports</p><h2 id="statIssues">—</h2></div>
+<div class="analytics-card"><p>Pending Issues</p><h2 id="statPendingIssues">—</h2></div>
+</div>
+<h3 style="margin-top:25px">Feedback Management</h3>
+<p class="subtitle">Hide or show public feedback, or permanently delete a review.</p>
+<div id="recentFeedback" class="app-list"><p class="muted">Loading feedback...</p></div>
+</section>
 
-          <div class="full">
-            <label for="appUrl">App Website URL *</label>
-            <input id="appUrl" type="url" required
-              placeholder="https://example.com">
-          </div>
+<!-- TEACHER MANAGEMENT -->
+<section class="panel">
+<div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
+<div><h2>Teacher Management</h2><p class="subtitle">Pending: <strong id="teacherPendingCount">0</strong></p></div>
+<button id="refreshTeachers" class="secondary">Refresh</button>
+</div>
+<input id="teacherSearch" type="search" placeholder="Search teachers by name, email or school...">
+<div id="teacherList" class="app-list" style="margin-top:18px"></div>
+</section>
 
-          <div class="full">
-            <label for="appDescription">Description *</label>
-            <textarea id="appDescription" required maxlength="500"
-              placeholder="Write a short description..."></textarea>
-          </div>
+<!-- SCHOOL PAPER MANAGEMENT -->
+<section class="panel">
+<div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
+<div><h2>School Paper Management</h2><p class="subtitle">Pending: <strong id="paperPendingCount">0</strong></p></div>
+<button id="refreshPapers" class="secondary">Refresh</button>
+</div>
+<input id="paperSearch" type="search" placeholder="Search by title, class, subject or teacher...">
+<div id="paperList" class="app-list" style="margin-top:18px"></div>
+</section>
 
-          <div>
-            <label for="appInitials">Logo Initials *</label>
-            <input id="appInitials" required maxlength="4"
-              placeholder="Example: WA">
-          </div>
+<!-- COLLEGE MANAGEMENT -->
+<section class="panel" id="collegeManagement">
+<div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
+<div><h2>College Management</h2><p class="subtitle">Manage universities, courses, semesters, subjects and college resources.</p></div>
+<button id="refreshCollege" class="secondary">Refresh All</button>
+</div>
 
-          <div>
-            <label for="appColor">Logo Background Colour *</label>
-            <input id="appColor" type="color" value="#6c63ff">
-          </div>
+<h3>1. Universities</h3>
+<form id="universityForm">
+<input type="hidden" id="universityEditId">
+<div class="form-grid">
+<div><label for="universityName">University Name *</label><input id="universityName" required maxlength="180"></div>
+<div><label for="universityLocation">Location</label><input id="universityLocation" maxlength="180"></div>
+<div class="full"><label for="universityWebsite">Official Website</label><input id="universityWebsite" type="url" placeholder="https://"></div>
+<div class="full"><label for="universityDescription">Description</label><textarea id="universityDescription" maxlength="1000"></textarea></div>
+</div>
+<div class="actions"><button id="universitySaveButton" type="submit">Add University</button><button type="button" class="secondary hidden" id="universityCancel">Cancel Edit</button></div>
+</form>
+<div id="universityList" class="app-list" style="margin-top:16px"></div>
 
-          <div class="full">
-            <label for="appTags">Search Tags</label>
-            <input id="appTags"
-              placeholder="social messaging chat communication">
-          </div>
+<hr class="divider">
+<h3>2. College Courses</h3>
+<form id="courseForm">
+<input type="hidden" id="courseEditId">
+<label for="courseUniversity">University *</label>
+<select id="courseUniversity" required></select>
+<div class="form-grid">
+<div><label for="courseName">Course Name *</label><input id="courseName" required placeholder="B.Com, B.A., B.Sc., BCA..."></div>
+<div><label for="courseCode">Course Code</label><input id="courseCode"></div>
+<div><label for="courseDuration">Duration (Years)</label><input id="courseDuration" type="number" min="1" max="10" value="3"></div>
+<div class="full"><label for="courseDescription">Description</label><textarea id="courseDescription"></textarea></div>
+</div>
+<div class="actions"><button id="courseSaveButton" type="submit">Add Course</button><button type="button" class="secondary hidden" id="courseCancel">Cancel Edit</button></div>
+</form>
+<div id="courseList" class="app-list" style="margin-top:16px"></div>
 
-          <div class="full">
-            <label for="appAlternatives">Alternative App IDs</label>
-            <input id="appAlternatives"
-              placeholder="telegram, discord">
-            <p class="muted">
-              Separate IDs with commas. Use IDs of apps already in OneHub.
-            </p>
-          </div>
+<hr class="divider">
+<h3>3. Years / Semesters</h3>
+<p class="section-note">Choose a course, then add a year or semester. Use the same level type consistently within each course.</p>
+<form id="semesterForm">
+<input type="hidden" id="semesterEditId">
+<label for="semesterCourse">Course *</label>
+<select id="semesterCourse" required></select>
+<div class="form-grid">
+<div><label for="semesterLevelType">Level Type *</label>
+<select id="semesterLevelType"><option value="semester">Semester</option><option value="year">Year</option></select></div>
+<div><label for="semesterLevelNumber">Level Number *</label><input id="semesterLevelNumber" type="number" min="1" max="20" required></div>
+<div class="full"><label for="semesterLevelName">Display Name *</label><input id="semesterLevelName" required placeholder="Semester 1 / Year 1"></div>
+</div>
+<div class="actions"><button id="semesterSaveButton" type="submit">Add Year / Semester</button><button type="button" class="secondary hidden" id="semesterCancel">Cancel Edit</button></div>
+</form>
+<div id="semesterList" class="app-list" style="margin-top:16px"></div>
 
-        </div>
+<hr class="divider">
+<h3>4. Subjects</h3>
+<form id="subjectForm">
+<input type="hidden" id="subjectEditId">
+<label for="subjectSemester">Year / Semester *</label>
+<select id="subjectSemester" required></select>
+<div class="form-grid">
+<div><label for="subjectName">Subject Name *</label><input id="subjectName" required></div>
+<div><label for="subjectCode">Subject Code</label><input id="subjectCode"></div>
+<div class="full"><label for="subjectDescription">Description</label><textarea id="subjectDescription"></textarea></div>
+</div>
+<div class="actions"><button id="subjectSaveButton" type="submit">Add Subject</button><button type="button" class="secondary hidden" id="subjectCancel">Cancel Edit</button></div>
+</form>
+<div id="subjectList" class="app-list" style="margin-top:16px"></div>
 
-        <div class="actions">
-          <button id="saveButton" type="submit">Add App</button>
-          <button id="cancelButton" type="button"
-            class="secondary hidden">Cancel Edit</button>
-        </div>
-      </form>
-    </div>
+<hr class="divider">
+<h3>5. College Resource Approvals</h3>
+<p class="section-note">Review resources submitted by teachers and students. Only approved resources are displayed in the student library. Uploaded PDFs are stored privately.</p>
+<input id="collegeResourceSearch" type="search" placeholder="Search resources by title, subject, course or status...">
+<div class="actions"><button id="refreshCollegeResources" class="secondary">Refresh Resources</button></div>
+<div id="collegeResourceList" class="app-list" style="margin-top:16px"></div>
+</section>
 
-    <!-- APP DIRECTORY -->
-    <div class="panel">
-      <h2>App Directory</h2>
-      <p class="subtitle">
-        Total apps: <strong id="appCount">0</strong>
-      </p>
+<!-- APP SUBMISSIONS -->
+<section class="panel">
+<div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
+<div><h2>App Submissions</h2><p class="subtitle">Pending: <strong id="pendingCount">0</strong></p></div>
+<button id="refreshSubmissions" class="secondary">Refresh</button>
+</div>
+<input id="submissionSearch" type="search" placeholder="Search submissions...">
+<div id="submissionList" class="app-list" style="margin-top:18px"></div>
+</section>
 
-      <input id="listSearch" type="search"
-        placeholder="Search apps by name or category...">
+<!-- ISSUE REPORTS -->
+<section class="panel">
+<div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
+<div><h2>Issue Reports</h2><p class="subtitle">Pending: <strong id="issuePendingCount">0</strong></p></div>
+<button id="refreshIssues" class="secondary">Refresh</button>
+</div>
+<input id="issueSearch" type="search" placeholder="Search issue reports...">
+<div id="issueList" class="app-list" style="margin-top:18px"></div>
+</section>
 
-      <div id="appList" class="app-list" style="margin-top:18px">
-        <p class="muted">Loading apps...</p>
-      </div>
-    </div>
+<!-- BUSINESS ENQUIRIES -->
+<section class="panel">
+<div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
+<div><h2>Business Enquiries</h2><p class="subtitle">Pending: <strong id="businessPendingCount">0</strong></p></div>
+<button id="refreshBusinessEnquiries" class="secondary">Refresh</button>
+</div>
+<input id="businessSearch" type="search" placeholder="Search business enquiries...">
+<div id="businessList" class="app-list" style="margin-top:18px"></div>
+</section>
 
-  </section>
+<!-- ADD / EDIT APP -->
+<section class="panel">
+<h2 id="formTitle">Add a New App</h2>
+<p class="subtitle">Enter the app details below.</p>
+<form id="appForm">
+<div class="form-grid">
+<div><label for="appName">App Name *</label><input id="appName" required maxlength="80" placeholder="Example: WhatsApp"></div>
+<div><label for="appCategory">Category *</label><input id="appCategory" required maxlength="50" placeholder="Example: Social"></div>
+<div class="full"><label for="appUrl">App Website URL *</label><input id="appUrl" type="url" required placeholder="https://example.com"></div>
+<div class="full"><label for="appDescription">Description *</label><textarea id="appDescription" required maxlength="500"></textarea></div>
+<div><label for="appInitials">Logo Initials *</label><input id="appInitials" required maxlength="4"></div>
+<div><label for="appColor">Logo Background Colour *</label><input id="appColor" type="color" value="#6c63ff"></div>
+<div class="full"><label for="appTags">Search Tags</label><input id="appTags" placeholder="social messaging chat communication"></div>
+<div class="full"><label for="appAlternatives">Alternative App IDs</label><input id="appAlternatives" placeholder="telegram, discord"><p class="muted">Separate IDs with commas.</p></div>
+</div>
+<div class="actions"><button id="saveButton" type="submit">Add App</button><button id="cancelButton" type="button" class="secondary hidden">Cancel Edit</button></div>
+</form>
+</section>
 
-  <p id="status" role="status"></p>
-  <p><a href="./index.html">← Back to OneHub website</a></p>
+<!-- APP DIRECTORY -->
+<section class="panel">
+<h2>App Directory</h2>
+<p class="subtitle">Total apps: <strong id="appCount">0</strong></p>
+<input id="listSearch" type="search" placeholder="Search apps by name or category...">
+<div id="appList" class="app-list" style="margin-top:18px"></div>
+</section>
 
+</section>
+
+<p id="status" role="status"></p>
+<p><a href="./index.html">← Back to OneHub website</a></p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-  const SUPABASE_URL =
-    "https://gxrxeuslzqfjtpgqprpf.supabase.co";
-
-  const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
-
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-  );
-
-  const loginSection = document.getElementById("loginSection");
-  const loginForm = document.getElementById("loginForm");
-  const dashboard = document.getElementById("dashboard");
-  const statusBox = document.getElementById("status");
-  const appForm = document.getElementById("appForm");
-  const appList = document.getElementById("appList");
-  const submissionList = document.getElementById("submissionList");
-  const issueList = document.getElementById("issueList");
-  const businessList = document.getElementById("businessList");
-  const teacherList = document.getElementById("teacherList");
-  const paperList = document.getElementById("paperList");
-
-  let editingId = null;
-  let allApps = [];
-  let allSubmissions = [];
-  let allIssues = [];
-  let allBusinessEnquiries = [];
-  let allTeachers = [];
-  let allPapers = [];
-  let currentUser = null;
-
-  let processingSubmissions = new Set();
-  let processingIssues = new Set();
-  let processingFeedback = new Set();
-  let processingBusinessEnquiries = new Set();
-  let processingTeachers = new Set();
-  let processingPapers = new Set();
-
-  function showStatus(message, type = "") {
-    statusBox.textContent = message;
-    statusBox.className = type;
-  }
-
-  function makeId(name) {
-    return name.toLowerCase().trim()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .slice(0, 70);
-  }
-
-  function safeWebsiteUrl(value) {
-    try {
-      const url = new URL(value);
-      return url.protocol === "https:" || url.protocol === "http:";
-    } catch {
-      return false;
-    }
-  }
-
-  function getInitials(name) {
-    return name.trim().split(/\s+/).slice(0, 4)
-      .map(word => word[0]).join("").toUpperCase().slice(0, 4);
-  }
-
-  // VERIFY ADMIN
-  async function verifyAdmin(user) {
-    showStatus("Checking admin permission...");
-
-    const { data, error } = await supabaseClient
-      .from("admin_users")
-      .select("user_id")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (error) {
-      showStatus("Could not verify admin permission: " + error.message, "error");
-      return false;
-    }
-
-    if (!data) {
-      await supabaseClient.auth.signOut();
-      showStatus("Access denied. This account is not an authorised admin.", "error");
-      return false;
-    }
-
-    currentUser = user;
-    loginSection.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-
-    document.getElementById("adminEmail").textContent =
-      "Signed in as: " + (user.email || "");
-
-    showStatus("Admin login successful.", "success");
-
-    await Promise.all([
-      loadApps(),
-      loadSubmissions(),
-      loadIssues(),
-      loadAnalytics(),
-      loadBusinessEnquiries(),
-      loadTeachers()
-    ]);
-
-    await loadPapers();
-
-    return true;
-  }
-
-  // LOGIN
-  loginForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const button = document.getElementById("loginButton");
-    button.disabled = true;
-    showStatus("Signing in...");
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      showStatus("Login failed: " + error.message, "error");
-    } else {
-      await verifyAdmin(data.user);
-    }
-
-    button.disabled = false;
-  });
-
-  // ANALYTICS
-  async function loadAnalytics() {
-    const ids = [
-      "statApps",
-      "statSubmissions",
-      "statFeedback",
-      "statRating",
-      "statIssues",
-      "statPendingIssues"
-    ];
-
-    ids.forEach(id => {
-      document.getElementById(id).textContent = "…";
-    });
-
-    const feedbackContainer = document.getElementById("recentFeedback");
-    feedbackContainer.textContent = "Loading feedback...";
-
-    try {
-      const [
-        appsResult,
-        submissionsResult,
-        issuesResult,
-        pendingIssuesResult,
-        feedbackResult,
-        recentFeedbackResult
-      ] = await Promise.all([
-
-        supabaseClient
-          .from("apps")
-          .select("*", { count: "exact", head: true }),
-
-        supabaseClient
-          .from("app_submissions")
-          .select("*", { count: "exact", head: true })
-          .eq("status", "pending"),
-
-        supabaseClient
-          .from("issue_reports")
-          .select("*", { count: "exact", head: true }),
-
-        supabaseClient
-          .from("issue_reports")
-          .select("*", { count: "exact", head: true })
-          .eq("status", "pending"),
-
-        supabaseClient
-          .from("feedback")
-          .select("rating"),
-
-        supabaseClient
-          .from("feedback")
-          .select("id, rating, review, created_at, is_visible")
-          .order("created_at", { ascending: false })
-          .limit(50)
-      ]);
-
-      const results = [
-        appsResult,
-        submissionsResult,
-        issuesResult,
-        pendingIssuesResult,
-        feedbackResult,
-        recentFeedbackResult
-      ];
-
-      const failed = results.find(result => result.error);
-      if (failed) throw failed.error;
-
-      const ratings = feedbackResult.data || [];
-      const totalFeedback = ratings.length;
-
-      const averageRating = totalFeedback
-        ? ratings.reduce((sum, item) => sum + Number(item.rating || 0), 0)
-            / totalFeedback
-        : 0;
-
-      document.getElementById("statApps").textContent =
-        appsResult.count ?? 0;
-
-      document.getElementById("statSubmissions").textContent =
-        submissionsResult.count ?? 0;
-
-      document.getElementById("statFeedback").textContent =
-        totalFeedback;
-
-      document.getElementById("statRating").textContent =
-        totalFeedback ? averageRating.toFixed(1) + " / 5" : "—";
-
-      document.getElementById("statIssues").textContent =
-        issuesResult.count ?? 0;
-
-      document.getElementById("statPendingIssues").textContent =
-        pendingIssuesResult.count ?? 0;
-
-      renderRecentFeedback(recentFeedbackResult.data || []);
-
-    } catch (error) {
-      console.error("Analytics error:", error);
-
-      ids.forEach(id => {
-        document.getElementById(id).textContent = "!";
-      });
-
-      feedbackContainer.textContent =
-        "Could not load analytics: " + error.message;
-
-      showStatus("Analytics loading error: " + error.message, "error");
-    }
-  }
-
-  // DISPLAY FEEDBACK
-  function renderRecentFeedback(reviews) {
-    const container = document.getElementById("recentFeedback");
-    container.replaceChildren();
-
-    if (!reviews.length) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "No feedback received yet.";
-      container.appendChild(empty);
-      return;
-    }
-
-    reviews.forEach(review => {
-      const card = document.createElement("div");
-      card.className = "review-card";
-
-      const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
-
-      const stars = document.createElement("div");
-      stars.className = "review-stars";
-      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
-
-      const date = document.createElement("div");
-      date.className = "app-meta";
-      date.textContent = review.created_at
-        ? new Date(review.created_at).toLocaleString()
-        : "Date unavailable";
-
-      const visibility = document.createElement("span");
-      visibility.className = "status-label";
-      visibility.textContent = review.is_visible ? "Visible" : "Hidden";
-
-      const text = document.createElement("p");
-      text.className = "review-text";
-      text.textContent = review.review && review.review.trim()
-        ? review.review
-        : "Rating only — no written review.";
-
-      const actions = document.createElement("div");
-      actions.className = "review-actions";
-
-      const busy = processingFeedback.has(review.id);
-
-      const toggleButton = document.createElement("button");
-      toggleButton.className = "small secondary";
-      toggleButton.textContent = review.is_visible ? "Hide" : "Show";
-      toggleButton.disabled = busy;
-      toggleButton.addEventListener("click", () =>
-        updateFeedbackVisibility(review.id, !review.is_visible)
-      );
-
-      const deleteButton = document.createElement("button");
-      deleteButton.className = "small danger";
-      deleteButton.textContent = "Delete";
-      deleteButton.disabled = busy;
-      deleteButton.addEventListener("click", () =>
-        deleteFeedback(review.id)
-      );
-
-      actions.append(toggleButton, deleteButton);
-      card.append(stars, date, visibility, text, actions);
-      container.appendChild(card);
-    });
-  }
-
-  // HIDE / SHOW FEEDBACK
-  async function updateFeedbackVisibility(id, visible) {
-    if (!currentUser || processingFeedback.has(id)) return;
-
-    const action = visible ? "show" : "hide";
-
-    if (!confirm("Are you sure you want to " + action + " this feedback?")) {
-      return;
-    }
-
-    processingFeedback.add(id);
-    showStatus("Updating feedback visibility...");
-
-    try {
-      const { data, error } = await supabaseClient
-        .from("feedback")
-        .update({ is_visible: visible })
-        .eq("id", id)
-        .select("id, is_visible");
-
-      if (error) throw error;
-
-      if (!data || data.length === 0) {
-        throw new Error("No feedback was updated. Check admin permissions.");
-      }
-
-      showStatus("Feedback is now " + (visible ? "visible." : "hidden."), "success");
-
-    } catch (error) {
-      showStatus("Feedback update failed: " + error.message, "error");
-
-    } finally {
-      processingFeedback.delete(id);
-      await loadAnalytics();
-    }
-  }
-
-  // DELETE FEEDBACK
-  async function deleteFeedback(id) {
-    if (!currentUser || processingFeedback.has(id)) return;
-
-    const confirmed = confirm(
-      "Permanently delete this feedback? This action cannot be undone."
-    );
-
-    if (!confirmed) return;
-
-    processingFeedback.add(id);
-    showStatus("Deleting feedback...");
-
-    try {
-      const { data, error } = await supabaseClient
-        .from("feedback")
-        .delete()
-        .eq("id", id)
-        .select("id");
-
-      if (error) throw error;
-
-      if (!data || data.length === 0) {
-        throw new Error("No feedback was deleted. Check admin permissions.");
-      }
-
-      showStatus("Feedback deleted successfully.", "success");
-
-    } catch (error) {
-      showStatus("Feedback deletion failed: " + error.message, "error");
-
-    } finally {
-      processingFeedback.delete(id);
-      await loadAnalytics();
-    }
-  }
-
-  document.getElementById("refreshAnalytics")
-    .addEventListener("click", loadAnalytics);
-
-  // LOAD APPS
-  async function loadApps() {
-    appList.textContent = "Loading apps...";
-
-    const { data, error } = await supabaseClient
-      .from("apps")
-      .select("*")
-      .order("name");
-
-    if (error) {
-      appList.textContent = "Could not load apps.";
-      showStatus("Loading error: " + error.message, "error");
-      return;
-    }
-
-    allApps = data || [];
-    document.getElementById("appCount").textContent = allApps.length;
-    renderApps();
-  }
-
-  function renderApps() {
-    const search = document.getElementById("listSearch")
-      .value.trim().toLowerCase();
-
-    const filtered = allApps.filter(app =>
-      (app.name || "").toLowerCase().includes(search) ||
-      (app.category || "").toLowerCase().includes(search) ||
-      (app.id || "").toLowerCase().includes(search)
-    );
-
-    appList.replaceChildren();
-
-    if (filtered.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "No apps found.";
-      appList.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach(app => {
-      const item = document.createElement("div");
-      item.className = "app-item";
-
-      const details = document.createElement("div");
-
-      const name = document.createElement("div");
-      name.className = "app-name";
-      name.textContent = app.name;
-
-      const meta = document.createElement("div");
-      meta.className = "app-meta";
-      meta.textContent = app.category + " • ID: " + app.id;
-
-      details.append(name, meta);
-
-      const actions = document.createElement("div");
-      actions.className = "app-actions";
-
-      const editButton = document.createElement("button");
-      editButton.className = "small secondary";
-      editButton.textContent = "Edit";
-      editButton.addEventListener("click", () => editApp(app.id));
-
-      const deleteButton = document.createElement("button");
-      deleteButton.className = "small danger";
-      deleteButton.textContent = "Delete";
-      deleteButton.addEventListener("click", () => deleteApp(app.id));
-
-      actions.append(editButton, deleteButton);
-      item.append(details, actions);
-      appList.appendChild(item);
-    });
-  }
-
-  document.getElementById("listSearch")
-    .addEventListener("input", renderApps);
-
-  // LOAD APP SUBMISSIONS
-  async function loadSubmissions() {
-    submissionList.textContent = "Loading submissions...";
-
-    const { data, error } = await supabaseClient
-      .from("app_submissions")
-      .select("*")
-      .order("submitted_at", { ascending: false });
-
-    if (error) {
-      submissionList.textContent = "Could not load submissions.";
-      showStatus("Submission loading error: " + error.message, "error");
-      return;
-    }
-
-    allSubmissions = data || [];
-
-    document.getElementById("pendingCount").textContent =
-      allSubmissions.filter(item => item.status === "pending").length;
-
-    renderSubmissions();
-  }
-
-  function renderSubmissions() {
-    const search = document.getElementById("submissionSearch")
-      .value.trim().toLowerCase();
-
-    const filtered = allSubmissions.filter(item =>
-      (item.app_name || "").toLowerCase().includes(search) ||
-      (item.category || "").toLowerCase().includes(search) ||
-      (item.status || "").toLowerCase().includes(search)
-    );
-
-    submissionList.replaceChildren();
-
-    if (filtered.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "No submissions found.";
-      submissionList.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "app-item";
-
-      const details = document.createElement("div");
-      details.style.flex = "1";
-      details.style.minWidth = "220px";
-
-      const name = document.createElement("div");
-      name.className = "app-name";
-      name.textContent = item.app_name;
-
-      const meta = document.createElement("div");
-      meta.className = "app-meta";
-      meta.textContent = item.category + " • " +
-        new Date(item.submitted_at).toLocaleString();
-
-      const description = document.createElement("p");
-      description.className = "submission-description";
-      description.textContent = item.description;
-
-      const status = document.createElement("span");
-      status.className = "status-label";
-      status.textContent = item.status;
-
-      details.append(name, meta, description, status);
-
-      if (item.website_url && safeWebsiteUrl(item.website_url)) {
-        const link = document.createElement("a");
-        link.className = "submission-link";
-        link.href = item.website_url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Visit submitted website ↗️";
-        details.appendChild(link);
-      }
-
-      const actions = document.createElement("div");
-      actions.className = "app-actions";
-
-      if (item.status === "pending") {
-        const approveButton = document.createElement("button");
-        approveButton.className = "small approve";
-        approveButton.textContent = "Approve";
-        approveButton.disabled = processingSubmissions.has(item.id);
-        approveButton.addEventListener("click", () => approveSubmission(item.id));
-
-        const rejectButton = document.createElement("button");
-        rejectButton.className = "small danger";
-        rejectButton.textContent = "Reject";
-        rejectButton.disabled = processingSubmissions.has(item.id);
-        rejectButton.addEventListener("click", () => rejectSubmission(item.id));
-
-        actions.append(approveButton, rejectButton);
-      }
-
-      card.append(details);
-      if (actions.children.length) card.appendChild(actions);
-      submissionList.appendChild(card);
-    });
-  }
-
-  document.getElementById("submissionSearch")
-    .addEventListener("input", renderSubmissions);
-
-  document.getElementById("refreshSubmissions")
-    .addEventListener("click", async () => {
-      await loadSubmissions();
-      await loadAnalytics();
-    });
-
-  // APPROVE APP SUBMISSION
-  async function approveSubmission(id) {
-    if (!currentUser || processingSubmissions.has(id)) return;
-
-    const submission = allSubmissions.find(item => item.id === id);
-    if (!submission || submission.status !== "pending") return;
-
-    const appId = makeId(submission.app_name);
-
-    if (!appId) {
-      showStatus("This app name cannot be converted into a valid app ID.", "error");
-      return;
-    }
-
-    if (!safeWebsiteUrl(submission.website_url)) {
-      showStatus("The submitted website URL is invalid. Investigate it manually.", "error");
-      return;
-    }
-
-    if (allApps.some(app => app.id === appId)) {
-      showStatus("An app with this ID already exists. Review the existing app first.", "error");
-      return;
-    }
-
-    if (!confirm('Approve "' + submission.app_name + '" and add it to OneHub?')) {
-      return;
-    }
-
-    processingSubmissions.add(id);
-    renderSubmissions();
-    showStatus("Approving submission...");
-
-    try {
-      const newApp = {
-        id: appId,
-        name: submission.app_name.trim(),
-        category: submission.category,
-        description: submission.description,
-        url: submission.website_url,
-        initials: getInitials(submission.app_name),
-        color: "#6c63ff",
-        tags: submission.category.toLowerCase(),
-        alternatives: []
-      };
-
-      const { error: insertError } = await supabaseClient
-        .from("apps")
-        .insert([newApp]);
-
-      if (insertError) throw insertError;
-
-      const { data: updated, error: updateError } = await supabaseClient
-        .from("app_submissions")
-        .update({ status: "approved" })
-        .eq("id", id)
-        .eq("status", "pending")
-        .select("id");
-
-      if (updateError || !updated || updated.length === 0) {
-        showStatus("App added, but submission status could not be updated. Check both tables.", "error");
-        await loadApps();
-        await loadSubmissions();
-        await loadAnalytics();
-        return;
-      }
-
-      showStatus(submission.app_name + " has been added and approved.", "success");
-
-      await loadApps();
-      await loadSubmissions();
-      await loadAnalytics();
-
-    } catch (error) {
-      console.error(error);
-      showStatus("Approval failed: " + error.message, "error");
-      await loadApps();
-      await loadSubmissions();
-      await loadAnalytics();
-
-    } finally {
-      processingSubmissions.delete(id);
-      renderSubmissions();
-    }
-  }
-
-  // REJECT APP SUBMISSION
-  async function rejectSubmission(id) {
-    if (!currentUser || processingSubmissions.has(id)) return;
-
-    const submission = allSubmissions.find(item => item.id === id);
-    if (!submission || submission.status !== "pending") return;
-
-    if (!confirm('Reject the submission for "' + submission.app_name + '"?')) {
-      return;
-    }
-
-    processingSubmissions.add(id);
-    renderSubmissions();
-    showStatus("Rejecting submission...");
-
-    try {
-      const { data, error } = await supabaseClient
-        .from("app_submissions")
-        .update({ status: "rejected" })
-        .eq("id", id)
-        .eq("status", "pending")
-        .select("id");
-
-      if (error) throw error;
-      if (!data || data.length === 0) {
-        throw new Error("Submission was not updated. Refresh and try again.");
-      }
-
-      showStatus(submission.app_name + " was rejected.", "success");
-      await loadSubmissions();
-      await loadAnalytics();
-
-    } catch (error) {
-      showStatus("Rejection failed: " + error.message, "error");
-      await loadSubmissions();
-      await loadAnalytics();
-
-    } finally {
-      processingSubmissions.delete(id);
-      renderSubmissions();
-    }
-  }
-
-  // LOAD ISSUE REPORTS
-  async function loadIssues() {
-    issueList.textContent = "Loading issue reports...";
-
-    const { data, error } = await supabaseClient
-      .from("issue_reports")
-      .select("*")
-      .order("submitted_at", { ascending: false });
-
-    if (error) {
-      issueList.textContent = "Could not load issue reports.";
-      showStatus("Issue reports loading error: " + error.message, "error");
-      return;
-    }
-
-    allIssues = data || [];
-
-    document.getElementById("issuePendingCount").textContent =
-      allIssues.filter(item => item.status === "pending").length;
-
-    renderIssues();
-  }
-
-  // DISPLAY ISSUE REPORTS
-  function renderIssues() {
-    const search = document.getElementById("issueSearch")
-      .value.trim().toLowerCase();
-
-    const filtered = allIssues.filter(item =>
-      (item.issue_type || "").toLowerCase().includes(search) ||
-      (item.description || "").toLowerCase().includes(search) ||
-      (item.status || "").toLowerCase().includes(search) ||
-      (item.page_url || "").toLowerCase().includes(search)
-    );
-
-    issueList.replaceChildren();
-
-    if (filtered.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "No issue reports found.";
-      issueList.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "app-item";
-
-      const details = document.createElement("div");
-      details.style.flex = "1";
-      details.style.minWidth = "220px";
-
-      const name = document.createElement("div");
-      name.className = "app-name";
-      name.textContent = item.issue_type || "Unspecified issue";
-
-      const meta = document.createElement("div");
-      meta.className = "app-meta";
-      meta.textContent = "Reported: " +
-        (item.submitted_at
-          ? new Date(item.submitted_at).toLocaleString()
-          : "Date unavailable");
-
-      const description = document.createElement("p");
-      description.className = "submission-description";
-      description.textContent = item.description || "No description provided.";
-
-      const status = document.createElement("span");
-      status.className = "status-label";
-      status.textContent = item.status || "unknown";
-
-      details.append(name, meta, description, status);
-
-      if (item.page_url && safeWebsiteUrl(item.page_url)) {
-        const link = document.createElement("a");
-        link.className = "submission-link";
-        link.href = item.page_url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Open affected page ↗️";
-        details.appendChild(link);
-      }
-
-      const actions = document.createElement("div");
-      actions.className = "app-actions";
-
-      if (item.status === "pending") {
-        const resolveButton = document.createElement("button");
-        resolveButton.className = "small resolved";
-        resolveButton.textContent = "Resolve";
-        resolveButton.disabled = processingIssues.has(item.id);
-        resolveButton.addEventListener("click", () =>
-          updateIssueStatus(item.id, "resolved")
-        );
-
-        const rejectButton = document.createElement("button");
-        rejectButton.className = "small danger";
-        rejectButton.textContent = "Reject";
-        rejectButton.disabled = processingIssues.has(item.id);
-        rejectButton.addEventListener("click", () =>
-          updateIssueStatus(item.id, "rejected")
-        );
-
-        actions.append(resolveButton, rejectButton);
-      }
-
-      card.append(details);
-      if (actions.children.length) card.appendChild(actions);
-      issueList.appendChild(card);
-    });
-  }
-
-  // UPDATE ISSUE STATUS
-  async function updateIssueStatus(id, newStatus) {
-    if (!currentUser || processingIssues.has(id)) return;
-
-    const issue = allIssues.find(item => item.id === id);
-    if (!issue || issue.status !== "pending") return;
-
-    const actionName = newStatus === "resolved" ? "resolve" : "reject";
-
-    if (!confirm("Are you sure you want to " + actionName + " this issue report?")) {
-      return;
-    }
-
-    processingIssues.add(id);
-    renderIssues();
-    showStatus("Updating issue report...");
-
-    try {
-      const { data, error } = await supabaseClient
-        .from("issue_reports")
-        .update({ status: newStatus })
-        .eq("id", id)
-        .eq("status", "pending")
-        .select("id");
-
-      if (error) throw error;
-      if (!data || data.length === 0) {
-        throw new Error("The report was not updated. Refresh and try again.");
-      }
-
-      showStatus("Issue report marked as " + newStatus + ".", "success");
-      await loadIssues();
-      await loadAnalytics();
-
-    } catch (error) {
-      showStatus("Issue update failed: " + error.message, "error");
-      await loadIssues();
-      await loadAnalytics();
-
-    } finally {
-      processingIssues.delete(id);
-      renderIssues();
-    }
-  }
-
-  document.getElementById("issueSearch")
-    .addEventListener("input", renderIssues);
-
-  document.getElementById("refreshIssues")
-    .addEventListener("click", async () => {
-      await loadIssues();
-      await loadAnalytics();
-    });
-
-  // LOAD BUSINESS ENQUIRIES
-  async function loadBusinessEnquiries() {
-    businessList.textContent = "Loading business enquiries...";
-
-    const { data, error } = await supabaseClient
-      .from("business_enquiries")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      businessList.textContent = "Could not load business enquiries.";
-      showStatus("Business enquiries error: " + error.message, "error");
-      document.getElementById("businessPendingCount").textContent = "!";
-      return;
-    }
-
-    allBusinessEnquiries = data || [];
-
-    document.getElementById("businessPendingCount").textContent =
-      allBusinessEnquiries.filter(item => item.status === "pending").length;
-
-    renderBusinessEnquiries();
-  }
-
-  // DISPLAY BUSINESS ENQUIRIES
-  function renderBusinessEnquiries() {
-    const search = document.getElementById("businessSearch")
-      .value.trim().toLowerCase();
-
-    const filtered = allBusinessEnquiries.filter(item =>
-      (item.business_name || "").toLowerCase().includes(search) ||
-      (item.contact_name || "").toLowerCase().includes(search) ||
-      (item.email || "").toLowerCase().includes(search) ||
-      (item.enquiry_type || "").toLowerCase().includes(search) ||
-      (item.status || "").toLowerCase().includes(search) ||
-      (item.message || "").toLowerCase().includes(search)
-    );
-
-    businessList.replaceChildren();
-
-    if (filtered.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "No business enquiries found.";
-      businessList.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "review-card";
-
-      const name = document.createElement("div");
-      name.className = "app-name";
-      name.textContent = item.business_name || "Unnamed business";
-
-      const contact = document.createElement("p");
-      contact.className = "app-meta";
-      contact.textContent =
-        "Contact: " + (item.contact_name || "Not provided") +
-        " • " + (item.email || "No email");
-
-      const type = document.createElement("p");
-      type.className = "app-meta";
-      type.textContent =
-        "Enquiry type: " + (item.enquiry_type || "Not specified");
-
-      const date = document.createElement("p");
-      date.className = "app-meta";
-      date.textContent = "Received: " +
-        (item.created_at
-          ? new Date(item.created_at).toLocaleString()
-          : "Date unavailable");
-
-      const message = document.createElement("p");
-      message.className = "review-text";
-      message.textContent = item.message || "No message provided.";
-
-      const status = document.createElement("span");
-      status.className = "status-label";
-      status.textContent = item.status || "unknown";
-
-      card.append(name, contact, type, date, message, status);
-
-      const actions = document.createElement("div");
-      actions.className = "review-actions";
-
-      const select = document.createElement("select");
-      select.style.maxWidth = "180px";
-
-      ["pending", "reviewed", "closed"].forEach(value => {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent =
-          value.charAt(0).toUpperCase() + value.slice(1);
-        select.appendChild(option);
-      });
-
-      select.value = item.status || "pending";
-
-      const saveButton = document.createElement("button");
-      saveButton.className = "small";
-      saveButton.textContent = "Update Status";
-      saveButton.disabled =
-        processingBusinessEnquiries.has(item.id);
-
-      saveButton.addEventListener("click", () =>
-        updateBusinessEnquiryStatus(item.id, select.value)
-      );
-
-      actions.append(select, saveButton);
-      card.appendChild(actions);
-      businessList.appendChild(card);
-    });
-  }
-
-  // UPDATE BUSINESS ENQUIRY STATUS
-  async function updateBusinessEnquiryStatus(id, newStatus) {
-    if (!currentUser || processingBusinessEnquiries.has(id)) return;
-
-    if (!["pending", "reviewed", "closed"].includes(newStatus)) {
-      return;
-    }
-
-    const enquiry = allBusinessEnquiries.find(item => item.id === id);
-    if (!enquiry) return;
-
-    if (enquiry.status === newStatus) {
-      showStatus("This enquiry already has that status.");
-      return;
-    }
-
-    processingBusinessEnquiries.add(id);
-    renderBusinessEnquiries();
-    showStatus("Updating enquiry status...");
-
-    try {
-      const { data, error } = await supabaseClient
-        .from("business_enquiries")
-        .update({ status: newStatus })
-        .eq("id", id)
-        .select("id, status");
-
-      if (error) throw error;
-
-      if (!data || data.length === 0) {
-        throw new Error("No enquiry was updated. Check admin permissions.");
-      }
-
-      showStatus("Enquiry status updated successfully.", "success");
-
-    } catch (error) {
-      showStatus("Enquiry update failed: " + error.message, "error");
-
-    } finally {
-      processingBusinessEnquiries.delete(id);
-      await loadBusinessEnquiries();
-    }
-  }
-
-  document.getElementById("businessSearch")
-    .addEventListener("input", renderBusinessEnquiries);
-
-  document.getElementById("refreshBusinessEnquiries")
-    .addEventListener("click", loadBusinessEnquiries);
-
-  // ==========================================
-  // TEACHER MANAGEMENT
-  // ==========================================
-
-  async function loadTeachers() {
-    teacherList.textContent = "Loading teachers...";
-
-    const { data, error } = await supabaseClient
-      .from("teachers")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      teacherList.textContent = "Could not load teachers: " + error.message;
-      document.getElementById("teacherPendingCount").textContent = "!";
-      showStatus("Teacher loading error: " + error.message, "error");
-      return;
-    }
-
-    allTeachers = data || [];
-
-    document.getElementById("teacherPendingCount").textContent =
-      allTeachers.filter(teacher => teacher.status === "pending").length;
-
-    renderTeachers();
-  }
-
-  function renderTeachers() {
-    const search = document.getElementById("teacherSearch")
-      .value.trim().toLowerCase();
-
-    const filtered = allTeachers.filter(teacher => {
-      const searchable = [
-        teacher.full_name,
-        teacher.email,
-        teacher.school_name,
-        teacher.subject,
-        teacher.status
-      ].join(" ").toLowerCase();
-
-      return searchable.includes(search);
-    });
-
-    teacherList.replaceChildren();
-
-    if (!filtered.length) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "No teacher accounts found.";
-      teacherList.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach(teacher => {
-      const card = document.createElement("div");
-      card.className = "app-item";
-
-      const details = document.createElement("div");
-      details.style.flex = "1";
-      details.style.minWidth = "220px";
-
-      const name = document.createElement("div");
-      name.className = "app-name";
-      name.textContent = teacher.full_name || "Unnamed teacher";
-
-      const meta = document.createElement("div");
-      meta.className = "app-meta";
-      meta.textContent =
-        (teacher.email || "No email") +
-        " • " + (teacher.school_name || "School not provided");
-
-      const subject = document.createElement("p");
-      subject.className = "app-meta";
-      subject.textContent =
-        "Subject: " + (teacher.subject || "Not provided") +
-        " • Qualification: " + (teacher.qualification || "Not provided");
-
-      const date = document.createElement("p");
-      date.className = "app-meta";
-      date.textContent = "Registered: " +
-        (teacher.created_at
-          ? new Date(teacher.created_at).toLocaleString()
-          : "Date unavailable");
-
-      const status = document.createElement("span");
-      status.className = "status-label";
-      status.textContent = teacher.status || "unknown";
-
-      details.append(name, meta, subject, date, status);
-
-      const actions = document.createElement("div");
-      actions.className = "app-actions";
-
-      const busy = processingTeachers.has(teacher.id);
-
-      function addTeacherButton(label, className, newStatus) {
-        const button = document.createElement("button");
-        button.className = "small " + className;
-        button.textContent = label;
-        button.disabled = busy;
-        button.addEventListener("click", () =>
-          updateTeacherStatus(teacher.id, newStatus)
-        );
-        actions.appendChild(button);
-      }
-
-      if (teacher.status === "pending") {
-        addTeacherButton("Approve", "approve", "approved");
-        addTeacherButton("Reject", "danger", "rejected");
-      } else if (teacher.status === "approved") {
-        addTeacherButton("Deactivate", "danger", "inactive");
-      } else if (teacher.status === "inactive") {
-        addTeacherButton("Reactivate", "approve", "approved");
-      } else if (teacher.status === "rejected") {
-        addTeacherButton("Approve", "approve", "approved");
-      }
-
-      card.append(details);
-
-      if (actions.children.length) {
-        card.appendChild(actions);
-      }
-
-      teacherList.appendChild(card);
-    });
-  }
-
-  async function updateTeacherStatus(id, newStatus) {
-    if (!currentUser || processingTeachers.has(id)) return;
-
-    const teacher = allTeachers.find(item => item.id === id);
-    if (!teacher) return;
-
-    const allowedStatuses = ["approved", "rejected", "inactive"];
-
-    if (!allowedStatuses.includes(newStatus)) return;
-    if (teacher.status === newStatus) return;
-
-    const confirmed = confirm(
-      "Change " + (teacher.full_name || "this teacher") +
-      "'s status from " + teacher.status + " to " + newStatus + "?"
-    );
-
-    if (!confirmed) return;
-
-    processingTeachers.add(id);
-    renderTeachers();
-    showStatus("Updating teacher status...");
-
-    try {
-      const { data, error } = await supabaseClient
-        .from("teachers")
-        .update({ status: newStatus })
-        .eq("id", id)
-        .select("id, status");
-
-      if (error) throw error;
-
-      if (!data || data.length === 0) {
-        throw new Error("Teacher status was not updated. Check admin permissions.");
-      }
-
-      showStatus("Teacher status updated to " + newStatus + ".", "success");
-
-    } catch (error) {
-      showStatus("Teacher update failed: " + error.message, "error");
-
-    } finally {
-      processingTeachers.delete(id);
-      await loadTeachers();
-      await loadPapers();
-    }
-  }
-
-  document.getElementById("teacherSearch")
-    .addEventListener("input", renderTeachers);
-
-  document.getElementById("refreshTeachers")
-    .addEventListener("click", async () => {
-      await loadTeachers();
-      await loadPapers();
-    });
-
-  // ==========================================
-  // PAPER MANAGEMENT
-  // ==========================================
-
-  async function loadPapers() {
-    paperList.textContent = "Loading papers...";
-
-    const { data, error } = await supabaseClient
-      .from("question_papers")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      paperList.textContent = "Could not load papers: " + error.message;
-      document.getElementById("paperPendingCount").textContent = "!";
-      showStatus("Paper loading error: " + error.message, "error");
-      return;
-    }
-
-    allPapers = data || [];
-
-    document.getElementById("paperPendingCount").textContent =
-      allPapers.filter(paper => paper.status === "pending").length;
-
-    renderPapers();
-  }
-
-  function renderPapers() {
-    const search = document.getElementById("paperSearch")
-      .value.trim().toLowerCase();
-
-    const filtered = allPapers.filter(paper => {
-      const teacher = allTeachers.find(item => item.id === paper.teacher_id);
-
-      const searchable = [
-        paper.title,
-        paper.class_name,
-        paper.subject,
-        paper.paper_type,
-        paper.status,
-        teacher ? teacher.full_name : "",
-        teacher ? teacher.email : ""
-      ].join(" ").toLowerCase();
-
-      return searchable.includes(search);
-    });
-
-    paperList.replaceChildren();
-
-    if (!filtered.length) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "No papers found.";
-      paperList.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach(paper => {
-      const card = document.createElement("div");
-      card.className = "app-item";
-
-      const details = document.createElement("div");
-      details.style.flex = "1";
-      details.style.minWidth = "220px";
-
-      const title = document.createElement("div");
-      title.className = "app-name";
-      title.textContent = paper.title || "Untitled paper";
-
-      const teacher = allTeachers.find(item => item.id === paper.teacher_id);
-
-      const meta = document.createElement("p");
-      meta.className = "app-meta";
-      meta.textContent =
-        "Class: " + (paper.class_name || "—") +
-        " • Subject: " + (paper.subject || "—");
-
-      const type = document.createElement("p");
-      type.className = "app-meta";
-      type.textContent =
-        "Type: " + (paper.paper_type || "—").replaceAll("_", " ");
-
-      const teacherInfo = document.createElement("p");
-      teacherInfo.className = "app-meta";
-      teacherInfo.textContent =
-        "Teacher: " + (teacher ? teacher.full_name : "Unknown teacher") +
-        (teacher ? " • " + teacher.email : "");
-
-      const date = document.createElement("p");
-      date.className = "app-meta";
-      date.textContent = "Uploaded: " +
-        (paper.created_at
-          ? new Date(paper.created_at).toLocaleString()
-          : "Date unavailable");
-
-      const description = document.createElement("p");
-      description.className = "submission-description";
-      description.textContent =
-        paper.description || "No description provided.";
-
-      const status = document.createElement("span");
-      status.className = "status-label";
-      status.textContent = paper.status || "unknown";
-
-      details.append(title, meta, type, teacherInfo, date, description, status);
-
-      const actions = document.createElement("div");
-      actions.className = "app-actions";
-
-      const busy = processingPapers.has(paper.id);
-
-      const pdfButton = document.createElement("button");
-      pdfButton.className = "small secondary";
-      pdfButton.textContent = "Prepare PDF Link";
-      pdfButton.disabled = busy;
-      pdfButton.addEventListener("click", () =>
-        preparePaperLink(paper.id)
-      );
-      actions.appendChild(pdfButton);
-
-      if (paper.status === "pending" || paper.status === "rejected") {
-        const approveButton = document.createElement("button");
-        approveButton.className = "small approve";
-        approveButton.textContent = "Approve";
-        approveButton.disabled = busy;
-        approveButton.addEventListener("click", () =>
-          updatePaperStatus(paper.id, "approved")
-        );
-        actions.appendChild(approveButton);
-      }
-
-      if (paper.status === "pending") {
-        const rejectButton = document.createElement("button");
-        rejectButton.className = "small danger";
-        rejectButton.textContent = "Reject";
-        rejectButton.disabled = busy;
-        rejectButton.addEventListener("click", () =>
-          updatePaperStatus(paper.id, "rejected")
-        );
-        actions.appendChild(rejectButton);
-      }
-
-      if (paper.status === "approved") {
-        const unpublishButton = document.createElement("button");
-        unpublishButton.className = "small danger";
-        unpublishButton.textContent = "Unpublish";
-        unpublishButton.disabled = busy;
-        unpublishButton.addEventListener("click", () =>
-          updatePaperStatus(paper.id, "rejected")
-        );
-        actions.appendChild(unpublishButton);
-      }
-
-      card.append(details, actions);
-      paperList.appendChild(card);
-    });
-  }
-
-  async function preparePaperLink(id) {
-    if (!currentUser) return;
-
-    const paper = allPapers.find(item => item.id === id);
-    if (!paper || !paper.file_path) {
-      showStatus("Paper file path is missing.", "error");
-      return;
-    }
-
-    showStatus("Preparing secure PDF link...");
-
-    try {
-      const { data, error } = await supabaseClient
-        .storage
-        .from("question-papers")
-        .createSignedUrl(paper.file_path, 300);
-
-      if (error) throw error;
-
-      if (!data || !data.signedUrl) {
-        throw new Error("Could not create PDF link.");
-      }
-
-      const link = document.createElement("a");
-      link.href = data.signedUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Open PDF (link expires in 5 minutes)";
-      link.className = "submission-link";
-
-      const card = paperList.querySelector(
-        '[data-paper-id="' + id + '"]'
-      );
-
-      // The link is also shown through a new tab for convenience.
-      window.open(data.signedUrl, "_blank", "noopener");
-
-      showStatus(
-        "Secure PDF link prepared. It expires in 5 minutes.",
-        "success"
-      );
-
-    } catch (error) {
-      showStatus("PDF link error: " + error.message, "error");
-    }
-  }
-
-  async function updatePaperStatus(id, newStatus) {
-    if (!currentUser || processingPapers.has(id)) return;
-
-    const paper = allPapers.find(item => item.id === id);
-    if (!paper) return;
-
-    if (!["approved", "rejected"].includes(newStatus)) return;
-    if (paper.status === newStatus) return;
-
-    let action = newStatus === "approved" ? "approve and publish" : "reject or unpublish";
-
-    if (!confirm(
-      'Are you sure you want to ' + action +
-      ' "' + paper.title + '"?'
-    )) {
-      return;
-    }
-
-    processingPapers.add(id);
-    renderPapers();
-    showStatus("Updating paper status...");
-
-    try {
-      const { data, error } = await supabaseClient
-        .from("question_papers")
-        .update({ status: newStatus })
-        .eq("id", id)
-        .select("id, status");
-
-      if (error) throw error;
-
-      if (!data || data.length === 0) {
-        throw new Error("Paper status was not updated. Check admin permissions.");
-      }
-
-      showStatus(
-        newStatus === "approved"
-          ? "Paper approved and published."
-          : "Paper rejected or unpublished.",
-        "success"
-      );
-
-    } catch (error) {
-      showStatus("Paper update failed: " + error.message, "error");
-
-    } finally {
-      processingPapers.delete(id);
-      await loadPapers();
-    }
-  }
-
-  document.getElementById("paperSearch")
-    .addEventListener("input", renderPapers);
-
-  document.getElementById("refreshPapers")
-    .addEventListener("click", loadPapers);
-
-  // RESET APP FORM
-  function resetForm() {
-    appForm.reset();
-    editingId = null;
-
-    document.getElementById("formTitle").textContent = "Add a New App";
-    document.getElementById("saveButton").textContent = "Add App";
-    document.getElementById("cancelButton").classList.add("hidden");
-    document.getElementById("appColor").value = "#6c63ff";
-    document.getElementById("appName").disabled = false;
-  }
-
-  // EDIT APP
-  function editApp(id) {
-    const app = allApps.find(item => item.id === id);
-    if (!app) return;
-
-    editingId = id;
-
-    document.getElementById("formTitle").textContent = "Edit App";
-    document.getElementById("saveButton").textContent = "Save Changes";
-    document.getElementById("cancelButton").classList.remove("hidden");
-
-    document.getElementById("appName").value = app.name;
-    document.getElementById("appName").disabled = true;
-    document.getElementById("appCategory").value = app.category;
-    document.getElementById("appUrl").value = app.url;
-    document.getElementById("appDescription").value = app.description;
-    document.getElementById("appInitials").value = app.initials;
-    document.getElementById("appColor").value = app.color || "#6c63ff";
-    document.getElementById("appTags").value = app.tags || "";
-    document.getElementById("appAlternatives").value =
-      (app.alternatives || []).join(", ");
-
-    appForm.scrollIntoView({ behavior: "smooth", block: "start" });
-    showStatus("Editing " + app.name, "success");
-  }
-
-  document.getElementById("cancelButton")
-    .addEventListener("click", resetForm);
-
-  // ADD / UPDATE APP
-  appForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    if (!currentUser) {
-      showStatus("Please sign in again.", "error");
-      return;
-    }
-
-    const name = document.getElementById("appName").value.trim();
-    const category = document.getElementById("appCategory").value.trim();
-    const url = document.getElementById("appUrl").value.trim();
-    const description = document.getElementById("appDescription").value.trim();
-    const initials = document.getElementById("appInitials").value.trim();
-    const color = document.getElementById("appColor").value;
-    const tags = document.getElementById("appTags").value.trim();
-
-    const alternatives = document.getElementById("appAlternatives")
-      .value.split(",").map(value => value.trim()).filter(Boolean);
-
-    if (!name || !category || !url || !description || !initials) {
-      showStatus("Please complete all required fields.", "error");
-      return;
-    }
-
-    if (!safeWebsiteUrl(url)) {
-      showStatus("Please enter a valid website URL beginning with http:// or https://.", "error");
-      return;
-    }
-
-    if (alternatives.some(id => !/^[a-z0-9-]+$/.test(id))) {
-      showStatus("Alternative IDs should contain only lowercase letters, numbers and hyphens.", "error");
-      return;
-    }
-
-    const appData = {
-      name,
-      category,
-      description,
-      url,
-      initials: initials.toUpperCase(),
-      color,
-      tags,
-      alternatives
-    };
-
-    const saveButton = document.getElementById("saveButton");
-    saveButton.disabled = true;
-    showStatus(editingId ? "Saving changes..." : "Adding app...");
-
-    let result;
-
-    if (editingId) {
-      result = await supabaseClient
-        .from("apps")
-        .update(appData)
-        .eq("id", editingId);
-    } else {
-      const id = makeId(name);
-
-      if (!id) {
-        showStatus("Please enter a valid app name.", "error");
-        saveButton.disabled = false;
-        return;
-      }
-
-      if (allApps.some(app => app.id === id)) {
-        showStatus("An app with this ID already exists. Check the app name.", "error");
-        saveButton.disabled = false;
-        return;
-      }
-
-      result = await supabaseClient
-        .from("apps")
-        .insert([{ id, ...appData }]);
-    }
-
-    saveButton.disabled = false;
-
-    if (result.error) {
-      showStatus("Save failed: " + result.error.message, "error");
-      return;
-    }
-
-    showStatus(editingId ? "App updated successfully!" : "App added successfully!", "success");
-
-    resetForm();
-    await loadApps();
-    await loadAnalytics();
-  });
-
-  // DELETE APP
-  async function deleteApp(id) {
-    const app = allApps.find(item => item.id === id);
-    if (!app) return;
-
-    if (!confirm(
-      'Are you sure you want to delete "' + app.name +
-      '" from OneHub? This action cannot be undone.'
-    )) return;
-
-    showStatus("Deleting " + app.name + "...");
-
-    const { error } = await supabaseClient
-      .from("apps")
-      .delete()
-      .eq("id", id);
-
-    if (error) {
-      showStatus("Delete failed: " + error.message, "error");
-      return;
-    }
-
-    if (editingId === id) resetForm();
-
-    showStatus("App deleted successfully.", "success");
-    await loadApps();
-    await loadAnalytics();
-  }
-
-  // LOGOUT
-  document.getElementById("logoutButton")
-    .addEventListener("click", async function() {
-      const { error } = await supabaseClient.auth.signOut();
-
-      currentUser = null;
-      dashboard.classList.add("hidden");
-      loginSection.classList.remove("hidden");
-      resetForm();
-
-      showStatus(
-        error ? "Logout issue: " + error.message : "You have logged out.",
-        error ? "error" : "success"
-      );
-    });
-
-  // CHECK EXISTING SESSION
-  async function checkExistingSession() {
-    const { data, error } = await supabaseClient.auth.getSession();
-
-    if (error) {
-      showStatus("Session check failed: " + error.message, "error");
-      return;
-    }
-
-    if (data.session) {
-      await verifyAdmin(data.session.user);
-    }
-  }
-
-  checkExistingSession();
+"use strict";
+
+const SUPABASE_URL="https://gxrxeuslzqfjtpgqprpf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+const $=id=>document.getElementById(id);
+const loginSection=$("loginSection"),loginForm=$("loginForm"),dashboard=$("dashboard");
+const statusBox=$("status"),appForm=$("appForm");
+const appList=$("appList"),submissionList=$("submissionList"),issueList=$("issueList");
+const businessList=$("businessList"),teacherList=$("teacherList"),paperList=$("paperList");
+
+let editingId=null,currentUser=null;
+let allApps=[],allSubmissions=[],allIssues=[],allBusinessEnquiries=[],allTeachers=[],allPapers=[];
+let universities=[],collegeCourses=[],collegeSemesters=[],collegeSubjects=[],collegeResources=[];
+const busy={feedback:new Set(),submissions:new Set(),issues:new Set(),business:new Set(),teachers:new Set(),papers:new Set(),college:new Set()};
+
+function showStatus(message,type=""){statusBox.textContent=message;statusBox.className=type}
+function makeId(name){return name.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)}
+function safeWebsiteUrl(value){try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}}
+function getInitials(name){return name.trim().split(/\s+/).slice(0,4).map(w=>w[0]).join("").toUpperCase().slice(0,4)}
+function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el}
+function addEmpty(container,message){container.replaceChildren(node("p","muted",message))}
+function actionButton(label,className,callback,disabled=false){const b=node("button","small "+(className||""),label);b.type="button";b.disabled=disabled;b.addEventListener("click",callback);return b}
+function cardDetails(title,meta){const d=node("div");d.style.flex="1";d.style.minWidth="220px";d.append(node("div","app-name",title),node("div","app-meta",meta));return d}
+function formatDate(value){return value?new Date(value).toLocaleString():"Date unavailable"}
+function escapeSearch(...values){return values.filter(Boolean).join(" ").toLowerCase()}
+
+// AUTH AND ADMIN VERIFICATION
+async function verifyAdmin(user){
+showStatus("Checking admin permission...");
+const {data,error}=await supabaseClient.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+if(error){showStatus("Could not verify admin permission: "+error.message,"error");return false}
+if(!data){await supabaseClient.auth.signOut();showStatus("Access denied. This account is not an authorised admin.","error");return false}
+currentUser=user;loginSection.classList.add("hidden");dashboard.classList.remove("hidden");
+$("adminEmail").textContent="Signed in as: "+(user.email||"");
+showStatus("Admin login successful.","success");
+await Promise.allSettled([
+loadApps(),loadSubmissions(),loadIssues(),loadAnalytics(),loadBusinessEnquiries(),
+loadTeachers(),loadPapers(),loadCollegeManagement()
+]);
+return true;
+}
+
+loginForm.addEventListener("submit",async e=>{
+e.preventDefault();const b=$("loginButton");b.disabled=true;showStatus("Signing in...");
+const {data,error}=await supabaseClient.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+if(error)showStatus("Login failed: "+error.message,"error");else await verifyAdmin(data.user);
+b.disabled=false;
+});
+
+// ANALYTICS
+async function loadAnalytics(){
+["statApps","statSubmissions","statFeedback","statRating","statIssues","statPendingIssues"].forEach(id=>$(id).textContent="…");
+$("recentFeedback").textContent="Loading feedback...";
+try{
+const results=await Promise.all([
+supabaseClient.from("apps").select("*",{count:"exact",head:true}),
+supabaseClient.from("app_submissions").select("*",{count:"exact",head:true}).eq("status","pending"),
+supabaseClient.from("issue_reports").select("*",{count:"exact",head:true}),
+supabaseClient.from("issue_reports").select("*",{count:"exact",head:true}).eq("status","pending"),
+supabaseClient.from("feedback").select("rating"),
+supabaseClient.from("feedback").select("id,rating,review,created_at,is_visible").order("created_at",{ascending:false}).limit(50)
+]);
+const failed=results.find(r=>r.error);if(failed)throw failed.error;
+const [a,s,i,pi,f,rf]=results;const ratings=f.data||[];
+$("statApps").textContent=a.count??0;$("statSubmissions").textContent=s.count??0;
+$("statFeedback").textContent=ratings.length;
+$("statRating").textContent=ratings.length?(ratings.reduce((n,x)=>n+Number(x.rating||0),0)/ratings.length).toFixed(1)+" / 5":"—";
+$("statIssues").textContent=i.count??0;$("statPendingIssues").textContent=pi.count??0;
+renderRecentFeedback(rf.data||[]);
+}catch(e){console.error(e);["statApps","statSubmissions","statFeedback","statRating","statIssues","statPendingIssues"].forEach(id=>$(id).textContent="!");
+$("recentFeedback").textContent="Could not load analytics: "+e.message;showStatus("Analytics error: "+e.message,"error")}
+}
+function renderRecentFeedback(rows){
+const c=$("recentFeedback");c.replaceChildren();if(!rows.length)return addEmpty(c,"No feedback received yet.");
+rows.forEach(r=>{
+const card=node("div","review-card"),rating=Math.max(0,Math.min(5,Number(r.rating)||0));
+card.append(node("div","review-stars","★".repeat(rating)+"☆".repeat(5-rating)),
+node("div","app-meta",formatDate(r.created_at)),
+node("span","status-label",r.is_visible?"Visible":"Hidden"),
+node("p","review-text",r.review?.trim()||"Rating only — no written review."));
+const actions=node("div","review-actions"),isBusy=busy.feedback.has(r.id);
+actions.append(actionButton(r.is_visible?"Hide":"Show","secondary",()=>updateFeedbackVisibility(r.id,!r.is_visible),isBusy),
+actionButton("Delete","danger",()=>deleteFeedback(r.id),isBusy));
+card.append(actions);c.append(card);
+});
+}
+async function updateFeedbackVisibility(id,visible){
+if(!currentUser||busy.feedback.has(id))return;
+if(!confirm("Are you sure you want to "+(visible?"show":"hide")+" this feedback?"))return;
+busy.feedback.add(id);showStatus("Updating feedback...");
+try{const {data,error}=await supabaseClient.from("feedback").update({is_visible:visible}).eq("id",id).select("id");
+if(error)throw error;if(!data?.length)throw Error("No feedback was updated. Check admin permissions.");
+showStatus("Feedback visibility updated.","success");
+}catch(e){showStatus("Feedback update failed: "+e.message,"error")}
+finally{busy.feedback.delete(id);await loadAnalytics()}
+}
+async function deleteFeedback(id){
+if(!currentUser||busy.feedback.has(id)||!confirm("Permanently delete this feedback? This cannot be undone."))return;
+busy.feedback.add(id);showStatus("Deleting feedback...");
+try{const {data,error}=await supabaseClient.from("feedback").delete().eq("id",id).select("id");
+if(error)throw error;if(!data?.length)throw Error("No feedback was deleted. Check permissions.");
+showStatus("Feedback deleted.","success");
+}catch(e){showStatus("Delete failed: "+e.message,"error")}
+finally{busy.feedback.delete(id);await loadAnalytics()}
+}
+$("refreshAnalytics").addEventListener("click",loadAnalytics);
+
+// APP DIRECTORY
+async function loadApps(){
+appList.textContent="Loading apps...";
+const {data,error}=await supabaseClient.from("apps").select("*").order("name");
+if(error){appList.textContent="Could not load apps.";showStatus("Apps error: "+error.message,"error");return}
+allApps=data||[];$("appCount").textContent=allApps.length;renderApps();
+}
+function renderApps(){
+const q=$("listSearch").value.trim().toLowerCase();
+const rows=allApps.filter(a=>escapeSearch(a.name,a.category,a.id).includes(q));
+const c=appList;c.replaceChildren();if(!rows.length)return addEmpty(c,"No apps found.");
+rows.forEach(a=>{
+const item=node("div","app-item"),d=cardDetails(a.name,(a.category||"")+" • ID: "+a.id),actions=node("div","app-actions");
+actions.append(actionButton("Edit","secondary",()=>editApp(a.id)),actionButton("Delete","danger",()=>deleteApp(a.id)));
+item.append(d,actions);c.append(item);
+});
+}
+$("listSearch").addEventListener("input",renderApps);
+
+// APP SUBMISSIONS
+async function loadSubmissions(){
+submissionList.textContent="Loading submissions...";
+const {data,error}=await supabaseClient.from("app_submissions").select("*").order("submitted_at",{ascending:false});
+if(error){submissionList.textContent="Could not load submissions: "+error.message;showStatus("Submission error: "+error.message,"error");return}
+allSubmissions=data||[];$("pendingCount").textContent=allSubmissions.filter(x=>x.status==="pending").length;renderSubmissions();
+}
+function renderSubmissions(){
+const q=$("submissionSearch").value.trim().toLowerCase();
+const rows=allSubmissions.filter(x=>escapeSearch(x.app_name,x.category,x.status).includes(q));
+submissionList.replaceChildren();if(!rows.length)return addEmpty(submissionList,"No submissions found.");
+rows.forEach(x=>{
+const card=node("div","app-item"),d=cardDetails(x.app_name||"Unnamed app",(x.category||"")+" • "+formatDate(x.submitted_at));
+d.append(node("p","submission-description",x.description||"No description."));
+d.append(node("span","status-label",x.status||"unknown"));
+if(x.website_url&&safeWebsiteUrl(x.website_url)){const a=node("a","submission-link","Visit submitted website ↗");a.href=x.website_url;a.target="_blank";a.rel="noopener noreferrer";d.append(a)}
+const actions=node("div","app-actions"),isBusy=busy.submissions.has(x.id);
+if(x.status==="pending")actions.append(actionButton("Approve","approve",()=>approveSubmission(x.id),isBusy),actionButton("Reject","danger",()=>rejectSubmission(x.id),isBusy));
+card.append(d,actions);submissionList.append(card);
+});
+}
+$("submissionSearch").addEventListener("input",renderSubmissions);
+$("refreshSubmissions").addEventListener("click",async()=>{await loadSubmissions();await loadAnalytics()});
+async function approveSubmission(id){
+const x=allSubmissions.find(a=>a.id===id);if(!x||x.status!=="pending"||busy.submissions.has(id))return;
+const idValue=makeId(x.app_name||"");if(!idValue)return showStatus("Invalid app name.","error");
+if(!safeWebsiteUrl(x.website_url))return showStatus("Invalid submitted website URL.","error");
+if(allApps.some(a=>a.id===idValue))return showStatus("An app with this ID already exists.","error");
+if(!confirm('Approve "'+x.app_name+'" and add it to OneHub?'))return;
+busy.submissions.add(id);renderSubmissions();showStatus("Approving submission...");
+try{
+const {error:insertError}=await supabaseClient.from("apps").insert([{
+id:idValue,name:x.app_name.trim(),category:x.category,description:x.description,url:x.website_url,
+initials:getInitials(x.app_name),color:"#6c63ff",tags:(x.category||"").toLowerCase(),alternatives:[]
+}]);
+if(insertError)throw insertError;
+const {data,error}=await supabaseClient.from("app_submissions").update({status:"approved"}).eq("id",id).eq("status","pending").select("id");
+if(error)throw error;if(!data?.length)throw Error("App added but submission status was not updated.");
+showStatus("App approved and added.","success");
+}catch(e){showStatus("Approval failed: "+e.message,"error")}
+finally{busy.submissions.delete(id);await Promise.all([loadApps(),loadSubmissions(),loadAnalytics()])}
+}
+async function rejectSubmission(id){
+const x=allSubmissions.find(a=>a.id===id);if(!x||x.status!=="pending"||busy.submissions.has(id))return;
+if(!confirm("Reject this app submission?"))return;
+busy.submissions.add(id);showStatus("Rejecting...");
+try{const {data,error}=await supabaseClient.from("app_submissions").update({status:"rejected"}).eq("id",id).eq("status","pending").select("id");
+if(error)throw error;if(!data?.length)throw Error("Submission was not updated.");
+showStatus("Submission rejected.","success")}
+catch(e){showStatus("Rejection failed: "+e.message,"error")}
+finally{busy.submissions.delete(id);await Promise.all([loadSubmissions(),loadAnalytics()])}
+}
+
+// ISSUE REPORTS
+async function loadIssues(){
+issueList.textContent="Loading issue reports...";
+const {data,error}=await supabaseClient.from("issue_reports").select("*").order("submitted_at",{ascending:false});
+if(error){issueList.textContent="Could not load issues: "+error.message;showStatus("Issue error: "+error.message,"error");return}
+allIssues=data||[];$("issuePendingCount").textContent=allIssues.filter(x=>x.status==="pending").length;renderIssues();
+}
+function renderIssues(){
+const q=$("issueSearch").value.trim().toLowerCase(),rows=allIssues.filter(x=>escapeSearch(x.issue_type,x.description,x.status,x.page_url).includes(q));
+issueList.replaceChildren();if(!rows.length)return addEmpty(issueList,"No issue reports found.");
+rows.forEach(x=>{
+const card=node("div","app-item"),d=cardDetails(x.issue_type||"Unspecified issue","Reported: "+formatDate(x.submitted_at));
+d.append(node("p","submission-description",x.description||"No description provided."),node("span","status-label",x.status||"unknown"));
+if(x.page_url&&safeWebsiteUrl(x.page_url)){const a=node("a","submission-link","Open affected page ↗");a.href=x.page_url;a.target="_blank";a.rel="noopener noreferrer";d.append(a)}
+const actions=node("div","app-actions"),isBusy=busy.issues.has(x.id);
+if(x.status==="pending")actions.append(actionButton("Resolve","approve",()=>updateIssueStatus(x.id,"resolved"),isBusy),actionButton("Reject","danger",()=>updateIssueStatus(x.id,"rejected"),isBusy));
+card.append(d,actions);issueList.append(card);
+});
+}
+async function updateIssueStatus(id,status){
+const x=allIssues.find(a=>a.id===id);if(!x||x.status!=="pending"||busy.issues.has(id))return;
+if(!confirm("Mark this issue as "+status+"?"))return;
+busy.issues.add(id);showStatus("Updating issue...");
+try{const {data,error}=await supabaseClient.from("issue_reports").update({status}).eq("id",id).eq("status","pending").select("id");
+if(error)throw error;if(!data?.length)throw Error("Issue was not updated.");
+showStatus("Issue marked "+status+".","success")}
+catch(e){showStatus("Issue update failed: "+e.message,"error")}
+finally{busy.issues.delete(id);await Promise.all([loadIssues(),loadAnalytics()])}
+}
+$("issueSearch").addEventListener("input",renderIssues);
+$("refreshIssues").addEventListener("click",async()=>{await loadIssues();await loadAnalytics()});
+
+// BUSINESS ENQUIRIES
+async function loadBusinessEnquiries(){
+businessList.textContent="Loading enquiries...";
+const {data,error}=await supabaseClient.from("business_enquiries").select("*").order("created_at",{ascending:false});
+if(error){businessList.textContent="Could not load enquiries: "+error.message;$("businessPendingCount").textContent="!";showStatus("Business enquiry error: "+error.message,"error");return}
+allBusinessEnquiries=data||[];$("businessPendingCount").textContent=allBusinessEnquiries.filter(x=>x.status==="pending").length;renderBusinessEnquiries();
+}
+function renderBusinessEnquiries(){
+const q=$("businessSearch").value.trim().toLowerCase(),rows=allBusinessEnquiries.filter(x=>escapeSearch(x.business_name,x.contact_name,x.email,x.enquiry_type,x.status,x.message).includes(q));
+businessList.replaceChildren();if(!rows.length)return addEmpty(businessList,"No business enquiries found.");
+rows.forEach(x=>{
+const card=node("div","review-card");
+card.append(node("div","app-name",x.business_name||"Unnamed business"),
+node("p","app-meta","Contact: "+(x.contact_name||"Not provided")+" • "+(x.email||"No email")),
+node("p","app-meta","Type: "+(x.enquiry_type||"Not specified")),
+node("p","app-meta","Received: "+formatDate(x.created_at)),
+node("p","review-text",x.message||"No message provided."),
+node("span","status-label",x.status||"unknown"));
+const actions=node("div","review-actions"),select=node("select");
+["pending","reviewed","closed"].forEach(v=>{const o=node("option","",v);o.value=v;select.append(o)});
+select.value=x.status||"pending";
+actions.append(select,actionButton("Update Status","",()=>updateBusinessEnquiryStatus(x.id,select.value),busy.business.has(x.id)));
+card.append(actions);businessList.append(card);
+});
+}
+async function updateBusinessEnquiryStatus(id,status){
+if(!["pending","reviewed","closed"].includes(status)||busy.business.has(id))return;
+busy.business.add(id);showStatus("Updating enquiry...");
+try{const {data,error}=await supabaseClient.from("business_enquiries").update({status}).eq("id",id).select("id");
+if(error)throw error;if(!data?.length)throw Error("No enquiry was updated.");
+showStatus("Enquiry status updated.","success")}
+catch(e){showStatus("Enquiry update failed: "+e.message,"error")}
+finally{busy.business.delete(id);await loadBusinessEnquiries()}
+}
+$("businessSearch").addEventListener("input",renderBusinessEnquiries);
+$("refreshBusinessEnquiries").addEventListener("click",loadBusinessEnquiries);
+
+// TEACHER MANAGEMENT
+async function loadTeachers(){
+teacherList.textContent="Loading teachers...";
+const {data,error}=await supabaseClient.from("teachers").select("*").order("created_at",{ascending:false});
+if(error){teacherList.textContent="Could not load teachers: "+error.message;$("teacherPendingCount").textContent="!";showStatus("Teacher error: "+error.message,"error");return}
+allTeachers=data||[];$("teacherPendingCount").textContent=allTeachers.filter(x=>x.status==="pending").length;renderTeachers();renderPapers();
+}
+function renderTeachers(){
+const q=$("teacherSearch").value.trim().toLowerCase(),rows=allTeachers.filter(x=>escapeSearch(x.full_name,x.email,x.school_name,x.subject,x.status).includes(q));
+teacherList.replaceChildren();if(!rows.length)return addEmpty(teacherList,"No teacher accounts found.");
+rows.forEach(x=>{
+const item=node("div","app-item"),d=cardDetails(x.full_name||"Unnamed teacher",(x.email||"No email")+" • "+(x.school_name||"School not provided"));
+d.append(node("p","app-meta","Subject: "+(x.subject||"Not provided")+" • Qualification: "+(x.qualification||"Not provided")),
+node("p","app-meta","Registered: "+formatDate(x.created_at)),node("span","status-label",x.status||"unknown"));
+const actions=node("div","app-actions"),isBusy=busy.teachers.has(x.id);
+const add=(label,cls,status)=>actions.append(actionButton(label,cls,()=>updateTeacherStatus(x.id,status),isBusy));
+if(x.status==="pending"){add("Approve","approve","approved");add("Reject","danger","rejected")}
+else if(x.status==="approved")add("Deactivate","danger","inactive");
+else if(x.status==="inactive")add("Reactivate","approve","approved");
+else if(x.status==="rejected")add("Approve","approve","approved");
+item.append(d,actions);teacherList.append(item);
+});
+}
+async function updateTeacherStatus(id,status){
+const x=allTeachers.find(a=>a.id===id);if(!x||busy.teachers.has(id)||!["approved","rejected","inactive"].includes(status))return;
+if(!confirm("Change "+(x.full_name||"teacher")+"'s status from "+x.status+" to "+status+"?"))return;
+busy.teachers.add(id);showStatus("Updating teacher...");
+try{const {data,error}=await supabaseClient.from("teachers").update({status}).eq("id",id).select("id");
+if(error)throw error;if(!data?.length)throw Error("Teacher status was not updated.");
+showStatus("Teacher status updated.","success")}
+catch(e){showStatus("Teacher update failed: "+e.message,"error")}
+finally{busy.teachers.delete(id);await loadTeachers();await loadPapers()}
+}
+$("teacherSearch").addEventListener("input",renderTeachers);
+$("refreshTeachers").addEventListener("click",async()=>{await loadTeachers();await loadPapers()});
+
+// SCHOOL PAPER MANAGEMENT
+async function loadPapers(){
+paperList.textContent="Loading papers...";
+const {data,error}=await supabaseClient.from("question_papers").select("*").order("created_at",{ascending:false});
+if(error){paperList.textContent="Could not load papers: "+error.message;$("paperPendingCount").textContent="!";showStatus("Paper error: "+error.message,"error");return}
+allPapers=data||[];$("paperPendingCount").textContent=allPapers.filter(x=>x.status==="pending").length;renderPapers();
+}
+function renderPapers(){
+const q=$("paperSearch").value.trim().toLowerCase();
+const rows=allPapers.filter(x=>{const t=allTeachers.find(a=>a.id===x.teacher_id);return escapeSearch(x.title,x.class_name,x.subject,x.paper_type,x.status,t?.full_name,t?.email).includes(q)});
+paperList.replaceChildren();if(!rows.length)return addEmpty(paperList,"No papers found.");
+rows.forEach(x=>{
+const t=allTeachers.find(a=>a.id===x.teacher_id),item=node("div","app-item");
+const d=cardDetails(x.title||"Untitled paper","Class: "+(x.class_name||"—")+" • Subject: "+(x.subject||"—"));
+d.append(node("p","app-meta","Type: "+(x.paper_type||"—").replaceAll("_"," ")),
+node("p","app-meta","Teacher: "+(t?.full_name||"Unknown teacher")+" • "+(t?.email||"")),
+node("p","app-meta","Uploaded: "+formatDate(x.created_at)),
+node("p","submission-description",x.description||"No description provided."),
+node("span","status-label",x.status||"unknown"));
+const actions=node("div","app-actions"),isBusy=busy.papers.has(x.id);
+actions.append(actionButton("Open PDF","secondary",()=>preparePaperLink(x.id),isBusy));
+if(x.status==="pending"||x.status==="rejected")actions.append(actionButton("Approve","approve",()=>updatePaperStatus(x.id,"approved"),isBusy));
+if(x.status==="pending")actions.append(actionButton("Reject","danger",()=>updatePaperStatus(x.id,"rejected"),isBusy));
+if(x.status==="approved")actions.append(actionButton("Unpublish","danger",()=>updatePaperStatus(x.id,"rejected"),isBusy));
+item.append(d,actions);paperList.append(item);
+});
+}
+async function preparePaperLink(id){
+const x=allPapers.find(a=>a.id===id);if(!x?.file_path)return showStatus("Paper file path is missing.","error");
+showStatus("Preparing secure PDF link...");
+try{const {data,error}=await supabaseClient.storage.from("question-papers").createSignedUrl(x.file_path,300);
+if(error)throw error;if(!data?.signedUrl)throw Error("Could not create secure PDF link.");
+const a=document.createElement("a");a.href=data.signedUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open PDF";a.style.display="none";document.body.append(a);a.click();a.remove();
+showStatus("Secure PDF link prepared. It expires in 5 minutes.","success")}
+catch(e){showStatus("PDF link error: "+e.message,"error")}
+}
+async function updatePaperStatus(id,status){
+const x=allPapers.find(a=>a.id===id);if(!x||busy.papers.has(id)||!["approved","rejected"].includes(status))return;
+if(!confirm((status==="approved"?"Approve and publish ":"Reject or unpublish ")+x.title+"?"))return;
+busy.papers.add(id);showStatus("Updating paper...");
+try{const {data,error}=await supabaseClient.from("question_papers").update({status}).eq("id",id).select("id");
+if(error)throw error;if(!data?.length)throw Error("Paper status was not updated.");
+showStatus(status==="approved"?"Paper approved and published.":"Paper rejected or unpublished.","success")}
+catch(e){showStatus("Paper update failed: "+e.message,"error")}
+finally{busy.papers.delete(id);await loadPapers()}
+}
+$("paperSearch").addEventListener("input",renderPapers);
+$("refreshPapers").addEventListener("click",loadPapers);
+
+// COLLEGE MANAGEMENT: DATA
+async function loadCollegeManagement(){
+$("universityList").textContent="Loading universities...";
+$("courseList").textContent="Loading courses...";
+$("semesterList").textContent="Loading years and semesters...";
+$("subjectList").textContent="Loading subjects...";
+$("collegeResourceList").textContent="Loading college resources...";
+const tables=await Promise.all([
+supabaseClient.from("universities").select("*").order("name"),
+supabaseClient.from("college_courses").select("*").order("course_name"),
+supabaseClient.from("college_semesters").select("*").order("level_number"),
+supabaseClient.from("college_subjects").select("*").order("subject_name"),
+supabaseClient.from("college_resources").select("*").order("created_at",{ascending:false})
+]);
+const names=["universities","college_courses","college_semesters","college_subjects","college_resources"];
+for(let i=0;i<tables.length;i++){
+if(tables[i].error){
+showStatus("College "+names[i]+" error: "+tables[i].error.message,"error");
+if(i===0)addEmpty($("universityList"),"Could not load universities: "+tables[i].error.message);
+if(i===1)addEmpty($("courseList"),"Could not load courses: "+tables[i].error.message);
+if(i===2)addEmpty($("semesterList"),"Could not load semesters: "+tables[i].error.message);
+if(i===3)addEmpty($("subjectList"),"Could not load subjects: "+tables[i].error.message);
+if(i===4)addEmpty($("collegeResourceList"),"Could not load resources: "+tables[i].error.message);
+}else{
+if(i===0)universities=tables[i].data||[];
+if(i===1)collegeCourses=tables[i].data||[];
+if(i===2)collegeSemesters=tables[i].data||[];
+if(i===3)collegeSubjects=tables[i].data||[];
+if(i===4)collegeResources=tables[i].data||[];
+}
+}
+refreshCollegeSelects();renderUniversities();renderCollegeCourses();renderCollegeSemesters();renderCollegeSubjects();renderCollegeResources();
+}
+function refreshCollegeSelects(){
+fillSelect($("courseUniversity"),universities.filter(x=>x.is_active),"Select university",x=>x.name);
+fillSelect($("semesterCourse"),collegeCourses.filter(x=>x.is_active),"Select course",x=>courseLabel(x));
+fillSelect($("subjectSemester"),collegeSemesters.filter(x=>x.is_active),"Select year / semester",x=>semesterLabel(x));
+}
+function fillSelect(select,rows,placeholder,labelFn){
+const old=select.value;select.replaceChildren();const first=node("option","",placeholder);first.value="";select.append(first);
+rows.forEach(x=>{const o=node("option","",labelFn(x));o.value=x.id;select.append(o)});
+if(rows.some(x=>x.id===old))select.value=old;
+}
+function universityName(id){return universities.find(x=>x.id===id)?.name||"Unknown university"}
+function courseLabel(x){return universityName(x.university_id)+" • "+x.course_name}
+function courseName(id){return collegeCourses.find(x=>x.id===id)?.course_name||"Unknown course"}
+function semesterLabel(x){return courseName(x.course_id)+" • "+(x.level_name||((x.level_type||"Level")+" "+x.level_number))}
+function semesterName(id){return collegeSemesters.find(x=>x.id===id)?.level_name||"Unknown level"}
+function subjectName(id){return collegeSubjects.find(x=>x.id===id)?.subject_name||"Unknown subject"}
+function resourceContext(x){
+const s=collegeSubjects.find(a=>a.id===x.subject_id),sem=s&&collegeSemesters.find(a=>a.id===s.semester_id),course=sem&&collegeCourses.find(a=>a.id===sem.course_id);
+return {subject:s,semester:sem,course,university:course&&universities.find(a=>a.id===course.university_id)};
+}
+function collegeCard(container,title,meta,status,buttons){
+const item=node("div","app-item"),d=cardDetails(title,meta);
+if(status)d.append(node("span","status-label",status));
+const actions=node("div","app-actions");buttons.forEach(b=>actions.append(b));
+item.append(d,actions);container.append(item);
+}
+function collegeBusy(key){return busy.college.has(key)}
+async function collegeUpdate(key,fn){
+if(collegeBusy(key))return;busy.college.add(key);
+try{await fn()}catch(e){showStatus("College management error: "+e.message,"error")}
+finally{busy.college.delete(key)}
+}
+
+// UNIVERSITY DISPLAY / CRUD
+function renderUniversities(){
+const c=$("universityList");c.replaceChildren();if(!universities.length)return addEmpty(c,"No universities added yet.");
+universities.forEach(x=>{
+const buttons=[
+actionButton("Edit","secondary",()=>editUniversity(x.id)),
+actionButton(x.is_active?"Deactivate":"Activate",x.is_active?"danger":"approve",()=>toggleCollegeActive("universities",x.id,!x.is_active,"university")),
+actionButton("Delete","danger",()=>deleteCollegeRecord("universities",x.id,"university"))
+];
+collegeCard(c,x.name,(x.location||"Location not added")+(x.website?" • "+x.website:""),x.is_active?"Active":"Inactive",buttons);
+});
+}
+function resetUniversityForm(){
+$("universityForm").reset();$("universityEditId").value="";$("universitySaveButton").textContent="Add University";$("universityCancel").classList.add("hidden");
+}
+function editUniversity(id){
+const x=universities.find(a=>a.id===id);if(!x)return;
+$("universityEditId").value=x.id;$("universityName").value=x.name||"";$("universityLocation").value=x.location||"";
+$("universityWebsite").value=x.website||"";$("universityDescription").value=x.description||"";
+$("universitySaveButton").textContent="Save University";$("universityCancel").classList.remove("hidden");
+$("universityForm").scrollIntoView({behavior:"smooth"});
+}
+$("universityCancel").addEventListener("click",resetUniversityForm);
+$("universityForm").addEventListener("submit",async e=>{
+e.preventDefault();if(!currentUser)return;
+const id=$("universityEditId").value;
+const payload={name:$("universityName").value.trim(),location:$("universityLocation").value.trim()||null,
+website:$("universityWebsite").value.trim()||null,description:$("universityDescription").value.trim()||null};
+if(!payload.name)return;
+if(payload.website&&!safeWebsiteUrl(payload.website))return showStatus("Enter a valid university website URL.","error");
+await collegeUpdate("university-form",async()=>{
+const result=id?await supabaseClient.from("universities").update(payload).eq("id",id):await supabaseClient.from("universities").insert(payload);
+if(result.error)throw result.error;showStatus(id?"University updated.":"University added.","success");resetUniversityForm();await loadCollegeManagement();
+});
+});
+
+// COURSE DISPLAY / CRUD
+function renderCollegeCourses(){
+const c=$("courseList");c.replaceChildren();if(!collegeCourses.length)return addEmpty(c,"No courses added yet.");
+collegeCourses.forEach(x=>{
+const buttons=[
+actionButton("Edit","secondary",()=>editCourse(x.id)),
+actionButton(x.is_active?"Deactivate":"Activate",x.is_active?"danger":"approve",()=>toggleCollegeActive("college_courses",x.id,!x.is_active,"course")),
+actionButton("Delete","danger",()=>deleteCollegeRecord("college_courses",x.id,"course"))
+];
+collegeCard(c,x.course_name,universityName(x.university_id)+" • "+(x.duration_years||"—")+" years"+(x.course_code?" • "+x.course_code:""),x.is_active?"Active":"Inactive",buttons);
+});
+}
+function resetCourseForm(){
+$("courseForm").reset();$("courseEditId").value="";$("courseSaveButton").textContent="Add Course";$("courseCancel").classList.add("hidden");$("courseDuration").value=3;
+}
+function editCourse(id){
+const x=collegeCourses.find(a=>a.id===id);if(!x)return;
+$("courseEditId").value=x.id;$("courseUniversity").value=x.university_id;$("courseName").value=x.course_name;
+$("courseCode").value=x.course_code||"";$("courseDuration").value=x.duration_years||3;$("courseDescription").value=x.description||"";
+$("courseSaveButton").textContent="Save Course";$("courseCancel").classList.remove("hidden");$("courseForm").scrollIntoView({behavior:"smooth"});
+}
+$("courseCancel").addEventListener("click",resetCourseForm);
+$("courseForm").addEventListener("submit",async e=>{
+e.preventDefault();const id=$("courseEditId").value;
+const payload={university_id:$("courseUniversity").value,course_name:$("courseName").value.trim(),course_code:$("courseCode").value.trim()||null,
+duration_years:Number($("courseDuration").value)||null,description:$("courseDescription").value.trim()||null};
+if(!payload.university_id||!payload.course_name)return showStatus("Select a university and enter course name.","error");
+await collegeUpdate("course-form",async()=>{
+const r=id?await supabaseClient.from("college_courses").update(payload).eq("id",id):await supabaseClient.from("college_courses").insert(payload);
+if(r.error)throw r.error;showStatus(id?"Course updated.":"Course added.","success");resetCourseForm();await loadCollegeManagement();
+});
+});
+
+// SEMESTER / YEAR DISPLAY / CRUD
+function renderCollegeSemesters(){
+const c=$("semesterList");c.replaceChildren();if(!collegeSemesters.length)return addEmpty(c,"No years or semesters added yet.");
+collegeSemesters.forEach(x=>{
+const buttons=[
+actionButton("Edit","secondary",()=>editSemester(x.id)),
+actionButton(x.is_active?"Deactivate":"Activate",x.is_active?"danger":"approve",()=>toggleCollegeActive("college_semesters",x.id,!x.is_active,"semester")),
+actionButton("Delete","danger",()=>deleteCollegeRecord("college_semesters",x.id,"year / semester"))
+];
+collegeCard(c,x.level_name||("Level "+x.level_number),courseName(x.course_id)+" • "+x.level_type,x.is_active?"Active":"Inactive",buttons);
+});
+}
+function resetSemesterForm(){
+$("semesterForm").reset();$("semesterEditId").value="";$("semesterSaveButton").textContent="Add Year / Semester";$("semesterCancel").classList.add("hidden");
+}
+function editSemester(id){
+const x=collegeSemesters.find(a=>a.id===id);if(!x)return;
+$("semesterEditId").value=x.id;$("semesterCourse").value=x.course_id;$("semesterLevelType").value=x.level_type;
+$("semesterLevelNumber").value=x.level_number;$("semesterLevelName").value=x.level_name||"";
+$("semesterSaveButton").textContent="Save Level";$("semesterCancel").classList.remove("hidden");$("semesterForm").scrollIntoView({behavior:"smooth"});
+}
+$("semesterCancel").addEventListener("click",resetSemesterForm);
+$("semesterForm").addEventListener("submit",async e=>{
+e.preventDefault();const id=$("semesterEditId").value;
+const payload={course_id:$("semesterCourse").value,level_type:$("semesterLevelType").value,
+level_number:Number($("semesterLevelNumber").value),level_name:$("semesterLevelName").value.trim()};
+if(!payload.course_id||!payload.level_name||!payload.level_number)return showStatus("Complete all required level fields.","error");
+await collegeUpdate("semester-form",async()=>{
+const r=id?await supabaseClient.from("college_semesters").update(payload).eq("id",id):await supabaseClient.from("college_semesters").insert(payload);
+if(r.error)throw r.error;showStatus(id?"Year / semester updated.":"Year / semester added.","success");resetSemesterForm();await loadCollegeManagement();
+});
+});
+
+// SUBJECT DISPLAY / CRUD
+function renderCollegeSubjects(){
+const c=$("subjectList");c.replaceChildren();if(!collegeSubjects.length)return addEmpty(c,"No subjects added yet.");
+collegeSubjects.forEach(x=>{
+const buttons=[
+actionButton("Edit","secondary",()=>editSubject(x.id)),
+actionButton(x.is_active?"Deactivate":"Activate",x.is_active?"danger":"approve",()=>toggleCollegeActive("college_subjects",x.id,!x.is_active,"subject")),
+actionButton("Delete","danger",()=>deleteCollegeRecord("college_subjects",x.id,"subject"))
+];
+collegeCard(c,x.subject_name,semesterName(x.semester_id)+(x.subject_code?" • "+x.subject_code:""),x.is_active?"Active":"Inactive",buttons);
+});
+}
+function resetSubjectForm(){
+$("subjectForm").reset();$("subjectEditId").value="";$("subjectSaveButton").textContent="Add Subject";$("subjectCancel").classList.add("hidden");
+}
+function editSubject(id){
+const x=collegeSubjects.find(a=>a.id===id);if(!x)return;
+$("subjectEditId").value=x.id;$("subjectSemester").value=x.semester_id;$("subjectName").value=x.subject_name;
+$("subjectCode").value=x.subject_code||"";$("subjectDescription").value=x.description||"";
+$("subjectSaveButton").textContent="Save Subject";$("subjectCancel").classList.remove("hidden");$("subjectForm").scrollIntoView({behavior:"smooth"});
+}
+$("subjectCancel").addEventListener("click",resetSubjectForm);
+$("subjectForm").addEventListener("submit",async e=>{
+e.preventDefault();const id=$("subjectEditId").value;
+const payload={semester_id:$("subjectSemester").value,subject_name:$("subjectName").value.trim(),
+subject_code:$("subjectCode").value.trim()||null,description:$("subjectDescription").value.trim()||null};
+if(!payload.semester_id||!payload.subject_name)return showStatus("Select a semester and enter subject name.","error");
+await collegeUpdate("subject-form",async()=>{
+const r=id?await supabaseClient.from("college_subjects").update(payload).eq("id",id):await supabaseClient.from("college_subjects").insert(payload);
+if(r.error)throw r.error;showStatus(id?"Subject updated.":"Subject added.","success");resetSubjectForm();await loadCollegeManagement();
+});
+});
+
+// ACTIVATE / DEACTIVATE AND DELETE HIERARCHY ITEMS
+async function toggleCollegeActive(table,id,active,label){
+if(!confirm((active?"Activate ":"Deactivate ")+label+"?"))return;
+await collegeUpdate(table+id,async()=>{
+const {data,error}=await supabaseClient.from(table).update({is_active:active}).eq("id",id).select("id");
+if(error)throw error;if(!data?.length)throw Error("No record was updated. Check admin permissions.");
+showStatus(label+" status updated.","success");await loadCollegeManagement();
+});
+}
+async function deleteCollegeRecord(table,id,label){
+if(!confirm("Permanently delete this "+label+"? Related records may also be affected by database cascade rules."))return;
+await collegeUpdate(table+id,async()=>{
+const {data,error}=await supabaseClient.from(table).delete().eq("id",id).select("id");
+if(error)throw error;if(!data?.length)throw Error("No record was deleted. Check admin permissions.");
+showStatus(label+" deleted.","success");await loadCollegeManagement();
+});
+}
+
+// COLLEGE RESOURCE APPROVAL AND PRIVATE FILE ACCESS
+function renderCollegeResources(){
+const q=$("collegeResourceSearch").value.trim().toLowerCase();
+const rows=collegeResources.filter(x=>{
+const ctx=resourceContext(x);
+return escapeSearch(x.resource_title,x.resource_type,x.description,x.status,x.submitted_as,
+ctx.subject?.subject_name,ctx.course?.course_name,ctx.university?.name,ctx.semester?.level_name).includes(q);
+});
+const c=$("collegeResourceList");c.replaceChildren();
+if(!rows.length)return addEmpty(c,"No college resources found.");
+rows.forEach(x=>{
+const ctx=resourceContext(x);
+const location=[ctx.university?.name,ctx.course?.course_name,ctx.semester?.level_name,ctx.subject?.subject_name].filter(Boolean).join(" • ");
+const item=node("div","app-item"),d=cardDetails(x.resource_title||"Untitled resource",location||"Subject information unavailable");
+d.append(node("p","app-meta","Type: "+(x.resource_type||"other").replaceAll("_"," ")+" • Submitted as: "+(x.submitted_as||"unknown")),
+node("p","app-meta","Submitted: "+formatDate(x.created_at)),
+node("p","submission-description",x.description||"No description provided."),
+node("span","status-label",x.status||"unknown"));
+const actions=node("div","app-actions"),isBusy=busy.college.has("resource-"+x.id);
+if(x.file_path||x.external_url)actions.append(actionButton(x.file_path?"Open PDF":"Open Resource","secondary",()=>openCollegeResource(x.id),isBusy));
+if(x.status==="pending"||x.status==="rejected")actions.append(actionButton("Approve","approve",()=>updateCollegeResourceStatus(x.id,"approved"),isBusy));
+if(x.status==="pending")actions.append(actionButton("Reject","danger",()=>updateCollegeResourceStatus(x.id,"rejected"),isBusy));
+if(x.status==="approved")actions.append(actionButton("Unpublish","danger",()=>updateCollegeResourceStatus(x.id,"rejected"),isBusy));
+item.append(d,actions);c.append(item);
+});
+}
+async function openCollegeResource(id){
+const x=collegeResources.find(a=>a.id===id);if(!x)return;
+if(x.external_url){
+if(!safeWebsiteUrl(x.external_url))return showStatus("This resource has an invalid external URL.","error");
+window.open(x.external_url,"_blank","noopener,noreferrer");return;
+}
+if(!x.file_path)return showStatus("Resource file path is missing.","error");
+showStatus("Preparing secure college PDF link...");
+try{
+const {data,error}=await supabaseClient.storage.from("college-resources").createSignedUrl(x.file_path,300);
+if(error)throw error;if(!data?.signedUrl)throw Error("Could not create a secure PDF link.");
+const a=document.createElement("a");a.href=data.signedUrl;a.target="_blank";a.rel="noopener noreferrer";a.click();
+showStatus("Secure college PDF link prepared. It expires in 5 minutes.","success");
+}catch(e){showStatus("College PDF error: "+e.message,"error")}
+}
+async function updateCollegeResourceStatus(id,status){
+const x=collegeResources.find(a=>a.id===id);if(!x||busy.college.has("resource-"+id))return;
+if(!["approved","rejected"].includes(status))return;
+if(!confirm((status==="approved"?"Approve and publish ":"Reject or unpublish ")+(x.resource_title||"this resource")+"?"))return;
+await collegeUpdate("resource-"+id,async()=>{
+const {data,error}=await supabaseClient.from("college_resources").update({status}).eq("id",id).select("id");
+if(error)throw error;if(!data?.length)throw Error("Resource status was not updated. Check admin permissions.");
+showStatus(status==="approved"?"College resource approved and published.":"College resource rejected or unpublished.","success");
+await loadCollegeManagement();
+});
+}
+$("collegeResourceSearch").addEventListener("input",renderCollegeResources);
+$("refreshCollegeResources").addEventListener("click",loadCollegeManagement);
+$("refreshCollege").addEventListener("click",loadCollegeManagement);
+
+// APP FORM
+function resetForm(){
+appForm.reset();editingId=null;$("formTitle").textContent="Add a New App";$("saveButton").textContent="Add App";
+$("cancelButton").classList.add("hidden");$("appColor").value="#6c63ff";$("appName").disabled=false;
+}
+function editApp(id){
+const a=allApps.find(x=>x.id===id);if(!a)return;editingId=id;
+$("formTitle").textContent="Edit App";$("saveButton").textContent="Save Changes";$("cancelButton").classList.remove("hidden");
+$("appName").value=a.name;$("appName").disabled=true;$("appCategory").value=a.category;
+$("appUrl").value=a.url;$("appDescription").value=a.description;$("appInitials").value=a.initials;
+$("appColor").value=a.color||"#6c63ff";$("appTags").value=a.tags||"";
+$("appAlternatives").value=(a.alternatives||[]).join(", ");appForm.scrollIntoView({behavior:"smooth"});
+}
+$("cancelButton").addEventListener("click",resetForm);
+appForm.addEventListener("submit",async e=>{
+e.preventDefault();if(!currentUser)return showStatus("Please sign in again.","error");
+const name=$("appName").value.trim(),category=$("appCategory").value.trim(),url=$("appUrl").value.trim(),
+description=$("appDescription").value.trim(),initials=$("appInitials").value.trim(),color=$("appColor").value,tags=$("appTags").value.trim();
+const alternatives=$("appAlternatives").value.split(",").map(x=>x.trim()).filter(Boolean);
+if(!name||!category||!url||!description||!initials)return showStatus("Complete all required fields.","error");
+if(!safeWebsiteUrl(url))return showStatus("Enter a valid http or https URL.","error");
+if(alternatives.some(x=>!/^[a-z0-9-]+$/.test(x)))return showStatus("Alternative IDs must use lowercase letters, numbers and hyphens.","error");
+const payload={name,category,description,url,initials:initials.toUpperCase(),color,tags,alternatives};
+const b=$("saveButton");b.disabled=true;showStatus(editingId?"Saving changes...":"Adding app...");
+try{
+let result;
+if(editingId)result=await supabaseClient.from("apps").update(payload).eq("id",editingId);
+else{
+const id=makeId(name);if(!id)throw Error("Invalid app name.");
+if(allApps.some(x=>x.id===id))throw Error("An app with this ID already exists.");
+result=await supabaseClient.from("apps").insert([{id,...payload}]);
+}
+if(result.error)throw result.error;showStatus(editingId?"App updated successfully.":"App added successfully.","success");
+resetForm();await loadApps();await loadAnalytics();
+}catch(e){showStatus("App save failed: "+e.message,"error")}
+finally{b.disabled=false}
+});
+async function deleteApp(id){
+const a=allApps.find(x=>x.id===id);if(!a||!confirm('Delete "'+a.name+'" from OneHub?'))return;
+showStatus("Deleting app...");
+const {error}=await supabaseClient.from("apps").delete().eq("id",id);
+if(error){showStatus("Delete failed: "+error.message,"error");return}
+if(editingId===id)resetForm();showStatus("App deleted.","success");await loadApps();await loadAnalytics();
+}
+
+// LOGOUT AND SESSION CHECK
+$("logoutButton").addEventListener("click",async()=>{
+const {error}=await supabaseClient.auth.signOut();currentUser=null;dashboard.classList.add("hidden");loginSection.classList.remove("hidden");resetForm();
+showStatus(error?"Logout issue: "+error.message:"You have logged out.",error?"error":"success");
+});
+async function checkExistingSession(){
+const {data,error}=await supabaseClient.auth.getSession();
+if(error){showStatus("Session check failed: "+error.message,"error");return}
+if(data.session)await verifyAdmin(data.session.user);
+}
+checkExistingSession();
 </script>
-
 </body>
 </html>
