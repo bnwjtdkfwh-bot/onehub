@@ -423,6 +423,87 @@
       </div>
     </section>
 
+    <!-- COLLEGE MANAGEMENT -->
+<section class="panel" id="collegeManagement">
+  <h2>🎓 College Management</h2>
+  <p>Manage universities, courses, semesters, subjects and study resources.</p>
+
+  <div class="form-grid">
+    <div>
+      <h3>Universities</h3>
+      <input id="collegeUniversityName"
+        type="text" placeholder="University name">
+      <input id="collegeUniversityLocation"
+        type="text" placeholder="University location">
+      <input id="collegeUniversityWebsite"
+        type="url" placeholder="University website">
+      <button type="button" onclick="addCollegeUniversity()">
+        Add University
+      </button>
+      <div id="collegeUniversityList"></div>
+    </div>
+
+    <div>
+      <h3>Courses</h3>
+      <select id="collegeCourseUniversity">
+        <option value="">Select University</option>
+      </select>
+      <input id="collegeCourseName"
+        type="text" placeholder="Course name (e.g. B.Com.)">
+      <input id="collegeCourseDuration"
+        type="number" min="1" placeholder="Duration in years">
+      <button type="button" onclick="addCollegeCourse()">
+        Add Course
+      </button>
+      <div id="collegeCourseList"></div>
+    </div>
+
+    <div>
+      <h3>Years / Semesters</h3>
+      <select id="collegeSemesterCourse">
+        <option value="">Select Course</option>
+      </select>
+      <select id="collegeLevelType">
+        <option value="semester">Semester System</option>
+        <option value="year">Annual System</option>
+      </select>
+      <input id="collegeLevelNumber"
+        type="number" min="1" placeholder="Level number">
+      <input id="collegeLevelName"
+        type="text" placeholder="e.g. Semester 1">
+      <button type="button" onclick="addCollegeSemester()">
+        Add Year / Semester
+      </button>
+      <div id="collegeSemesterList"></div>
+    </div>
+
+    <div>
+      <h3>Subjects</h3>
+      <select id="collegeSubjectSemester">
+        <option value="">Select Year / Semester</option>
+      </select>
+      <input id="collegeSubjectName"
+        type="text" placeholder="Subject name">
+      <input id="collegeSubjectCode"
+        type="text" placeholder="Subject code (optional)">
+      <button type="button" onclick="addCollegeSubject()">
+        Add Subject
+      </button>
+      <div id="collegeSubjectList"></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <h3>Study Resource Submissions</h3>
+  <p>Review and manage resources submitted by teachers and students.</p>
+
+  <div id="collegeResourceList">
+    <p>Loading college resources...</p>
+  </div>
+</section>
+<!-- END COLLEGE MANAGEMENT -->
+    
     <!-- ADD / EDIT APP -->
     <div class="panel">
       <h2 id="formTitle">Add a New App</h2>
