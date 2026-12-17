@@ -171,7 +171,6 @@
       text-transform: uppercase;
     }
 
-    /* ANALYTICS */
     .analytics-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -196,7 +195,6 @@
       font-size: 28px;
     }
 
-    /* FEEDBACK */
     .review-card {
       padding: 14px;
       background: #0b1322;
@@ -242,7 +240,6 @@
 
 <main class="container">
 
-  <!-- LOGIN -->
   <section id="loginSection" class="panel login-box">
     <h1>OneHub Admin</h1>
     <p class="subtitle">Sign in to manage OneHub apps.</p>
@@ -261,7 +258,6 @@
     </form>
   </section>
 
-  <!-- DASHBOARD -->
   <section id="dashboard" class="hidden">
 
     <header class="header">
@@ -288,27 +284,22 @@
           <p>Total Apps</p>
           <h2 id="statApps">—</h2>
         </div>
-
         <div class="analytics-card">
           <p>Pending Submissions</p>
           <h2 id="statSubmissions">—</h2>
         </div>
-
         <div class="analytics-card">
           <p>Total Feedback</p>
           <h2 id="statFeedback">—</h2>
         </div>
-
         <div class="analytics-card">
           <p>Average Rating</p>
           <h2 id="statRating">—</h2>
         </div>
-
         <div class="analytics-card">
           <p>Total Issue Reports</p>
           <h2 id="statIssues">—</h2>
         </div>
-
         <div class="analytics-card">
           <p>Pending Issues</p>
           <h2 id="statPendingIssues">—</h2>
@@ -322,6 +313,48 @@
 
       <div id="recentFeedback" class="app-list">
         <p class="muted">Loading feedback...</p>
+      </div>
+    </section>
+
+    <!-- TEACHER MANAGEMENT -->
+    <section class="panel">
+      <div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
+        <div>
+          <h2>Teacher Management</h2>
+          <p class="subtitle">
+            Approve and manage teacher accounts.
+            Pending: <strong id="teacherPendingCount">0</strong>
+          </p>
+        </div>
+        <button id="refreshTeachers" class="secondary">Refresh</button>
+      </div>
+
+      <input id="teacherSearch" type="search"
+        placeholder="Search teachers by name, email or school...">
+
+      <div id="teacherList" class="app-list" style="margin-top:18px">
+        <p class="muted">Loading teachers...</p>
+      </div>
+    </section>
+
+    <!-- PAPER MANAGEMENT -->
+    <section class="panel">
+      <div class="header" style="padding:0;background:none;border:0;margin-bottom:15px">
+        <div>
+          <h2>Paper Management</h2>
+          <p class="subtitle">
+            Review and publish teacher-submitted papers.
+            Pending: <strong id="paperPendingCount">0</strong>
+          </p>
+        </div>
+        <button id="refreshPapers" class="secondary">Refresh</button>
+      </div>
+
+      <input id="paperSearch" type="search"
+        placeholder="Search by title, class, subject or teacher...">
+
+      <div id="paperList" class="app-list" style="margin-top:18px">
+        <p class="muted">Loading papers...</p>
       </div>
     </section>
 
@@ -505,18 +538,24 @@
   const submissionList = document.getElementById("submissionList");
   const issueList = document.getElementById("issueList");
   const businessList = document.getElementById("businessList");
+  const teacherList = document.getElementById("teacherList");
+  const paperList = document.getElementById("paperList");
 
   let editingId = null;
   let allApps = [];
   let allSubmissions = [];
   let allIssues = [];
   let allBusinessEnquiries = [];
+  let allTeachers = [];
+  let allPapers = [];
   let currentUser = null;
 
   let processingSubmissions = new Set();
   let processingIssues = new Set();
   let processingFeedback = new Set();
   let processingBusinessEnquiries = new Set();
+  let processingTeachers = new Set();
+  let processingPapers = new Set();
 
   function showStatus(message, type = "") {
     statusBox.textContent = message;
@@ -579,8 +618,11 @@
       loadSubmissions(),
       loadIssues(),
       loadAnalytics(),
-      loadBusinessEnquiries()
+      loadBusinessEnquiries(),
+      loadTeachers()
     ]);
+
+    await loadPapers();
 
     return true;
   }
@@ -889,9 +931,9 @@
       .value.trim().toLowerCase();
 
     const filtered = allApps.filter(app =>
-      app.name.toLowerCase().includes(search) ||
-      app.category.toLowerCase().includes(search) ||
-      app.id.toLowerCase().includes(search)
+      (app.name || "").toLowerCase().includes(search) ||
+      (app.category || "").toLowerCase().includes(search) ||
+      (app.id || "").toLowerCase().includes(search)
     );
 
     appList.replaceChildren();
@@ -970,9 +1012,9 @@
       .value.trim().toLowerCase();
 
     const filtered = allSubmissions.filter(item =>
-      item.app_name.toLowerCase().includes(search) ||
-      item.category.toLowerCase().includes(search) ||
-      item.status.toLowerCase().includes(search)
+      (item.app_name || "").toLowerCase().includes(search) ||
+      (item.category || "").toLowerCase().includes(search) ||
+      (item.status || "").toLowerCase().includes(search)
     );
 
     submissionList.replaceChildren();
@@ -1042,9 +1084,7 @@
       }
 
       card.append(details);
-
       if (actions.children.length) card.appendChild(actions);
-
       submissionList.appendChild(card);
     });
   }
@@ -1478,7 +1518,6 @@
     }
 
     const enquiry = allBusinessEnquiries.find(item => item.id === id);
-
     if (!enquiry) return;
 
     if (enquiry.status === newStatus) {
@@ -1519,6 +1558,451 @@
 
   document.getElementById("refreshBusinessEnquiries")
     .addEventListener("click", loadBusinessEnquiries);
+
+  // ==========================================
+  // TEACHER MANAGEMENT
+  // ==========================================
+
+  async function loadTeachers() {
+    teacherList.textContent = "Loading teachers...";
+
+    const { data, error } = await supabaseClient
+      .from("teachers")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      teacherList.textContent = "Could not load teachers: " + error.message;
+      document.getElementById("teacherPendingCount").textContent = "!";
+      showStatus("Teacher loading error: " + error.message, "error");
+      return;
+    }
+
+    allTeachers = data || [];
+
+    document.getElementById("teacherPendingCount").textContent =
+      allTeachers.filter(teacher => teacher.status === "pending").length;
+
+    renderTeachers();
+  }
+
+  function renderTeachers() {
+    const search = document.getElementById("teacherSearch")
+      .value.trim().toLowerCase();
+
+    const filtered = allTeachers.filter(teacher => {
+      const searchable = [
+        teacher.full_name,
+        teacher.email,
+        teacher.school_name,
+        teacher.subject,
+        teacher.status
+      ].join(" ").toLowerCase();
+
+      return searchable.includes(search);
+    });
+
+    teacherList.replaceChildren();
+
+    if (!filtered.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "No teacher accounts found.";
+      teacherList.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(teacher => {
+      const card = document.createElement("div");
+      card.className = "app-item";
+
+      const details = document.createElement("div");
+      details.style.flex = "1";
+      details.style.minWidth = "220px";
+
+      const name = document.createElement("div");
+      name.className = "app-name";
+      name.textContent = teacher.full_name || "Unnamed teacher";
+
+      const meta = document.createElement("div");
+      meta.className = "app-meta";
+      meta.textContent =
+        (teacher.email || "No email") +
+        " • " + (teacher.school_name || "School not provided");
+
+      const subject = document.createElement("p");
+      subject.className = "app-meta";
+      subject.textContent =
+        "Subject: " + (teacher.subject || "Not provided") +
+        " • Qualification: " + (teacher.qualification || "Not provided");
+
+      const date = document.createElement("p");
+      date.className = "app-meta";
+      date.textContent = "Registered: " +
+        (teacher.created_at
+          ? new Date(teacher.created_at).toLocaleString()
+          : "Date unavailable");
+
+      const status = document.createElement("span");
+      status.className = "status-label";
+      status.textContent = teacher.status || "unknown";
+
+      details.append(name, meta, subject, date, status);
+
+      const actions = document.createElement("div");
+      actions.className = "app-actions";
+
+      const busy = processingTeachers.has(teacher.id);
+
+      function addTeacherButton(label, className, newStatus) {
+        const button = document.createElement("button");
+        button.className = "small " + className;
+        button.textContent = label;
+        button.disabled = busy;
+        button.addEventListener("click", () =>
+          updateTeacherStatus(teacher.id, newStatus)
+        );
+        actions.appendChild(button);
+      }
+
+      if (teacher.status === "pending") {
+        addTeacherButton("Approve", "approve", "approved");
+        addTeacherButton("Reject", "danger", "rejected");
+      } else if (teacher.status === "approved") {
+        addTeacherButton("Deactivate", "danger", "inactive");
+      } else if (teacher.status === "inactive") {
+        addTeacherButton("Reactivate", "approve", "approved");
+      } else if (teacher.status === "rejected") {
+        addTeacherButton("Approve", "approve", "approved");
+      }
+
+      card.append(details);
+
+      if (actions.children.length) {
+        card.appendChild(actions);
+      }
+
+      teacherList.appendChild(card);
+    });
+  }
+
+  async function updateTeacherStatus(id, newStatus) {
+    if (!currentUser || processingTeachers.has(id)) return;
+
+    const teacher = allTeachers.find(item => item.id === id);
+    if (!teacher) return;
+
+    const allowedStatuses = ["approved", "rejected", "inactive"];
+
+    if (!allowedStatuses.includes(newStatus)) return;
+    if (teacher.status === newStatus) return;
+
+    const confirmed = confirm(
+      "Change " + (teacher.full_name || "this teacher") +
+      "'s status from " + teacher.status + " to " + newStatus + "?"
+    );
+
+    if (!confirmed) return;
+
+    processingTeachers.add(id);
+    renderTeachers();
+    showStatus("Updating teacher status...");
+
+    try {
+      const { data, error } = await supabaseClient
+        .from("teachers")
+        .update({ status: newStatus })
+        .eq("id", id)
+        .select("id, status");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error("Teacher status was not updated. Check admin permissions.");
+      }
+
+      showStatus("Teacher status updated to " + newStatus + ".", "success");
+
+    } catch (error) {
+      showStatus("Teacher update failed: " + error.message, "error");
+
+    } finally {
+      processingTeachers.delete(id);
+      await loadTeachers();
+      await loadPapers();
+    }
+  }
+
+  document.getElementById("teacherSearch")
+    .addEventListener("input", renderTeachers);
+
+  document.getElementById("refreshTeachers")
+    .addEventListener("click", async () => {
+      await loadTeachers();
+      await loadPapers();
+    });
+
+  // ==========================================
+  // PAPER MANAGEMENT
+  // ==========================================
+
+  async function loadPapers() {
+    paperList.textContent = "Loading papers...";
+
+    const { data, error } = await supabaseClient
+      .from("question_papers")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      paperList.textContent = "Could not load papers: " + error.message;
+      document.getElementById("paperPendingCount").textContent = "!";
+      showStatus("Paper loading error: " + error.message, "error");
+      return;
+    }
+
+    allPapers = data || [];
+
+    document.getElementById("paperPendingCount").textContent =
+      allPapers.filter(paper => paper.status === "pending").length;
+
+    renderPapers();
+  }
+
+  function renderPapers() {
+    const search = document.getElementById("paperSearch")
+      .value.trim().toLowerCase();
+
+    const filtered = allPapers.filter(paper => {
+      const teacher = allTeachers.find(item => item.id === paper.teacher_id);
+
+      const searchable = [
+        paper.title,
+        paper.class_name,
+        paper.subject,
+        paper.paper_type,
+        paper.status,
+        teacher ? teacher.full_name : "",
+        teacher ? teacher.email : ""
+      ].join(" ").toLowerCase();
+
+      return searchable.includes(search);
+    });
+
+    paperList.replaceChildren();
+
+    if (!filtered.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "No papers found.";
+      paperList.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(paper => {
+      const card = document.createElement("div");
+      card.className = "app-item";
+
+      const details = document.createElement("div");
+      details.style.flex = "1";
+      details.style.minWidth = "220px";
+
+      const title = document.createElement("div");
+      title.className = "app-name";
+      title.textContent = paper.title || "Untitled paper";
+
+      const teacher = allTeachers.find(item => item.id === paper.teacher_id);
+
+      const meta = document.createElement("p");
+      meta.className = "app-meta";
+      meta.textContent =
+        "Class: " + (paper.class_name || "—") +
+        " • Subject: " + (paper.subject || "—");
+
+      const type = document.createElement("p");
+      type.className = "app-meta";
+      type.textContent =
+        "Type: " + (paper.paper_type || "—").replaceAll("_", " ");
+
+      const teacherInfo = document.createElement("p");
+      teacherInfo.className = "app-meta";
+      teacherInfo.textContent =
+        "Teacher: " + (teacher ? teacher.full_name : "Unknown teacher") +
+        (teacher ? " • " + teacher.email : "");
+
+      const date = document.createElement("p");
+      date.className = "app-meta";
+      date.textContent = "Uploaded: " +
+        (paper.created_at
+          ? new Date(paper.created_at).toLocaleString()
+          : "Date unavailable");
+
+      const description = document.createElement("p");
+      description.className = "submission-description";
+      description.textContent =
+        paper.description || "No description provided.";
+
+      const status = document.createElement("span");
+      status.className = "status-label";
+      status.textContent = paper.status || "unknown";
+
+      details.append(title, meta, type, teacherInfo, date, description, status);
+
+      const actions = document.createElement("div");
+      actions.className = "app-actions";
+
+      const busy = processingPapers.has(paper.id);
+
+      const pdfButton = document.createElement("button");
+      pdfButton.className = "small secondary";
+      pdfButton.textContent = "Prepare PDF Link";
+      pdfButton.disabled = busy;
+      pdfButton.addEventListener("click", () =>
+        preparePaperLink(paper.id)
+      );
+      actions.appendChild(pdfButton);
+
+      if (paper.status === "pending" || paper.status === "rejected") {
+        const approveButton = document.createElement("button");
+        approveButton.className = "small approve";
+        approveButton.textContent = "Approve";
+        approveButton.disabled = busy;
+        approveButton.addEventListener("click", () =>
+          updatePaperStatus(paper.id, "approved")
+        );
+        actions.appendChild(approveButton);
+      }
+
+      if (paper.status === "pending") {
+        const rejectButton = document.createElement("button");
+        rejectButton.className = "small danger";
+        rejectButton.textContent = "Reject";
+        rejectButton.disabled = busy;
+        rejectButton.addEventListener("click", () =>
+          updatePaperStatus(paper.id, "rejected")
+        );
+        actions.appendChild(rejectButton);
+      }
+
+      if (paper.status === "approved") {
+        const unpublishButton = document.createElement("button");
+        unpublishButton.className = "small danger";
+        unpublishButton.textContent = "Unpublish";
+        unpublishButton.disabled = busy;
+        unpublishButton.addEventListener("click", () =>
+          updatePaperStatus(paper.id, "rejected")
+        );
+        actions.appendChild(unpublishButton);
+      }
+
+      card.append(details, actions);
+      paperList.appendChild(card);
+    });
+  }
+
+  async function preparePaperLink(id) {
+    if (!currentUser) return;
+
+    const paper = allPapers.find(item => item.id === id);
+    if (!paper || !paper.file_path) {
+      showStatus("Paper file path is missing.", "error");
+      return;
+    }
+
+    showStatus("Preparing secure PDF link...");
+
+    try {
+      const { data, error } = await supabaseClient
+        .storage
+        .from("question-papers")
+        .createSignedUrl(paper.file_path, 300);
+
+      if (error) throw error;
+
+      if (!data || !data.signedUrl) {
+        throw new Error("Could not create PDF link.");
+      }
+
+      const link = document.createElement("a");
+      link.href = data.signedUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Open PDF (link expires in 5 minutes)";
+      link.className = "submission-link";
+
+      const card = paperList.querySelector(
+        '[data-paper-id="' + id + '"]'
+      );
+
+      // The link is also shown through a new tab for convenience.
+      window.open(data.signedUrl, "_blank", "noopener");
+
+      showStatus(
+        "Secure PDF link prepared. It expires in 5 minutes.",
+        "success"
+      );
+
+    } catch (error) {
+      showStatus("PDF link error: " + error.message, "error");
+    }
+  }
+
+  async function updatePaperStatus(id, newStatus) {
+    if (!currentUser || processingPapers.has(id)) return;
+
+    const paper = allPapers.find(item => item.id === id);
+    if (!paper) return;
+
+    if (!["approved", "rejected"].includes(newStatus)) return;
+    if (paper.status === newStatus) return;
+
+    let action = newStatus === "approved" ? "approve and publish" : "reject or unpublish";
+
+    if (!confirm(
+      'Are you sure you want to ' + action +
+      ' "' + paper.title + '"?'
+    )) {
+      return;
+    }
+
+    processingPapers.add(id);
+    renderPapers();
+    showStatus("Updating paper status...");
+
+    try {
+      const { data, error } = await supabaseClient
+        .from("question_papers")
+        .update({ status: newStatus })
+        .eq("id", id)
+        .select("id, status");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error("Paper status was not updated. Check admin permissions.");
+      }
+
+      showStatus(
+        newStatus === "approved"
+          ? "Paper approved and published."
+          : "Paper rejected or unpublished.",
+        "success"
+      );
+
+    } catch (error) {
+      showStatus("Paper update failed: " + error.message, "error");
+
+    } finally {
+      processingPapers.delete(id);
+      await loadPapers();
+    }
+  }
+
+  document.getElementById("paperSearch")
+    .addEventListener("input", renderPapers);
+
+  document.getElementById("refreshPapers")
+    .addEventListener("click", loadPapers);
 
   // RESET APP FORM
   function resetForm() {
