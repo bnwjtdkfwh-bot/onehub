@@ -48,12 +48,84 @@
     }
     .account-link:hover{transform:translateY(-2px);opacity:.9}
 
-    /* Student Zone button */
     .student-zone-link {
       background:linear-gradient(135deg,#0ea5e9,#2563eb);
     }
-    .student-zone-link:hover {
-      opacity:.9;
+    .student-zone-link:hover {opacity:.9}
+
+    /* EDUCATION HUB */
+    .education-hub {
+      max-width:1100px;
+      margin:70px auto;
+      padding:38px 28px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:24px;
+      background:rgba(255,255,255,.035);
+    }
+
+    .education-hub-heading {
+      text-align:center;
+      margin-bottom:28px;
+    }
+
+    .education-hub-heading h2 {
+      font-family:'Manrope',sans-serif;
+      font-size:clamp(26px,4vw,34px);
+      margin:10px 0;
+    }
+
+    .education-hub-heading p {
+      opacity:.7;
+      line-height:1.7;
+    }
+
+    .education-hub-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:20px;
+    }
+
+    .education-card {
+      display:flex;
+      flex-direction:column;
+      padding:26px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:18px;
+      background:rgba(255,255,255,.035);
+      text-decoration:none;
+      color:inherit;
+      transition:transform .2s,border-color .2s,background .2s;
+    }
+
+    .education-card:hover {
+      transform:translateY(-5px);
+      border-color:rgba(124,140,255,.5);
+      background:rgba(124,140,255,.07);
+    }
+
+    .education-icon {
+      font-size:34px;
+      margin-bottom:15px;
+    }
+
+    .education-card h3 {
+      font-family:'Manrope',sans-serif;
+      font-size:21px;
+      margin-bottom:9px;
+    }
+
+    .education-card p {
+      font-size:14px;
+      line-height:1.7;
+      opacity:.7;
+      margin-bottom:18px;
+    }
+
+    .education-card span:last-child {
+      color:#aab5ff;
+      font-size:13px;
+      font-weight:700;
+      margin-top:auto;
     }
 
     .onehub-feedback{
@@ -172,6 +244,8 @@
       .onehub-feedback{margin:55px 16px;padding:30px 18px}
       .feedback-star{font-size:32px}
       .info-section{margin:45px 16px;padding:28px 20px}
+      .education-hub{margin:45px 16px;padding:28px 20px}
+      .education-hub-grid{grid-template-columns:1fr}
       .account-link{padding:9px 11px;font-size:11px}
       .header-note{display:none}
     }
@@ -192,6 +266,7 @@
       <a class="nav-link active" href="#explore">Explore</a>
       <a class="nav-link" href="#categories">Categories</a>
       <a class="nav-link" href="#favorites">My favourites</a>
+      <a class="nav-link" href="#educationHub">Education Hub</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
@@ -252,6 +327,41 @@
       <div><strong>Quick access</strong><span>Less searching, more doing</span></div>
       <div><strong>Your shortlist</strong><span>Save what you use most</span></div>
     </section>
+
+    <!-- EDUCATION HUB -->
+    <section class="education-hub" id="educationHub">
+      <div class="education-hub-heading">
+        <div class="section-kicker">LEARN. PRACTICE. ACHIEVE.</div>
+        <h2>OneHub Education Hub</h2>
+        <p>
+          Your academic resources, question papers and learning materials
+          in one place.
+        </p>
+      </div>
+
+      <div class="education-hub-grid">
+        <a href="student-zone.html" class="education-card">
+          <div class="education-icon">🎓</div>
+          <h3>Student Zone</h3>
+          <p>
+            Access approved question papers, mock tests and revision
+            materials to support your studies.
+          </p>
+          <span>Explore Student Zone ↗</span>
+        </a>
+
+        <a href="teacher.html" class="education-card">
+          <div class="education-icon">👨‍🏫</div>
+          <h3>Teacher Zone</h3>
+          <p>
+            Register as a teacher, upload question papers and manage
+            your academic contributions.
+          </p>
+          <span>Enter Teacher Zone ↗</span>
+        </a>
+      </div>
+    </section>
+    <!-- END EDUCATION HUB -->
 
     <section class="content-section top-apps-section" id="topApps">
       <div class="section-heading">
