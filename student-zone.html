@@ -156,7 +156,7 @@ const paperTypes=[
 {value:"revision_paper",title:"Revision Papers",description:"Revise important topics and concepts.",icon:"📚"}];
 const collegeResourceTypes=[
 {value:"notes",title:"Notes",icon:"📝",description:"Study notes and learning material."},
-{value:"book",title:"Books",icon:"📚",description:"Books and reading resources."},
+{value:"books",title:"Books",icon:"📚",description:"Books and reading resources."},
 {value:"question_paper",title:"Question Papers",icon:"📄",description:"Previous year and practice papers."},
 {value:"mock_test",title:"Mock Tests",icon:"🧠",description:"Practice tests and assessments."},
 {value:"syllabus",title:"Syllabus",icon:"📋",description:"Course and subject syllabus."},
@@ -279,13 +279,13 @@ async function showCollegeResources(typeValue){
 collegeSelection.resourceType=typeValue;resourceOptions.replaceChildren();paperResults.hidden=false;
 const selected=collegeResourceTypes.find(t=>t.value===typeValue);
 resourceHeading.textContent=(selected?.title||"Resources")+" – "+collegeSelection.subject.subject_name;
-resourceDescription.textContent=typeValue==="book"?"Approved library books and additional online book catalogue results.":"Only approved study resources are displayed here.";
+resourceDescription.textContent=typeValue==="books"?"Approved library books and additional online book catalogue results.":"Only approved study resources are displayed here.";
 resourceBackBtn.hidden=false;resourceBackBtn.onclick=()=>showCollegeResourceTypes(collegeSelection.subject);updateBreadcrumb();
 paperListMessage.textContent="Loading approved resources...";studentPaperList.replaceChildren();showResourcePanel();
 try{
 const{data,error}=await supabase.from("college_resources").select("id,subject_id,resource_title,resource_type,description,file_path,external_url,status,created_at").eq("subject_id",collegeSelection.subject.id).eq("resource_type",typeValue).eq("status","approved").order("created_at",{ascending:false});
 if(error)throw error;renderCollegeResources(data||[]);
-if(typeValue==="book"){
+if(typeValue==="books"){
 paperListMessage.textContent="Searching online book catalogue...";
 try{
 const onlineData=await searchOnlineCollegeBooks(collegeSelection.subject.subject_name);
