@@ -53,7 +53,7 @@ h2 {
   margin-bottom: 18px;
 }
 
-input, button {
+input, button, select {
   width: 100%;
   padding: 13px;
   margin-top: 12px;
@@ -61,8 +61,10 @@ input, button {
   font-size: 15px;
 }
 
-input {
+input, select {
   border: 1px solid #d7dce5;
+  background: white;
+  color: #172033;
 }
 
 button {
@@ -113,11 +115,13 @@ button:hover {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 #message,
-#recoveryMessage {
+#recoveryMessage,
+#dashboardMessage,
+#collegeUploadMessage {
   margin-top: 15px;
   font-size: 14px;
   line-height: 1.5;
@@ -138,11 +142,22 @@ button:hover {
   margin-bottom: 12px;
 }
 
+.section-divider {
+  margin: 25px 0;
+  border: 0;
+  border-top: 1px solid #eee;
+}
+
 footer {
   text-align: center;
   color: #778096;
   padding: 25px;
   font-size: 13px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 </style>
 </head>
@@ -156,140 +171,224 @@ footer {
 
 <main class="container">
 
-  <!-- REGISTRATION AND LOGIN -->
+<!-- REGISTRATION AND LOGIN -->
 
-  <section class="card" id="authSection">
+<section class="card" id="authSection">
 
-    <h2>Teacher Registration</h2>
+  <h2>Teacher Registration</h2>
 
-    <input id="name" placeholder="Full Name">
-    <input id="email" type="email" placeholder="Email Address">
+  <input id="name" placeholder="Full Name">
+  <input id="email" type="email" placeholder="Email Address">
 
-    <div class="password-wrapper">
-      <input id="password" type="password" placeholder="Password">
-      <button type="button" class="password-toggle"
-        onclick="togglePassword('password', this)"
-        aria-label="Show registration password"
-        aria-pressed="false">👁️</button>
-    </div>
+  <div class="password-wrapper">
+    <input id="password" type="password" placeholder="Password">
+    <button type="button" class="password-toggle"
+      onclick="togglePassword('password', this)"
+      aria-label="Show registration password"
+      aria-pressed="false">👁️</button>
+  </div>
 
-    <input id="school" placeholder="School Name">
-    <input id="subject" placeholder="Subject">
-    <input id="qualification" placeholder="Qualification">
+  <input id="school" placeholder="School Name">
+  <input id="subject" placeholder="Subject">
+  <input id="qualification" placeholder="Qualification">
 
-    <button onclick="registerTeacher()">Create Account</button>
+  <button onclick="registerTeacher()">Create Account</button>
 
-    <hr style="margin:25px 0;border:0;border-top:1px solid #eee;">
+  <hr class="section-divider">
 
-    <h2>Teacher Login</h2>
+  <h2>Teacher Login</h2>
 
-    <input id="loginEmail" type="email" placeholder="Email Address">
+  <input id="loginEmail" type="email" placeholder="Email Address">
 
-    <div class="password-wrapper">
-      <input id="loginPassword" type="password" placeholder="Password">
-      <button type="button" class="password-toggle"
-        onclick="togglePassword('loginPassword', this)"
-        aria-label="Show login password"
-        aria-pressed="false">👁️</button>
-    </div>
+  <div class="password-wrapper">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button type="button" class="password-toggle"
+      onclick="togglePassword('loginPassword', this)"
+      aria-label="Show login password"
+      aria-pressed="false">👁️</button>
+  </div>
 
-    <button onclick="loginTeacher()">Login</button>
+  <button onclick="loginTeacher()">Login</button>
 
-    <p id="message"></p>
+  <p id="message"></p>
+
+</section>
+
+
+<!-- PROFILE RECOVERY -->
+
+<section class="card hidden" id="profileSetupSection">
+
+  <h2>Complete Teacher Profile</h2>
+
+  <p class="info-text">
+    Your OneHub account already exists, but your teacher profile
+    is incomplete. Please enter your details below.
+  </p>
+
+  <input id="recoveryName" placeholder="Full Name">
+
+  <input id="recoveryEmail" type="email"
+    placeholder="Email Address" readonly>
+
+  <input id="recoverySchool" placeholder="School Name">
+
+  <input id="recoverySubject" placeholder="Subject">
+
+  <input id="recoveryQualification" placeholder="Qualification">
+
+  <button onclick="completeTeacherProfile()">
+    Complete Profile
+  </button>
+
+  <p id="recoveryMessage"></p>
+
+  <button class="secondary" onclick="logoutTeacher()">
+    Logout
+  </button>
+
+</section>
+
+
+<!-- TEACHER DASHBOARD -->
+
+<section class="card hidden" id="dashboard">
+
+  <h2>Welcome, <span id="teacherName"></span></h2>
+
+  <div class="status" id="approvalStatus"></div>
+
+
+  <!-- EXISTING SCHOOL UPLOAD SECTION -->
+
+  <section id="uploadSection" class="hidden">
+
+    <h2>School Study Material</h2>
+
+    <input id="paperTitle" placeholder="Paper Title">
+
+    <input id="className" placeholder="Class (e.g. Class 10)">
+
+    <input id="paperSubject" placeholder="Subject">
+
+    <select id="paperType">
+
+      <option value="question_paper">Question Paper</option>
+      <option value="mock_test">Mock Test</option>
+      <option value="revision_paper">Revision Paper</option>
+
+    </select>
+
+    <input id="description"
+      placeholder="Description (optional)">
+
+    <label style="display:block;margin-top:18px;">
+      Select PDF file
+    </label>
+
+    <input id="paperFile" type="file" accept="application/pdf">
+
+    <button id="schoolUploadButton" onclick="uploadPaper()">
+      Submit for Approval
+    </button>
 
   </section>
 
-  <!-- PROFILE RECOVERY -->
 
-  <section class="card hidden" id="profileSetupSection">
+  <!-- NEW COLLEGE RESOURCE SECTION -->
 
-    <h2>Complete Teacher Profile</h2>
+  <section id="collegeUploadSection" class="hidden">
+
+    <hr class="section-divider">
+
+    <h2>College Study Resources</h2>
 
     <p class="info-text">
-      Your OneHub account already exists, but your teacher profile
-      is incomplete. Please enter your details below.
+      Upload college notes, books, question papers, mock tests,
+      syllabus and other study materials.
+      All submissions require admin approval.
     </p>
 
-    <input id="recoveryName" placeholder="Full Name">
+    <label>University</label>
+    <select id="collegeUniversity">
+      <option value="">Loading universities...</option>
+    </select>
 
-    <input id="recoveryEmail" type="email"
-      placeholder="Email Address" readonly>
+    <label>Course</label>
+    <select id="collegeCourse" disabled>
+      <option value="">Select University First</option>
+    </select>
 
-    <input id="recoverySchool" placeholder="School Name">
+    <label>Year / Semester</label>
+    <select id="collegeSemester" disabled>
+      <option value="">Select Course First</option>
+    </select>
 
-    <input id="recoverySubject" placeholder="Subject">
+    <label>Subject</label>
+    <select id="collegeSubject" disabled>
+      <option value="">Select Semester First</option>
+    </select>
 
-    <input id="recoveryQualification" placeholder="Qualification">
+    <label>Resource Type</label>
+    <select id="collegeResourceType">
 
-    <button onclick="completeTeacherProfile()">
-      Complete Profile
+      <option value="">Select Resource Type</option>
+      <option value="notes">Notes</option>
+      <option value="books">Books</option>
+      <option value="question_paper">Question Papers</option>
+      <option value="mock_test">Mock Tests</option>
+      <option value="syllabus">Syllabus</option>
+      <option value="important_questions">Important Questions</option>
+      <option value="other">Other Resources</option>
+
+    </select>
+
+    <label>Resource Title</label>
+    <input id="collegeResourceTitle"
+      placeholder="Enter Resource Title">
+
+    <label>Description</label>
+    <input id="collegeResourceDescription"
+      placeholder="Description (optional)">
+
+    <label style="display:block;margin-top:18px;">
+      Select PDF File
+    </label>
+
+    <input id="collegeResourceFile"
+      type="file"
+      accept="application/pdf">
+
+    <button id="collegeUploadButton"
+      onclick="uploadCollegeResource()">
+      Submit College Resource
     </button>
 
-    <p id="recoveryMessage"></p>
-
-    <button class="secondary" onclick="logoutTeacher()">
-      Logout
-    </button>
+    <p id="collegeUploadMessage"></p>
 
   </section>
 
-  <!-- TEACHER DASHBOARD -->
 
-  <section class="card hidden" id="dashboard">
+  <button class="secondary" onclick="logoutTeacher()">
+    Logout
+  </button>
 
-    <h2>Welcome, <span id="teacherName"></span></h2>
+  <p id="dashboardMessage"></p>
 
-    <div class="status" id="approvalStatus"></div>
-
-    <section id="uploadSection" class="hidden">
-
-      <h2>Upload Study Material</h2>
-
-      <input id="paperTitle" placeholder="Paper Title">
-
-      <input id="className" placeholder="Class (e.g. Class 10)">
-
-      <input id="paperSubject" placeholder="Subject">
-
-      <select id="paperType"
-        style="width:100%;padding:13px;margin-top:12px;border:1px solid #d7dce5;border-radius:8px;">
-
-        <option value="question_paper">Question Paper</option>
-        <option value="mock_test">Mock Test</option>
-        <option value="revision_paper">Revision Paper</option>
-
-      </select>
-
-      <input id="description"
-        placeholder="Description (optional)">
-
-      <label style="display:block;margin-top:18px;">
-        Select PDF file
-      </label>
-
-      <input id="paperFile" type="file" accept="application/pdf">
-
-      <button onclick="uploadPaper()">
-        Submit for Approval
-      </button>
-
-    </section>
-
-    <button class="secondary" onclick="logoutTeacher()">
-      Logout
-    </button>
-
-    <p id="dashboardMessage"></p>
-
-  </section>
+</section>
 
 </main>
 
 <footer>
-  ©️ 2026 OneHub. All rights reserved.
+  © 2026 OneHub. All rights reserved.
 </footer>
 
+
 <script>
+
+// ========================================
+// SUPABASE CONFIGURATION
+// ========================================
 
 const SUPABASE_URL =
   "https://gxrxeuslzqfjtpgqprpf.supabase.co";
@@ -305,7 +404,9 @@ const client = window.supabase.createClient(
 const $ = id => document.getElementById(id);
 
 
-/* PASSWORD SHOW / HIDE */
+// ========================================
+// PASSWORD SHOW / HIDE
+// ========================================
 
 function togglePassword(inputId, button) {
 
@@ -329,14 +430,18 @@ function togglePassword(inputId, button) {
 }
 
 
-/* MESSAGE */
+// ========================================
+// MESSAGE
+// ========================================
 
 function showMessage(message) {
   $("message").textContent = message;
 }
 
 
-/* SHOW PROFILE RECOVERY */
+// ========================================
+// SHOW PROFILE RECOVERY
+// ========================================
 
 function showProfileSetup(user, details = {}) {
 
@@ -350,6 +455,7 @@ function showProfileSetup(user, details = {}) {
   $("recoveryName").value = details.full_name || "";
   $("recoverySchool").value = details.school_name || "";
   $("recoverySubject").value = details.subject || "";
+
   $("recoveryQualification").value =
     details.qualification || "";
 
@@ -358,7 +464,9 @@ function showProfileSetup(user, details = {}) {
 }
 
 
-/* TEACHER REGISTRATION */
+// ========================================
+// TEACHER REGISTRATION
+// ========================================
 
 async function registerTeacher() {
 
@@ -440,7 +548,9 @@ async function registerTeacher() {
 }
 
 
-/* TEACHER LOGIN */
+// ========================================
+// TEACHER LOGIN
+// ========================================
 
 async function loginTeacher() {
 
@@ -468,7 +578,9 @@ async function loginTeacher() {
 }
 
 
-/* COMPLETE MISSING TEACHER PROFILE */
+// ========================================
+// COMPLETE MISSING TEACHER PROFILE
+// ========================================
 
 async function completeTeacherProfile() {
 
@@ -486,6 +598,7 @@ async function completeTeacherProfile() {
   const full_name = $("recoveryName").value.trim();
   const school_name = $("recoverySchool").value.trim();
   const subject = $("recoverySubject").value.trim();
+
   const qualification =
     $("recoveryQualification").value.trim();
 
@@ -534,7 +647,9 @@ async function completeTeacherProfile() {
 }
 
 
-/* LOAD DASHBOARD OR PROFILE RECOVERY */
+// ========================================
+// LOAD TEACHER DASHBOARD
+// ========================================
 
 async function loadDashboard(user) {
 
@@ -583,14 +698,27 @@ async function loadDashboard(user) {
     statusMessages[teacher.status] ||
     "Please contact the administrator.";
 
+  const isApproved = teacher.status === "approved";
+
   $("uploadSection").classList.toggle(
     "hidden",
-    teacher.status !== "approved"
+    !isApproved
   );
+
+  $("collegeUploadSection").classList.toggle(
+    "hidden",
+    !isApproved
+  );
+
+  if (isApproved) {
+    await loadCollegeUniversities();
+  }
 }
 
 
-/* UPLOAD PAPER */
+// ========================================
+// EXISTING SCHOOL PAPER UPLOAD
+// ========================================
 
 async function uploadPaper() {
 
@@ -629,60 +757,578 @@ async function uploadPaper() {
     return;
   }
 
+  $("schoolUploadButton").disabled = true;
   $("dashboardMessage").textContent = "Uploading PDF...";
 
-  const safeName = file.name.replace(
-    /[^a-zA-Z0-9._-]/g,
-    "_"
-  );
+  try {
 
-  const filePath =
-    user.id + "/" + crypto.randomUUID() + "-" + safeName;
+    const safeName = file.name.replace(
+      /[^a-zA-Z0-9._-]/g,
+      "_"
+    );
 
-  const { error: uploadError } = await client.storage
-    .from("question-papers")
-    .upload(filePath, file, {
-      contentType: "application/pdf",
-      upsert: false
-    });
+    const filePath =
+      user.id + "/" + crypto.randomUUID() + "-" + safeName;
 
-  if (uploadError) {
+    const { error: uploadError } = await client.storage
+      .from("question-papers")
+      .upload(filePath, file, {
+        contentType: "application/pdf",
+        upsert: false
+      });
+
+    if (uploadError) {
+      throw uploadError;
+    }
+
+    const { error: insertError } = await client
+      .from("question_papers")
+      .insert({
+        teacher_id: user.id,
+        title,
+        class_name,
+        subject,
+        paper_type,
+        file_path: filePath,
+        description,
+        status: "pending"
+      });
+
+    if (insertError) {
+
+      await client.storage
+        .from("question-papers")
+        .remove([filePath]);
+
+      throw insertError;
+    }
+
     $("dashboardMessage").textContent =
-      uploadError.message;
-    return;
-  }
+      "Paper submitted successfully! It is now awaiting admin approval.";
 
-  const { error: insertError } = await client
-    .from("question_papers")
-    .insert({
-      teacher_id: user.id,
-      title,
-      class_name,
-      subject,
-      paper_type,
-      file_path: filePath,
-      description,
-      status: "pending"
-    });
+    $("paperTitle").value = "";
+    $("className").value = "";
+    $("paperSubject").value = "";
+    $("description").value = "";
+    $("paperFile").value = "";
 
-  if (insertError) {
+  } catch (error) {
+
     $("dashboardMessage").textContent =
-      "PDF uploaded, but its database record could not be saved. Please contact the administrator.";
-    return;
+      "Upload failed: " + error.message;
+
+  } finally {
+
+    $("schoolUploadButton").disabled = false;
+
   }
-
-  $("dashboardMessage").textContent =
-    "Paper submitted successfully! It is now awaiting admin approval.";
-
-  $("paperTitle").value = "";
-  $("className").value = "";
-  $("paperSubject").value = "";
-  $("description").value = "";
-  $("paperFile").value = "";
 }
 
 
-/* LOGOUT */
+// ========================================
+// COLLEGE: LOAD UNIVERSITIES
+// ========================================
+
+async function loadCollegeUniversities() {
+
+  const universitySelect = $("collegeUniversity");
+
+  universitySelect.innerHTML =
+    '<option value="">Loading universities...</option>';
+
+  universitySelect.disabled = true;
+
+  const { data, error } = await client
+    .from("universities")
+    .select("id, name")
+    .eq("is_active", true)
+    .order("name");
+
+  if (error) {
+
+    universitySelect.innerHTML =
+      '<option value="">Could not load universities</option>';
+
+    $("collegeUploadMessage").textContent =
+      "University loading error: " + error.message;
+
+    return;
+  }
+
+  universitySelect.innerHTML =
+    '<option value="">Select University</option>';
+
+  if (!data || data.length === 0) {
+
+    universitySelect.innerHTML =
+      '<option value="">No active universities available</option>';
+
+    return;
+  }
+
+  data.forEach(university => {
+
+    const option = document.createElement("option");
+
+    option.value = university.id;
+    option.textContent = university.name;
+
+    universitySelect.appendChild(option);
+
+  });
+
+  universitySelect.disabled = false;
+}
+
+
+// ========================================
+// COLLEGE: LOAD COURSES
+// ========================================
+
+async function loadCollegeCourses(universityId) {
+
+  const courseSelect = $("collegeCourse");
+
+  resetCollegeSelect(
+    "collegeCourse",
+    "Loading courses..."
+  );
+
+  resetCollegeSelect(
+    "collegeSemester",
+    "Select Course First"
+  );
+
+  resetCollegeSelect(
+    "collegeSubject",
+    "Select Semester First"
+  );
+
+  if (!universityId) return;
+
+  const { data, error } = await client
+    .from("college_courses")
+    .select("id, course_name")
+    .eq("university_id", universityId)
+    .eq("is_active", true)
+    .order("course_name");
+
+  if (error) {
+
+    resetCollegeSelect(
+      "collegeCourse",
+      "Could not load courses"
+    );
+
+    $("collegeUploadMessage").textContent =
+      "Course loading error: " + error.message;
+
+    return;
+  }
+
+  fillCollegeSelect(
+    courseSelect,
+    data,
+    "Select Course",
+    "course_name"
+  );
+}
+
+
+// ========================================
+// COLLEGE: LOAD SEMESTERS / YEARS
+// ========================================
+
+async function loadCollegeSemesters(courseId) {
+
+  const semesterSelect = $("collegeSemester");
+
+  resetCollegeSelect(
+    "collegeSemester",
+    "Loading years / semesters..."
+  );
+
+  resetCollegeSelect(
+    "collegeSubject",
+    "Select Semester First"
+  );
+
+  if (!courseId) return;
+
+  const { data, error } = await client
+    .from("college_semesters")
+    .select("id, level_name, level_number, level_type")
+    .eq("course_id", courseId)
+    .eq("is_active", true)
+    .order("level_number");
+
+  if (error) {
+
+    resetCollegeSelect(
+      "collegeSemester",
+      "Could not load semesters"
+    );
+
+    $("collegeUploadMessage").textContent =
+      "Semester loading error: " + error.message;
+
+    return;
+  }
+
+  semesterSelect.innerHTML =
+    '<option value="">Select Year / Semester</option>';
+
+  if (!data || data.length === 0) {
+
+    semesterSelect.innerHTML =
+      '<option value="">No semesters available</option>';
+
+    semesterSelect.disabled = true;
+    return;
+  }
+
+  data.forEach(semester => {
+
+    const option = document.createElement("option");
+
+    option.value = semester.id;
+
+    option.textContent =
+      semester.level_name ||
+      (
+        (semester.level_type || "Level") +
+        " " +
+        semester.level_number
+      );
+
+    semesterSelect.appendChild(option);
+
+  });
+
+  semesterSelect.disabled = false;
+}
+
+
+// ========================================
+// COLLEGE: LOAD SUBJECTS
+// ========================================
+
+async function loadCollegeSubjects(semesterId) {
+
+  const subjectSelect = $("collegeSubject");
+
+  resetCollegeSelect(
+    "collegeSubject",
+    "Loading subjects..."
+  );
+
+  if (!semesterId) return;
+
+  const { data, error } = await client
+    .from("college_subjects")
+    .select("id, subject_name")
+    .eq("semester_id", semesterId)
+    .eq("is_active", true)
+    .order("subject_name");
+
+  if (error) {
+
+    resetCollegeSelect(
+      "collegeSubject",
+      "Could not load subjects"
+    );
+
+    $("collegeUploadMessage").textContent =
+      "Subject loading error: " + error.message;
+
+    return;
+  }
+
+  fillCollegeSelect(
+    subjectSelect,
+    data,
+    "Select Subject",
+    "subject_name"
+  );
+}
+
+
+// ========================================
+// COLLEGE: COMMON DROPDOWN HELPERS
+// ========================================
+
+function resetCollegeSelect(id, message) {
+
+  const select = $(id);
+
+  select.innerHTML = "";
+
+  const option = document.createElement("option");
+
+  option.value = "";
+  option.textContent = message;
+
+  select.appendChild(option);
+
+  select.disabled = true;
+}
+
+
+function fillCollegeSelect(select, rows, placeholder, labelField) {
+
+  select.innerHTML = "";
+
+  const firstOption = document.createElement("option");
+
+  firstOption.value = "";
+  firstOption.textContent = placeholder;
+
+  select.appendChild(firstOption);
+
+  if (!rows || rows.length === 0) {
+
+    firstOption.textContent = "No options available";
+    select.disabled = true;
+
+    return;
+  }
+
+  rows.forEach(row => {
+
+    const option = document.createElement("option");
+
+    option.value = row.id;
+    option.textContent = row[labelField];
+
+    select.appendChild(option);
+
+  });
+
+  select.disabled = false;
+}
+
+
+// ========================================
+// COLLEGE: DROPDOWN EVENTS
+// ========================================
+
+$("collegeUniversity").addEventListener(
+  "change",
+  function() {
+
+    $("collegeUploadMessage").textContent = "";
+
+    loadCollegeCourses(this.value);
+
+  }
+);
+
+
+$("collegeCourse").addEventListener(
+  "change",
+  function() {
+
+    $("collegeUploadMessage").textContent = "";
+
+    loadCollegeSemesters(this.value);
+
+  }
+);
+
+
+$("collegeSemester").addEventListener(
+  "change",
+  function() {
+
+    $("collegeUploadMessage").textContent = "";
+
+    loadCollegeSubjects(this.value);
+
+  }
+);
+
+
+// ========================================
+// COLLEGE: UPLOAD RESOURCE
+// ========================================
+
+async function uploadCollegeResource() {
+
+  const message = $("collegeUploadMessage");
+  const uploadButton = $("collegeUploadButton");
+
+  uploadButton.disabled = true;
+
+  try {
+
+    // Verify logged-in user
+
+    const { data: authData, error: authError } =
+      await client.auth.getUser();
+
+    if (authError || !authData.user) {
+      throw new Error("Please log in again.");
+    }
+
+    const user = authData.user;
+
+
+    // Verify teacher approval again
+
+    const { data: teacher, error: teacherError } =
+      await client
+        .from("teachers")
+        .select("id, status")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (teacherError) {
+      throw teacherError;
+    }
+
+    if (!teacher || teacher.status !== "approved") {
+      throw new Error(
+        "Only approved teachers can submit college resources."
+      );
+    }
+
+
+    // Get form values
+
+    const subjectId = $("collegeSubject").value;
+    const resourceType = $("collegeResourceType").value;
+    const title = $("collegeResourceTitle").value.trim();
+    const description =
+      $("collegeResourceDescription").value.trim();
+
+    const file = $("collegeResourceFile").files[0];
+
+
+    // Validate form
+
+    if (!subjectId) {
+      throw new Error("Please select a subject.");
+    }
+
+    if (!resourceType) {
+      throw new Error("Please select a resource type.");
+    }
+
+    if (!title) {
+      throw new Error("Please enter the resource title.");
+    }
+
+    if (!file) {
+      throw new Error("Please select a PDF file.");
+    }
+
+    if (file.type !== "application/pdf") {
+      throw new Error("Only PDF files are allowed.");
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      throw new Error("PDF size must be 10 MB or less.");
+    }
+
+
+    message.textContent = "Uploading college resource...";
+
+
+    // Create unique file path
+
+    const safeName = file.name.replace(
+      /[^a-zA-Z0-9._-]/g,
+      "_"
+    );
+
+    const filePath =
+      user.id + "/" +
+      crypto.randomUUID() +
+      "-" +
+      safeName;
+
+
+    // Upload PDF to Storage
+
+    const { error: uploadError } = await client.storage
+      .from("college-resources")
+      .upload(filePath, file, {
+        contentType: "application/pdf",
+        upsert: false
+      });
+
+    if (uploadError) {
+      throw uploadError;
+    }
+
+
+    // Insert database record
+
+    const { error: insertError } = await client
+      .from("college_resources")
+      .insert({
+
+        subject_id: subjectId,
+
+        resource_title: title,
+
+        resource_type: resourceType,
+
+        description: description,
+
+        file_path: filePath,
+
+        submitted_by: user.id,
+
+        submitted_as: "teacher",
+
+        status: "pending"
+
+      });
+
+
+    // Clean up uploaded file if database insert fails
+
+    if (insertError) {
+
+      await client.storage
+        .from("college-resources")
+        .remove([filePath]);
+
+      throw insertError;
+    }
+
+
+    // Success
+
+    message.textContent =
+      "College resource submitted successfully! It is now awaiting admin approval.";
+
+
+    // Clear form
+
+    $("collegeSubject").value = "";
+    $("collegeResourceType").value = "";
+    $("collegeResourceTitle").value = "";
+    $("collegeResourceDescription").value = "";
+    $("collegeResourceFile").value = "";
+
+  } catch (error) {
+
+    message.textContent =
+      "Submission failed: " + error.message;
+
+  } finally {
+
+    uploadButton.disabled = false;
+
+  }
+}
+
+
+// ========================================
+// LOGOUT
+// ========================================
 
 async function logoutTeacher() {
 
@@ -692,7 +1338,9 @@ async function logoutTeacher() {
 }
 
 
-/* CHECK EXISTING SESSION */
+// ========================================
+// CHECK EXISTING SESSION
+// ========================================
 
 async function checkSession() {
 
