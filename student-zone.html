@@ -119,7 +119,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 const SUPABASE_URL="https://gxrxeuslzqfjtpgqprpf.supabase.co";
 const SUPABASE_KEY="sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
-const supabase=createClient(SUPABASE_URL,);
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const studentContent=document.getElementById("studentContent");
 const loadingMessage=document.getElementById("loadingMessage");
 let currentUser=null,currentProfile=null,avatarObjectUrl=null;
