@@ -7,494 +7,75 @@
 <title>Student Zone | OneHub</title>
 <meta name="description" content="OneHub Student Zone - Your space to learn, study and grow.">
 <link rel="stylesheet" href="styles.css">
-
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; }
-
-.student-page {
-  min-height: 100vh;
-  padding: 30px 20px;
-  background: #f8fafc;
-  color: #172033;
-}
-
-.student-container { max-width: 1100px; margin: auto; }
-
-.student-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.student-back {
-  color: #4338ca;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.logout-btn {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 0;
-  border-radius: 9px;
-  padding: 10px 17px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.student-hero {
-  padding: 45px 30px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #172554, #4338ca);
-  color: white;
-  margin: 20px 0 25px;
-}
-
-.student-hero h1 {
-  font-size: clamp(30px, 5vw, 48px);
-  margin: 0 0 12px;
-  color: white;
-}
-
-.student-hero p {
-  color: #e0e7ff;
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 8px 0;
-}
-
-.profile-card {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 22px;
-  margin-bottom: 25px;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
-}
-
-.profile-card h2 {
-  margin: 0 0 15px;
-  font-size: 21px;
-  color: #172033;
-}
-
-.avatar-section {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin: 15px 0 22px;
-}
-
-#profileAvatar {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid #e0e7ff;
-  background: #f1f5f9;
-}
-
-.avatar-upload-btn {
-  display: inline-block;
-  padding: 11px 16px;
-  background: #4338ca;
-  color: white;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-#avatarMessage {
-  color: #64748b;
-  font-size: 13px;
-  margin: 9px 0 0;
-}
-
-.profile-details {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 15px;
-}
-
-.profile-item {
-  background: #f8fafc;
-  padding: 14px;
-  border-radius: 10px;
-}
-
-.profile-item span {
-  display: block;
-  color: #64748b;
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-
-.profile-item strong {
-  color: #172033;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
-.edit-btn, .save-btn, .cancel-btn {
-  border: 0;
-  border-radius: 9px;
-  padding: 12px 18px;
-  margin-top: 18px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.edit-btn, .save-btn {
-  background: #4338ca;
-  color: white;
-}
-
-.cancel-btn {
-  background: #e2e8f0;
-  color: #334155;
-  margin-left: 8px;
-}
-
-.edit-form {
-  margin-top: 22px;
-  padding-top: 20px;
-  border-top: 1px solid #e2e8f0;
-}
-
-.edit-form label {
-  display: block;
-  margin: 14px 0 7px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #334155;
-}
-
-.edit-form input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 9px;
-  font-size: 15px;
-  font-family: inherit;
-  background: white;
-  color: #172033;
-}
-
-.edit-form input:focus {
-  outline: 2px solid #a5b4fc;
-  border-color: #6366f1;
-}
-
-#profileMessage,
-#passwordMessage {
-  margin-top: 15px;
-  font-size: 14px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.password-description {
-  color: #64748b;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 15px;
-}
-
-.student-section { margin-top: 35px; }
-
-.student-section h2 {
-  color: #172033;
-  font-size: 24px;
-  margin-bottom: 18px;
-}
-
-.student-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 18px;
-  margin-top: 18px;
-}
-
-.student-card {
-  display: block;
-  background: white;
-  color: #172033;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 22px;
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
-}
-
-.student-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
-}
-
-.student-card:focus-visible {
-  outline: 3px solid #6366f1;
-  outline-offset: 3px;
-}
-
-.student-icon { font-size: 30px; margin-bottom: 12px; }
-
-.student-card h3 {
-  color: #172033;
-  margin: 0 0 8px;
-  font-size: 18px;
-}
-
-.student-card p {
-  color: #64748b;
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.tool-hint {
-  display: block;
-  margin-top: 13px;
-  color: #4338ca;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* LEARNING RESOURCE NAVIGATION */
-
-.resource-panel {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 22px;
-  margin-top: 20px;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
-}
-
-.resource-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  color: #64748b;
-  font-size: 13px;
-  margin-bottom: 20px;
-}
-
-.resource-breadcrumb button {
-  border: 0;
-  padding: 0;
-  background: none;
-  color: #4338ca;
-  font-weight: 600;
-  cursor: pointer;
-  font: inherit;
-}
-
-.resource-heading {
-  margin: 0 0 8px;
-  font-size: 22px;
-  color: #172033;
-}
-
-.resource-description {
-  color: #64748b;
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 0 0 20px;
-}
-
-.resource-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 14px;
-}
-
-.resource-option {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  min-height: 100px;
-  padding: 17px;
-  text-align: left;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 13px;
-  color: #172033;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.resource-option:hover {
-  border-color: #818cf8;
-  background: #eef2ff;
-  transform: translateY(-2px);
-}
-
-.resource-option:focus-visible {
-  outline: 3px solid #6366f1;
-  outline-offset: 3px;
-}
-
-.resource-option:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.resource-option-icon {
-  font-size: 30px;
-  flex-shrink: 0;
-}
-
-.resource-option h3 {
-  margin: 0 0 5px;
-  font-size: 16px;
-}
-
-.resource-option p {
-  margin: 0;
-  color: #64748b;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.resource-back-btn {
-  display: inline-block;
-  border: 0;
-  border-radius: 9px;
-  padding: 10px 15px;
-  background: #e0e7ff;
-  color: #3730a3;
-  font-weight: 600;
-  cursor: pointer;
-  margin-bottom: 18px;
-}
-
-.resource-back-btn:hover {
-  background: #c7d2fe;
-}
-
-/* PAPER AND COLLEGE RESOURCE RESULTS */
-
-.paper-list {
-  display: grid;
-  gap: 14px;
-  margin-top: 20px;
-}
-
-.paper-item {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 18px;
-  background: #f8fafc;
-}
-
-.paper-item h3 {
-  margin: 0 0 9px;
-  color: #172033;
-  font-size: 17px;
-  overflow-wrap: anywhere;
-}
-
-.paper-meta {
-  color: #64748b;
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 0 0 10px;
-}
-
-.paper-description {
-  color: #475569;
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 8px 0;
-  overflow-wrap: anywhere;
-}
-
-.paper-open-btn {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 10px 15px;
-  border: 0;
-  border-radius: 8px;
-  background: #4338ca;
-  color: white;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.paper-open-btn:hover { background: #3730a3; }
-
-.paper-open-btn:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-#paperListMessage {
-  color: #64748b;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-top: 15px;
-}
-
-[hidden] { display: none !important; }
-
-@media (max-width: 600px) {
-  .student-page { padding: 20px 14px; }
-  .student-hero { padding: 32px 22px; }
-  .student-grid { grid-template-columns: 1fr; }
-  .student-section h2 { font-size: 21px; }
-  .cancel-btn { margin-left: 0; }
-  .resource-panel { padding: 16px; }
-  .resource-options { grid-template-columns: 1fr; }
-}
+*{box-sizing:border-box}body{margin:0}
+.student-page{min-height:100vh;padding:30px 20px;background:#f8fafc;color:#172033}
+.student-container{max-width:1100px;margin:auto}
+.student-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.student-back{color:#4338ca;font-weight:600;text-decoration:none}
+.logout-btn{background:#fee2e2;color:#991b1b;border:0;border-radius:9px;padding:10px 17px;font-weight:600;cursor:pointer}
+.student-hero{padding:45px 30px;border-radius:22px;background:linear-gradient(135deg,#172554,#4338ca);color:white;margin:20px 0 25px}
+.student-hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;color:white}
+.student-hero p{color:#e0e7ff;font-size:16px;line-height:1.6;margin:8px 0}
+.profile-card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:22px;margin-bottom:25px;box-shadow:0 3px 12px #0f172a0a}
+.profile-card h2{margin:0 0 15px;font-size:21px;color:#172033}
+.avatar-section{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:15px 0 22px}
+#profileAvatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #e0e7ff;background:#f1f5f9}
+.avatar-upload-btn{display:inline-block;padding:11px 16px;background:#4338ca;color:white;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer}
+#avatarMessage{color:#64748b;font-size:13px;margin:9px 0 0}
+.profile-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.profile-item{background:#f8fafc;padding:14px;border-radius:10px}
+.profile-item span{display:block;color:#64748b;font-size:13px;margin-bottom:6px}
+.profile-item strong{color:#172033;font-size:14px;overflow-wrap:anywhere}
+.edit-btn,.save-btn,.cancel-btn{border:0;border-radius:9px;padding:12px 18px;margin-top:18px;font-size:14px;font-weight:600;cursor:pointer}
+.edit-btn,.save-btn{background:#4338ca;color:white}.cancel-btn{background:#e2e8f0;color:#334155;margin-left:8px}
+.edit-form{margin-top:22px;padding-top:20px;border-top:1px solid #e2e8f0}
+.edit-form label{display:block;margin:14px 0 7px;font-size:14px;font-weight:600;color:#334155}
+.edit-form input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;font-family:inherit;background:white;color:#172033}
+.edit-form input:focus{outline:2px solid #a5b4fc;border-color:#6366f1}
+#profileMessage,#passwordMessage{margin-top:15px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.password-description{color:#64748b;font-size:14px;line-height:1.6;margin-bottom:15px}
+.student-section{margin-top:35px}.student-section h2{color:#172033;font-size:24px;margin-bottom:18px}
+.student-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:18px}
+.student-card{display:block;background:white;color:#172033;border:1px solid #e2e8f0;border-radius:16px;padding:22px;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 3px 12px #0f172a0a}
+.student-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px #0f172a17}
+.student-card:focus-visible{outline:3px solid #6366f1;outline-offset:3px}
+.student-icon{font-size:30px;margin-bottom:12px}.student-card h3{color:#172033;margin:0 0 8px;font-size:18px}
+.student-card p{color:#64748b;font-size:14px;line-height:1.6;margin:0}.tool-hint{display:block;margin-top:13px;color:#4338ca;font-size:13px;font-weight:600}
+.resource-panel{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:22px;margin-top:20px;box-shadow:0 3px 12px #0f172a0a}
+.resource-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#64748b;font-size:13px;margin-bottom:20px}
+.resource-breadcrumb button{border:0;padding:0;background:none;color:#4338ca;font-weight:600;cursor:pointer;font:inherit}
+.resource-heading{margin:0 0 8px;font-size:22px;color:#172033}
+.resource-description{color:#64748b;font-size:14px;line-height:1.6;margin:0 0 20px}
+.resource-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.resource-option{display:flex;align-items:center;gap:14px;width:100%;min-height:100px;padding:17px;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;color:#172033;cursor:pointer;transition:.2s}
+.resource-option:hover{border-color:#818cf8;background:#eef2ff;transform:translateY(-2px)}
+.resource-option:focus-visible{outline:3px solid #6366f1;outline-offset:3px}
+.resource-option:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.resource-option-icon{font-size:30px;flex-shrink:0}.resource-option h3{margin:0 0 5px;font-size:16px}
+.resource-option p{margin:0;color:#64748b;font-size:13px;line-height:1.5}
+.resource-back-btn{display:inline-block;border:0;border-radius:9px;padding:10px 15px;background:#e0e7ff;color:#3730a3;font-weight:600;cursor:pointer;margin-bottom:18px}
+.resource-back-btn:hover{background:#c7d2fe}
+.paper-list{display:grid;gap:14px;margin-top:20px}
+.paper-item{border:1px solid #e2e8f0;border-radius:12px;padding:18px;background:#f8fafc}
+.paper-item h3{margin:0 0 9px;color:#172033;font-size:17px;overflow-wrap:anywhere}
+.paper-meta{color:#64748b;font-size:13px;line-height:1.8;margin:0 0 10px}
+.paper-description{color:#475569;font-size:14px;line-height:1.6;margin:8px 0;overflow-wrap:anywhere}
+.paper-open-btn{display:inline-block;margin-top:10px;padding:10px 15px;border:0;border-radius:8px;background:#4338ca;color:white;text-decoration:none;font-size:13px;font-weight:600;cursor:pointer}
+.paper-open-btn:hover{background:#3730a3}.paper-open-btn:disabled{opacity:.6;cursor:wait}
+#paperListMessage{color:#64748b;font-size:14px;line-height:1.6;margin-top:15px}
+[hidden]{display:none!important}
+@media(max-width:600px){.student-page{padding:20px 14px}.student-hero{padding:32px 22px}.student-grid{grid-template-columns:1fr}.student-section h2{font-size:21px}.cancel-btn{margin-left:0}.resource-panel{padding:16px}.resource-options{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
 <main class="student-page" id="studentContent" hidden>
 <div class="student-container">
-
-<div class="student-top">
-<a class="student-back" href="/onehub/index.html">← Back to OneHub</a>
-<button class="logout-btn" id="logoutBtn">Logout</button>
-</div>
-
-<section class="student-hero">
-<h1 id="welcomeTitle">Welcome to Student Zone 🎓</h1>
-<p id="welcomeMessage">Your digital space to learn, practise, organise and grow.</p>
-<p>Everything students need, all in one place.</p>
-</section>
-
+<div class="student-top"><a class="student-back" href="/onehub/index.html">← Back to OneHub</a><button class="logout-btn" id="logoutBtn">Logout</button></div>
+<section class="student-hero"><h1 id="welcomeTitle">Welcome to Student Zone 🎓</h1><p id="welcomeMessage">Your digital space to learn, practise, organise and grow.</p><p>Everything students need, all in one place.</p></section>
 <section class="profile-card">
 <h2>👤 My Student Profile</h2>
-
-<div class="avatar-section">
-<img id="profileAvatar"
-src="https://placehold.co/120x120?text=Student"
-alt="Student profile photo">
-
-<div>
-<label for="avatarInput" class="avatar-upload-btn">
-📷 Choose Profile Photo
-</label>
-<input type="file" id="avatarInput"
-accept="image/png,image/jpeg,image/webp" hidden>
-<p id="avatarMessage">Choose a photo for your profile.</p>
-</div>
-</div>
-
+<div class="avatar-section"><img id="profileAvatar" src="https://placehold.co/120x120?text=Student" alt="Student profile photo"><div><label for="avatarInput" class="avatar-upload-btn">📷 Choose Profile Photo</label><input type="file" id="avatarInput" accept="image/png,image/jpeg,image/webp" hidden><p id="avatarMessage">Choose a photo for your profile.</p></div></div>
 <div class="profile-details">
 <div class="profile-item"><span>Student Name</span><strong id="profileName">Loading...</strong></div>
 <div class="profile-item"><span>Email Address</span><strong id="profileEmail">Loading...</strong></div>
@@ -502,1697 +83,274 @@ accept="image/png,image/jpeg,image/webp" hidden>
 <div class="profile-item"><span>Mobile Number</span><strong id="profileMobile">Not added</strong></div>
 <div class="profile-item"><span>Date of Birth</span><strong id="profileDob">Not added</strong></div>
 </div>
-
 <button type="button" class="edit-btn" id="editProfileBtn">✏️ Edit Profile</button>
-
-<form class="edit-form" id="editProfileForm" hidden>
-<h3>Edit Your Details</h3>
-
-<label for="editName">Student Name</label>
-<input id="editName" type="text" maxlength="100" required>
-
-<label for="editSchool">School / Institution Name</label>
-<input id="editSchool" type="text" maxlength="150" required>
-
-<label for="editMobile">Parent/Guardian Mobile Number</label>
-<input id="editMobile" type="tel" inputmode="numeric"
-pattern="[0-9]{10}" maxlength="10" required>
-
-<label for="editDob">Date of Birth</label>
-<input id="editDob" type="date" required>
-
-<button type="submit" class="save-btn" id="saveProfileBtn">Save Changes</button>
-<button type="button" class="cancel-btn" id="cancelEditBtn">Cancel</button>
-</form>
-
+<form class="edit-form" id="editProfileForm" hidden><h3>Edit Your Details</h3>
+<label for="editName">Student Name</label><input id="editName" type="text" maxlength="100" required>
+<label for="editSchool">School / Institution Name</label><input id="editSchool" type="text" maxlength="150" required>
+<label for="editMobile">Parent/Guardian Mobile Number</label><input id="editMobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+<label for="editDob">Date of Birth</label><input id="editDob" type="date" required>
+<button type="submit" class="save-btn" id="saveProfileBtn">Save Changes</button><button type="button" class="cancel-btn" id="cancelEditBtn">Cancel</button></form>
 <p id="profileMessage" role="status" aria-live="polite"></p>
 </section>
-
-<section class="profile-card">
-<h2>🔐 Change Password</h2>
-<p class="password-description">
-Choose a new password for your OneHub account.
-Use at least 8 characters.
-</p>
-
-<form class="edit-form" id="passwordForm">
-<label for="newPassword">New Password</label>
-<input id="newPassword" type="password" minlength="8"
-autocomplete="new-password" required>
-
-<label for="confirmPassword">Confirm New Password</label>
-<input id="confirmPassword" type="password" minlength="8"
-autocomplete="new-password" required>
-
-<button type="submit" class="save-btn" id="changePasswordBtn">
-Update Password
-</button>
-</form>
-
-<p id="passwordMessage" role="status" aria-live="polite"></p>
-</section>
-
-<!-- LEARNING RESOURCES -->
-
-<section class="student-section">
-<h2>📚 Learning Resources</h2>
-<p class="password-description">
-Choose your learning category to explore study materials and papers.
-</p>
-
+<section class="profile-card"><h2>🔐 Change Password</h2><p class="password-description">Choose a new password for your OneHub account. Use at least 8 characters.</p>
+<form class="edit-form" id="passwordForm"><label for="newPassword">New Password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required><label for="confirmPassword">Confirm New Password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required><button type="submit" class="save-btn" id="changePasswordBtn">Update Password</button></form><p id="passwordMessage" role="status" aria-live="polite"></p></section>
+<section class="student-section"><h2>📚 Learning Resources</h2><p class="password-description">Choose your learning category to explore study materials and papers.</p>
 <div class="student-grid">
-
-<button type="button" class="student-card resource-option"
-id="schoolStudentsBtn">
-<span class="resource-option-icon">🏫</span>
-<span>
-<h3>School Students</h3>
-<p>Learning resources for Classes 1 to 10.</p>
-<span class="tool-hint">Explore Classes →</span>
-</span>
-</button>
-
-<button type="button" class="student-card resource-option"
-id="higherSecondaryBtn">
-<span class="resource-option-icon">📖</span>
-<span>
-<h3>Higher Secondary</h3>
-<p>Arts, Science and Commerce resources for Classes 11 and 12.</p>
-<span class="tool-hint">Explore Classes →</span>
-</span>
-</button>
-
-<button type="button" class="student-card resource-option"
-id="collegeStudentsBtn">
-<span class="resource-option-icon">🎓</span>
-<span>
-<h3>College Students</h3>
-<p>Explore universities, courses, semesters and study materials.</p>
-<span class="tool-hint">Explore Colleges →</span>
-</span>
-</button>
-
-<div class="student-card">
-<div class="student-icon">💼</div>
-<h3>Professional Courses</h3>
-<p>Explore professional learning opportunities.</p>
-<span class="tool-hint">Coming Soon</span>
+<button type="button" class="student-card resource-option" id="schoolStudentsBtn"><span class="resource-option-icon">🏫</span><span><h3>School Students</h3><p>Learning resources for Classes 1 to 10.</p><span class="tool-hint">Explore Classes →</span></span></button>
+<button type="button" class="student-card resource-option" id="higherSecondaryBtn"><span class="resource-option-icon">📖</span><span><h3>Higher Secondary</h3><p>Arts, Science and Commerce resources for Classes 11 and 12.</p><span class="tool-hint">Explore Classes →</span></span></button>
+<button type="button" class="student-card resource-option" id="collegeStudentsBtn"><span class="resource-option-icon">🎓</span><span><h3>College Students</h3><p>Explore universities, courses, semesters and study materials.</p><span class="tool-hint">Explore Colleges →</span></span></button>
+<div class="student-card"><div class="student-icon">💼</div><h3>Professional Courses</h3><p>Explore professional learning opportunities.</p><span class="tool-hint">Coming Soon</span></div>
 </div>
-
-</div>
-
-<div class="resource-panel" id="resourcePanel" hidden>
-
-<div class="resource-breadcrumb" id="resourceBreadcrumb"></div>
-
-<button type="button" class="resource-back-btn"
-id="resourceBackBtn" hidden>← Back</button>
-
-<h3 class="resource-heading" id="resourceHeading"></h3>
-<p class="resource-description" id="resourceDescription"></p>
-
-<div class="resource-options" id="resourceOptions"></div>
-
-<div id="paperResults" hidden>
-<p id="paperListMessage" role="status" aria-live="polite">
-Loading approved papers...
-</p>
-<div id="studentPaperList" class="paper-list"></div>
-</div>
-
-</div>
+<div class="resource-panel" id="resourcePanel" hidden><div class="resource-breadcrumb" id="resourceBreadcrumb"></div><button type="button" class="resource-back-btn" id="resourceBackBtn" hidden>← Back</button><h3 class="resource-heading" id="resourceHeading"></h3><p class="resource-description" id="resourceDescription"></p><div class="resource-options" id="resourceOptions"></div><div id="paperResults" hidden><p id="paperListMessage" role="status" aria-live="polite">Loading approved papers...</p><div id="studentPaperList" class="paper-list"></div></div></div>
 </section>
-
-<!-- STUDY TOOLS -->
-
-<section class="student-section">
-<h2>🛠️ Study Tools</h2>
-
-<div class="student-grid">
-
-<a class="student-card" href="/onehub/calculator.html">
-<div class="student-icon">🧮</div>
-<h3>Calculator</h3>
-<p>Useful calculations for everyday study.</p>
-<span class="tool-hint">Open Calculator →</span>
-</a>
-
-<a class="student-card" href="/onehub/notes.html">
-<div class="student-icon">📝</div>
-<h3>Notes Maker</h3>
-<p>Create and organise study notes.</p>
-<span class="tool-hint">Open Notes Maker →</span>
-</a>
-
-<a class="student-card" href="/onehub/planner.html">
-<div class="student-icon">📅</div>
-<h3>Study Planner</h3>
-<p>Organise your study schedule.</p>
-<span class="tool-hint">Open Study Planner →</span>
-</a>
-
-<a class="student-card" href="/onehub/timer.html">
-<div class="student-icon">⏱️</div>
-<h3>Study Timer</h3>
-<p>Manage your study sessions.</p>
-<span class="tool-hint">Open Study Timer →</span>
-</a>
-
-<a class="student-card" href="/onehub/pdf-tools.html">
-<div class="student-icon">📄</div>
-<h3>PDF Tools</h3>
-<p>Useful tools for PDF documents.</p>
-<span class="tool-hint">Open PDF Tools →</span>
-</a>
-
-<a class="student-card" href="/onehub/dictionary.html">
-<div class="student-icon">📚</div>
-<h3>Dictionary</h3>
-<p>Learn new words and meanings.</p>
-<span class="tool-hint">Open Dictionary →</span>
-</a>
-
-<a class="student-card" href="/onehub/quiz.html">
-<div class="student-icon">❓</div>
-<h3>Quiz & MCQs</h3>
-<p>Practise questions and test your knowledge.</p>
-<span class="tool-hint">Start Quiz →</span>
-</a>
-
-<a class="student-card" href="/onehub/grade-calculator.html">
-<div class="student-icon">📊</div>
-<h3>Grade Calculator</h3>
-<p>Calculate marks and grades.</p>
-<span class="tool-hint">Open Grade Calculator →</span>
-</a>
-
-</div>
-</section>
-
-</div>
-</main>
-
-<p id="loadingMessage" style="text-align:center;padding:50px;">
-Checking student login...
-</p>
-
+<section class="student-section"><h2>🛠️ Study Tools</h2><div class="student-grid">
+<a class="student-card" href="/onehub/calculator.html"><div class="student-icon">🧮</div><h3>Calculator</h3><p>Useful calculations for everyday study.</p><span class="tool-hint">Open Calculator →</span></a>
+<a class="student-card" href="/onehub/notes.html"><div class="student-icon">📝</div><h3>Notes Maker</h3><p>Create and organise study notes.</p><span class="tool-hint">Open Notes Maker →</span></a>
+<a class="student-card" href="/onehub/planner.html"><div class="student-icon">📅</div><h3>Study Planner</h3><p>Organise your study schedule.</p><span class="tool-hint">Open Study Planner →</span></a>
+<a class="student-card" href="/onehub/timer.html"><div class="student-icon">⏱️</div><h3>Study Timer</h3><p>Manage your study sessions.</p><span class="tool-hint">Open Study Timer →</span></a>
+<a class="student-card" href="/onehub/pdf-tools.html"><div class="student-icon">📄</div><h3>PDF Tools</h3><p>Useful tools for PDF documents.</p><span class="tool-hint">Open PDF Tools →</span></a>
+<a class="student-card" href="/onehub/dictionary.html"><div class="student-icon">📚</div><h3>Dictionary</h3><p>Learn new words and meanings.</p><span class="tool-hint">Open Dictionary →</span></a>
+<a class="student-card" href="/onehub/quiz.html"><div class="student-icon">❓</div><h3>Quiz & MCQs</h3><p>Practise questions and test your knowledge.</p><span class="tool-hint">Start Quiz →</span></a>
+<a class="student-card" href="/onehub/grade-calculator.html"><div class="student-icon">📊</div><h3>Grade Calculator</h3><p>Calculate marks and grades.</p><span class="tool-hint">Open Grade Calculator →</span></a>
+</div></section>
+</div></main>
+<p id="loadingMessage" style="text-align:center;padding:50px;">Checking student login...</p>
 <script type="module">
-
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const studentContent = document.getElementById("studentContent");
-const loadingMessage = document.getElementById("loadingMessage");
-
-let currentUser = null;
-let currentProfile = null;
-let avatarObjectUrl = null;
-
-/* MESSAGES */
-
-function showProfileMessage(message, isError = false) {
-  const element = document.getElementById("profileMessage");
-  element.textContent = message;
-  element.style.color = isError ? "#b91c1c" : "#166534";
+const SUPABASE_URL="https://gxrxeuslzqfjtpgqprpf.supabase.co";
+const SUPABASE_KEY="sb_publishable_dQnh7KsjTBM98jtnDynEsw_WDEIw5xs";
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const studentContent=document.getElementById("studentContent");
+const loadingMessage=document.getElementById("loadingMessage");
+let currentUser=null,currentProfile=null,avatarObjectUrl=null;
+function showProfileMessage(message,isError=false){const e=document.getElementById("profileMessage");e.textContent=message;e.style.color=isError?"#b91c1c":"#166534"}
+function showAvatarMessage(message,isError=false){const e=document.getElementById("avatarMessage");e.textContent=message;e.style.color=isError?"#b91c1c":"#64748b"}
+function showPasswordMessage(message,isError=false){const e=document.getElementById("passwordMessage");e.textContent=message;e.style.color=isError?"#b91c1c":"#166534"}
+function validDob(dob){return Boolean(dob&&dob<new Date().toISOString().slice(0,10))}
+function displayProfile(profile){
+document.getElementById("welcomeTitle").textContent=`Welcome back, ${profile.student_name||"Student"}! 🎓`;
+document.getElementById("welcomeMessage").textContent="Great to see you! Ready to learn something new today?";
+document.getElementById("profileName").textContent=profile.student_name||"Not added";
+document.getElementById("profileEmail").textContent=currentUser.email||"Not available";
+document.getElementById("profileSchool").textContent=profile.school_name||"Not added";
+document.getElementById("profileMobile").textContent=profile.mobile_number||"Not added";
+document.getElementById("profileDob").textContent=profile.date_of_birth||"Not added";
 }
-
-function showAvatarMessage(message, isError = false) {
-  const element = document.getElementById("avatarMessage");
-  element.textContent = message;
-  element.style.color = isError ? "#b91c1c" : "#64748b";
+function openEditForm(){document.getElementById("editName").value=currentProfile.student_name||"";document.getElementById("editSchool").value=currentProfile.school_name||"";document.getElementById("editMobile").value=currentProfile.mobile_number||"";document.getElementById("editDob").value=currentProfile.date_of_birth||"";document.getElementById("editProfileForm").hidden=false;document.getElementById("editProfileBtn").hidden=true;showProfileMessage("")}
+function closeEditForm(){document.getElementById("editProfileForm").hidden=true;document.getElementById("editProfileBtn").hidden=false;showProfileMessage("")}
+async function loadAvatar(){const path=`${currentUser.id}/avatar`;const{data,error}=await supabase.storage.from("student-avatars").createSignedUrl(path,3600);if(error){console.log("No existing profile photo or unable to load:",error.message);return}document.getElementById("profileAvatar").src=data.signedUrl}
+async function uploadAvatar(file){
+if(!file)return;const allowed=["image/jpeg","image/png","image/webp"];
+if(!allowed.includes(file.type)){showAvatarMessage("Please select a JPG, PNG or WebP image.",true);return}
+if(file.size>2*1024*1024){showAvatarMessage("Image must be smaller than 2 MB.",true);return}
+const input=document.getElementById("avatarInput"),label=document.querySelector(".avatar-upload-btn");label.style.opacity=".6";label.style.pointerEvents="none";showAvatarMessage("Uploading photo...");
+try{const path=`${currentUser.id}/avatar`;const{error}=await supabase.storage.from("student-avatars").upload(path,file,{upsert:true,contentType:file.type,cacheControl:"3600"});if(error)throw error;await loadAvatar();showAvatarMessage("Profile photo uploaded successfully!")}
+catch(error){console.error(error);showAvatarMessage(error.message||"Photo upload failed.",true)}
+finally{label.style.opacity="1";label.style.pointerEvents="auto";input.value=""}
 }
-
-function showPasswordMessage(message, isError = false) {
-  const element = document.getElementById("passwordMessage");
-  element.textContent = message;
-  element.style.color = isError ? "#b91c1c" : "#166534";
-}
-
-function validDob(dob) {
-  return Boolean(dob && dob < new Date().toISOString().slice(0, 10));
-}
-
-/* PROFILE */
-
-function displayProfile(profile) {
-
-  document.getElementById("welcomeTitle").textContent =
-    `Welcome back, ${profile.student_name}! 🎓`;
-
-  document.getElementById("welcomeMessage").textContent =
-    "Great to see you! Ready to learn something new today?";
-
-  document.getElementById("profileName").textContent =
-    profile.student_name || "Not added";
-
-  document.getElementById("profileEmail").textContent =
-    currentUser.email || "Not available";
-
-  document.getElementById("profileSchool").textContent =
-    profile.school_name || "Not added";
-
-  document.getElementById("profileMobile").textContent =
-    profile.mobile_number || "Not added";
-
-  document.getElementById("profileDob").textContent =
-    profile.date_of_birth || "Not added";
-}
-
-function openEditForm() {
-
-  document.getElementById("editName").value =
-    currentProfile.student_name || "";
-
-  document.getElementById("editSchool").value =
-    currentProfile.school_name || "";
-
-  document.getElementById("editMobile").value =
-    currentProfile.mobile_number || "";
-
-  document.getElementById("editDob").value =
-    currentProfile.date_of_birth || "";
-
-  document.getElementById("editProfileForm").hidden = false;
-  document.getElementById("editProfileBtn").hidden = true;
-
-  showProfileMessage("");
-}
-
-function closeEditForm() {
-  document.getElementById("editProfileForm").hidden = true;
-  document.getElementById("editProfileBtn").hidden = false;
-  showProfileMessage("");
-}
-
-/* PROFILE PHOTO */
-
-async function loadAvatar() {
-
-  const filePath = `${currentUser.id}/avatar`;
-
-  const { data, error } = await supabase.storage
-    .from("student-avatars")
-    .createSignedUrl(filePath, 3600);
-
-  if (error) {
-    console.log("No existing profile photo or unable to load:", error.message);
-    return;
-  }
-
-  document.getElementById("profileAvatar").src = data.signedUrl;
-}
-
-async function uploadAvatar(file) {
-
-  if (!file) return;
-
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp"
-  ];
-
-  if (!allowedTypes.includes(file.type)) {
-    showAvatarMessage("Please select a JPG, PNG or WebP image.", true);
-    return;
-  }
-
-  if (file.size > 2 * 1024 * 1024) {
-    showAvatarMessage("Image must be smaller than 2 MB.", true);
-    return;
-  }
-
-  const avatarInput = document.getElementById("avatarInput");
-  const avatarButton = document.querySelector(".avatar-upload-btn");
-
-  avatarButton.style.opacity = "0.6";
-  avatarButton.style.pointerEvents = "none";
-
-  showAvatarMessage("Uploading photo...");
-
-  try {
-
-    const filePath = `${currentUser.id}/avatar`;
-
-    const { error } = await supabase.storage
-      .from("student-avatars")
-      .upload(filePath, file, {
-        upsert: true,
-        contentType: file.type,
-        cacheControl: "3600"
-      });
-
-    if (error) throw error;
-
-    await loadAvatar();
-
-    showAvatarMessage("Profile photo uploaded successfully!");
-
-  } catch (error) {
-
-    console.error(error);
-    showAvatarMessage(error.message || "Photo upload failed.", true);
-
-  } finally {
-
-    avatarButton.style.opacity = "1";
-    avatarButton.style.pointerEvents = "auto";
-    avatarInput.value = "";
-
-  }
-}
-
 /* RESOURCE NAVIGATION */
-
-const resourcePanel = document.getElementById("resourcePanel");
-const resourceHeading = document.getElementById("resourceHeading");
-const resourceDescription = document.getElementById("resourceDescription");
-const resourceOptions = document.getElementById("resourceOptions");
-const resourceBreadcrumb = document.getElementById("resourceBreadcrumb");
-const resourceBackBtn = document.getElementById("resourceBackBtn");
-const paperResults = document.getElementById("paperResults");
-const paperListMessage = document.getElementById("paperListMessage");
-const studentPaperList = document.getElementById("studentPaperList");
-
-const paperTypes = [
-  {
-    value: "question_paper",
-    title: "Question Papers",
-    description: "Previous and practice question papers.",
-    icon: "📄"
-  },
-  {
-    value: "mock_test",
-    title: "Mock Papers / Mock Tests",
-    description: "Test your preparation with mock papers.",
-    icon: "📝"
-  },
-  {
-    value: "revision_paper",
-    title: "Revision Papers",
-    description: "Revise important topics and concepts.",
-    icon: "📚"
-  }
-];
-
-const collegeResourceTypes = [
-  { value: "notes", title: "Notes", icon: "📝", description: "Study notes and learning material." },
-  { value: "book", title: "Books", icon: "📚", description: "Books and reading resources." },
-  { value: "question_paper", title: "Question Papers", icon: "📄", description: "Previous year and practice papers." },
-  { value: "mock_test", title: "Mock Tests", icon: "🧠", description: "Practice tests and assessments." },
-  { value: "syllabus", title: "Syllabus", icon: "📋", description: "Course and subject syllabus." },
-  { value: "important_questions", title: "Important Questions", icon: "⭐", description: "Important questions for preparation." },
-  { value: "other", title: "Other Resources", icon: "📂", description: "Additional learning resources." }
-];
-
-let navigation = {
-  category: "",
-  className: "",
-  paperType: ""
-};
-
-let resourceMode = "school";
-
-let collegeData = {
-  universities: [],
-  courses: [],
-  semesters: [],
-  subjects: []
-};
-
-let collegeSelection = {
-  university: null,
-  course: null,
-  semester: null,
-  subject: null,
-  resourceType: null
-};
-
-function showResourcePanel() {
-  resourcePanel.hidden = false;
-  resourcePanel.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+const resourcePanel=document.getElementById("resourcePanel"),resourceHeading=document.getElementById("resourceHeading"),resourceDescription=document.getElementById("resourceDescription"),resourceOptions=document.getElementById("resourceOptions"),resourceBreadcrumb=document.getElementById("resourceBreadcrumb"),resourceBackBtn=document.getElementById("resourceBackBtn"),paperResults=document.getElementById("paperResults"),paperListMessage=document.getElementById("paperListMessage"),studentPaperList=document.getElementById("studentPaperList");
+const paperTypes=[
+{value:"question_paper",title:"Question Papers",description:"Previous and practice question papers.",icon:"📄"},
+{value:"mock_test",title:"Mock Papers / Mock Tests",description:"Test your preparation with mock papers.",icon:"📝"},
+{value:"revision_paper",title:"Revision Papers",description:"Revise important topics and concepts.",icon:"📚"}];
+const collegeResourceTypes=[
+{value:"notes",title:"Notes",icon:"📝",description:"Study notes and learning material."},
+{value:"book",title:"Books",icon:"📚",description:"Books and reading resources."},
+{value:"question_paper",title:"Question Papers",icon:"📄",description:"Previous year and practice papers."},
+{value:"mock_test",title:"Mock Tests",icon:"🧠",description:"Practice tests and assessments."},
+{value:"syllabus",title:"Syllabus",icon:"📋",description:"Course and subject syllabus."},
+{value:"important_questions",title:"Important Questions",icon:"⭐",description:"Important questions for preparation."},
+{value:"other",title:"Other Resources",icon:"📂",description:"Additional learning resources."}];
+let navigation={category:"",className:"",paperType:""},resourceMode="school";
+let collegeData={universities:[],courses:[],semesters:[],subjects:[]};
+let collegeSelection={university:null,course:null,semester:null,subject:null,resourceType:null};
+function showResourcePanel(){resourcePanel.hidden=false;resourcePanel.scrollIntoView({behavior:"smooth",block:"start"})}
+function createResourceOption(icon,title,description,callback){
+const b=document.createElement("button");b.type="button";b.className="resource-option";
+const i=document.createElement("span");i.className="resource-option-icon";i.textContent=icon;
+const c=document.createElement("span"),h=document.createElement("h3"),p=document.createElement("p");h.textContent=title;p.textContent=description;c.append(h,p);b.append(i,c);b.addEventListener("click",callback);return b}
+function setResourceView(title,description,backAction){resourceHeading.textContent=title;resourceDescription.textContent=description;resourceOptions.replaceChildren();paperResults.hidden=true;resourceBackBtn.hidden=!backAction;resourceBackBtn.onclick=backAction||null}
+function updateBreadcrumb(){
+resourceBreadcrumb.replaceChildren();const home=document.createElement("button");home.type="button";home.textContent="Learning Resources";home.addEventListener("click",resetResourceNavigation);resourceBreadcrumb.append(home);
+if(!navigation.category)return;resourceBreadcrumb.append(document.createTextNode(" / "));
+const cat=document.createElement("button");cat.type="button";cat.textContent=navigation.category;cat.addEventListener("click",()=>resourceMode==="college"?showUniversities():showClassOptions());resourceBreadcrumb.append(cat);
+if(resourceMode==="school"){
+if(navigation.className){resourceBreadcrumb.append(document.createTextNode(" / "));const s=document.createElement("span");s.textContent=navigation.className;resourceBreadcrumb.append(s)}
+if(navigation.paperType){resourceBreadcrumb.append(document.createTextNode(" / "));const s=document.createElement("span");s.textContent=paperTypes.find(t=>t.value===navigation.paperType)?.title||"Papers";resourceBreadcrumb.append(s)}return}
+const parts=[collegeSelection.university?.name,collegeSelection.course?.course_name,collegeSelection.semester?.level_name|| (collegeSelection.semester?semesterDisplayName(collegeSelection.semester):null),collegeSelection.subject?.subject_name,collegeResourceTypes.find(t=>t.value===collegeSelection.resourceType)?.title];
+parts.forEach(part=>{if(!part)return;resourceBreadcrumb.append(document.createTextNode(" / "));const s=document.createElement("span");s.textContent=part;resourceBreadcrumb.append(s)})
 }
-
-function createResourceOption(icon, title, description, callback) {
-
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "resource-option";
-
-  const iconElement = document.createElement("span");
-  iconElement.className = "resource-option-icon";
-  iconElement.textContent = icon;
-
-  const content = document.createElement("span");
-
-  const heading = document.createElement("h3");
-  heading.textContent = title;
-
-  const paragraph = document.createElement("p");
-  paragraph.textContent = description;
-
-  content.appendChild(heading);
-  content.appendChild(paragraph);
-
-  button.appendChild(iconElement);
-  button.appendChild(content);
-
-  button.addEventListener("click", callback);
-
-  return button;
-}
-
-function setResourceView(title, description, backAction) {
-
-  resourceHeading.textContent = title;
-  resourceDescription.textContent = description;
-
-  resourceOptions.replaceChildren();
-  paperResults.hidden = true;
-
-  resourceBackBtn.hidden = !backAction;
-  resourceBackBtn.onclick = backAction || null;
-
-}
-
-function updateBreadcrumb() {
-
-  resourceBreadcrumb.replaceChildren();
-
-  const homeButton = document.createElement("button");
-  homeButton.type = "button";
-  homeButton.textContent = "Learning Resources";
-  homeButton.addEventListener("click", resetResourceNavigation);
-
-  resourceBreadcrumb.appendChild(homeButton);
-
-  if (!navigation.category) return;
-
-  resourceBreadcrumb.appendChild(document.createTextNode(" / "));
-
-  const categoryButton = document.createElement("button");
-  categoryButton.type = "button";
-  categoryButton.textContent = navigation.category;
-
-  categoryButton.addEventListener("click", () => {
-
-    if (resourceMode === "college") {
-      showUniversities();
-    } else {
-      showClassOptions();
-    }
-
-  });
-
-  resourceBreadcrumb.appendChild(categoryButton);
-
-  if (resourceMode === "school") {
-
-    if (navigation.className) {
-      resourceBreadcrumb.appendChild(document.createTextNode(" / "));
-      const classText = document.createElement("span");
-      classText.textContent = navigation.className;
-      resourceBreadcrumb.appendChild(classText);
-    }
-
-    if (navigation.paperType) {
-      resourceBreadcrumb.appendChild(document.createTextNode(" / "));
-      const typeText = document.createElement("span");
-      typeText.textContent = paperTypes.find(
-        type => type.value === navigation.paperType
-      )?.title || "Papers";
-      resourceBreadcrumb.appendChild(typeText);
-    }
-
-    return;
-  }
-
-  const collegeParts = [
-    collegeSelection.university?.name,
-    collegeSelection.course?.course_name,
-    collegeSelection.semester?.level_name,
-    collegeSelection.subject?.subject_name,
-    collegeResourceTypes.find(
-      type => type.value === collegeSelection.resourceType
-    )?.title
-  ];
-
-  collegeParts.forEach(part => {
-    if (!part) return;
-    resourceBreadcrumb.appendChild(document.createTextNode(" / "));
-    const span = document.createElement("span");
-    span.textContent = part;
-    resourceBreadcrumb.appendChild(span);
-  });
-
-}
-
-function resetCollegeSelection() {
-
-  collegeSelection = {
-    university: null,
-    course: null,
-    semester: null,
-    subject: null,
-    resourceType: null
-  };
-
-}
-
-function resetResourceNavigation() {
-
-  navigation = {
-    category: "",
-    className: "",
-    paperType: ""
-  };
-
-  resourceMode = "school";
-  resetCollegeSelection();
-
-  resourcePanel.hidden = true;
-  resourceOptions.replaceChildren();
-  paperResults.hidden = true;
-
-}
-
-/* SCHOOL AND HIGHER SECONDARY */
-
-function showCategoryOptions(category) {
-
-  resourceMode = "school";
-
-  navigation.category = category;
-  navigation.className = "";
-  navigation.paperType = "";
-
-  resetCollegeSelection();
-
-  paperResults.hidden = true;
-  resourceOptions.replaceChildren();
-
-  resourceHeading.textContent = category;
-  resourceDescription.textContent =
-    "Select your class to explore available study papers.";
-
-  resourceBackBtn.hidden = false;
-  resourceBackBtn.onclick = resetResourceNavigation;
-
-  updateBreadcrumb();
-
-  let classes = [];
-
-  if (category === "School Students") {
-    classes = Array.from(
-      { length: 10 },
-      (_, index) => `Class ${index + 1}`
-    );
-  }
-
-  if (category === "Higher Secondary") {
-    classes = ["Class 11", "Class 12"];
-  }
-
-  classes.forEach(className => {
-
-    const option = createResourceOption(
-      "📘",
-      className,
-      "Open learning papers for " + className + ".",
-      () => showPaperTypes(className)
-    );
-
-    resourceOptions.appendChild(option);
-
-  });
-
-  showResourcePanel();
-}
-
-function showClassOptions() {
-  showCategoryOptions(navigation.category);
-}
-
-function showPaperTypes(className) {
-
-  navigation.className = className;
-  navigation.paperType = "";
-
-  paperResults.hidden = true;
-  resourceOptions.replaceChildren();
-
-  resourceHeading.textContent = className;
-  resourceDescription.textContent =
-    "Choose the type of paper you want to explore.";
-
-  resourceBackBtn.hidden = false;
-  resourceBackBtn.onclick = showClassOptions;
-
-  updateBreadcrumb();
-
-  paperTypes.forEach(type => {
-
-    const option = createResourceOption(
-      type.icon,
-      type.title,
-      type.description,
-      () => showPapers(type.value)
-    );
-
-    resourceOptions.appendChild(option);
-
-  });
-
-  showResourcePanel();
-}
-
-function paperTypeLabel(type) {
-
-  const labels = {
-    question_paper: "Question Paper",
-    mock_test: "Mock Test",
-    revision_paper: "Revision Paper"
-  };
-
-  return labels[type] || "Study Paper";
-}
-
-function formatPaperDate(dateValue) {
-
-  if (!dateValue) return "Date not available";
-
-  const date = new Date(dateValue);
-
-  if (Number.isNaN(date.getTime())) {
-    return "Date not available";
-  }
-
-  return date.toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric"
-  });
-}
-
-function showPapers(typeValue) {
-
-  navigation.paperType = typeValue;
-
-  resourceOptions.replaceChildren();
-  paperResults.hidden = false;
-
-  resourceHeading.textContent =
-    paperTypeLabel(typeValue) + " – " + navigation.className;
-
-  resourceDescription.textContent =
-    "Only approved papers uploaded by approved teachers are shown here.";
-
-  resourceBackBtn.hidden = false;
-  resourceBackBtn.onclick = () => showPaperTypes(navigation.className);
-
-  updateBreadcrumb();
-
-  loadSelectedPapers(
-    navigation.className,
-    navigation.paperType
-  );
-
-  showResourcePanel();
-}
-
-function renderSelectedPapers(papers) {
-
-  studentPaperList.replaceChildren();
-
-  if (!papers || papers.length === 0) {
-    paperListMessage.textContent =
-      "No approved papers are available in this section yet. Please check again later.";
-    return;
-  }
-
-  paperListMessage.textContent =
-    `${papers.length} approved paper(s) found.`;
-
-  papers.forEach(paper => {
-
-    const card = document.createElement("article");
-    card.className = "paper-item";
-
-    const title = document.createElement("h3");
-    title.textContent = "📄 " + (paper.title || "Untitled Paper");
-
-    const meta = document.createElement("p");
-    meta.className = "paper-meta";
-    meta.textContent =
-      `${paper.class_name || "Class not specified"} · ` +
-      `${paper.subject || "Subject not specified"} · ` +
-      `${formatPaperDate(paper.created_at)}`;
-
-    card.appendChild(title);
-    card.appendChild(meta);
-
-    if (paper.description) {
-      const description = document.createElement("p");
-      description.className = "paper-description";
-      description.textContent = paper.description;
-      card.appendChild(description);
-    }
-
-    const openButton = document.createElement("button");
-    openButton.type = "button";
-    openButton.className = "paper-open-btn";
-    openButton.textContent = "Open PDF ↗️";
-
-    openButton.addEventListener("click", async () => {
-
-      const openedWindow = window.open("about:blank", "_blank");
-
-      if (!openedWindow) {
-        alert("Please allow pop-ups for OneHub to open the PDF.");
-        return;
-      }
-
-      openedWindow.opener = null;
-
-      openButton.disabled = true;
-      openButton.textContent = "Preparing PDF...";
-
-      try {
-
-        const { data, error } = await supabase.storage
-          .from("question-papers")
-          .createSignedUrl(paper.file_path, 300);
-
-        if (error) throw error;
-
-        if (!data || !data.signedUrl) {
-          throw new Error("Unable to create PDF link.");
-        }
-
-        openedWindow.location.href = data.signedUrl;
-
-      } catch (error) {
-
-        console.error("PDF opening error:", error);
-        openedWindow.close();
-        alert(error.message || "Unable to open this paper.");
-
-      } finally {
-
-        openButton.disabled = false;
-        openButton.textContent = "Open PDF ↗️";
-
-      }
-
-    });
-
-    card.appendChild(openButton);
-    studentPaperList.appendChild(card);
-
-  });
-
-}
-
-async function loadSelectedPapers(className, typeValue) {
-
-  paperListMessage.textContent = "Loading approved papers...";
-  studentPaperList.replaceChildren();
-
-  try {
-
-    const { data, error } = await supabase
-      .from("question_papers")
-      .select(`
-        id,
-        title,
-        class_name,
-        subject,
-        paper_type,
-        file_path,
-        description,
-        created_at
-      `)
-      .eq("status", "approved")
-      .eq("class_name", className)
-      .eq("paper_type", typeValue)
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    renderSelectedPapers(data || []);
-
-  } catch (error) {
-
-    console.error("Paper loading error:", error);
-
-    paperListMessage.textContent =
-      "Unable to load papers. Please refresh the page and try again.";
-
-  }
-
-}
-
+function resetCollegeSelection(){collegeSelection={university:null,course:null,semester:null,subject:null,resourceType:null}}
+function resetResourceNavigation(){navigation={category:"",className:"",paperType:""};resourceMode="school";resetCollegeSelection();resourcePanel.hidden=true;resourceOptions.replaceChildren();paperResults.hidden=true}
+function showCategoryOptions(category){
+resourceMode="school";navigation={category,className:"",paperType:""};resetCollegeSelection();paperResults.hidden=true;resourceOptions.replaceChildren();resourceHeading.textContent=category;resourceDescription.textContent="Select your class to explore available study papers.";resourceBackBtn.hidden=false;resourceBackBtn.onclick=resetResourceNavigation;updateBreadcrumb();
+const classes=category==="School Students"?Array.from({length:10},(_,i)=>`Class ${i+1}`):["Class 11","Class 12"];
+classes.forEach(name=>resourceOptions.append(createResourceOption("📘",name,"Open learning papers for "+name+".",()=>showPaperTypes(name))));showResourcePanel()}
+function showClassOptions(){showCategoryOptions(navigation.category)}
+function showPaperTypes(className){navigation.className=className;navigation.paperType="";paperResults.hidden=true;resourceOptions.replaceChildren();resourceHeading.textContent=className;resourceDescription.textContent="Choose the type of paper you want to explore.";resourceBackBtn.hidden=false;resourceBackBtn.onclick=showClassOptions;updateBreadcrumb();paperTypes.forEach(t=>resourceOptions.append(createResourceOption(t.icon,t.title,t.description,()=>showPapers(t.value))));showResourcePanel()}
+function paperTypeLabel(type){return({question_paper:"Question Paper",mock_test:"Mock Test",revision_paper:"Revision Paper"})[type]||"Study Paper"}
+function formatPaperDate(value){if(!value)return"Date not available";const d=new Date(value);return Number.isNaN(d.getTime())?"Date not available":d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function showPapers(type){navigation.paperType=type;resourceOptions.replaceChildren();paperResults.hidden=false;resourceHeading.textContent=paperTypeLabel(type)+" – "+navigation.className;resourceDescription.textContent="Only approved papers uploaded by approved teachers are shown here.";resourceBackBtn.hidden=false;resourceBackBtn.onclick=()=>showPaperTypes(navigation.className);updateBreadcrumb();loadSelectedPapers(navigation.className,type);showResourcePanel()}
+function renderSelectedPapers(papers){
+studentPaperList.replaceChildren();if(!papers?.length){paperListMessage.textContent="No approved papers are available in this section yet. Please check again later.";return}
+paperListMessage.textContent=`${papers.length} approved paper(s) found.`;
+papers.forEach(paper=>{const card=document.createElement("article");card.className="paper-item";const title=document.createElement("h3");title.textContent="📄 "+(paper.title||"Untitled Paper");const meta=document.createElement("p");meta.className="paper-meta";meta.textContent=`${paper.class_name||"Class not specified"} · ${paper.subject||"Subject not specified"} · ${formatPaperDate(paper.created_at)}`;card.append(title,meta);
+if(paper.description){const d=document.createElement("p");d.className="paper-description";d.textContent=paper.description;card.append(d)}
+const b=document.createElement("button");b.type="button";b.className="paper-open-btn";b.textContent="Open PDF ↗️";b.addEventListener("click",async()=>{const w=window.open("about:blank","_blank");if(!w){alert("Please allow pop-ups for OneHub to open the PDF.");return}w.opener=null;b.disabled=true;b.textContent="Preparing PDF...";try{const{data,error}=await supabase.storage.from("question-papers").createSignedUrl(paper.file_path,300);if(error)throw error;if(!data?.signedUrl)throw new Error("Unable to create PDF link.");w.location.href=data.signedUrl}catch(e){console.error("PDF opening error:",e);w.close();alert(e.message||"Unable to open this paper.")}finally{b.disabled=false;b.textContent="Open PDF ↗️"}});card.append(b);studentPaperList.append(card)})}
+async function loadSelectedPapers(className,type){
+paperListMessage.textContent="Loading approved papers...";studentPaperList.replaceChildren();try{const{data,error}=await supabase.from("question_papers").select("id,title,class_name,subject,paper_type,file_path,description,created_at").eq("status","approved").eq("class_name",className).eq("paper_type",type).order("created_at",{ascending:false});if(error)throw error;renderSelectedPapers(data||[])}catch(e){console.error("Paper loading error:",e);paperListMessage.textContent="Unable to load papers. Please refresh the page and try again."}}
 /* COLLEGE STUDENTS */
-
-async function loadCollegeData() {
-
-  const results = await Promise.all([
-
-    supabase
-      .from("universities")
-      .select("id, name, location, website, description, is_active")
-      .eq("is_active", true)
-      .order("name"),
-
-    supabase
-      .from("college_courses")
-      .select("id, university_id, course_name, course_code, duration_years, description, is_active")
-      .eq("is_active", true)
-      .order("course_name"),
-
-    supabase
-      .from("college_semesters")
-      .select("id, course_id, level_type, level_number, level_name, is_active")
-      .eq("is_active", true)
-      .order("level_number"),
-
-    supabase
-      .from("college_subjects")
-      .select("id, semester_id, subject_name, subject_code, description, is_active")
-      .eq("is_active", true)
-      .order("subject_name")
-
-  ]);
-
-  const labels = [
-    "Universities",
-    "College courses",
-    "College semesters",
-    "College subjects"
-  ];
-
-  results.forEach((result, index) => {
-    if (result.error) {
-      throw new Error(
-        labels[index] + ": " + result.error.message
-      );
-    }
-  });
-
-  collegeData.universities = results[0].data || [];
-  collegeData.courses = results[1].data || [];
-  collegeData.semesters = results[2].data || [];
-  collegeData.subjects = results[3].data || [];
-
+async function loadCollegeData(){
+const results=await Promise.all([
+supabase.from("universities").select("id,name,location,website,description,is_active").eq("is_active",true).order("name"),
+supabase.from("college_courses").select("id,university_id,course_name,course_code,duration_years,description,is_active").eq("is_active",true).order("course_name"),
+supabase.from("college_semesters").select("id,course_id,level_type,level_number,level_name,is_active").eq("is_active",true).order("level_number"),
+supabase.from("college_subjects").select("id,semester_id,subject_name,subject_code,description,is_active").eq("is_active",true).order("subject_name")]);
+const labels=["Universities","College courses","College semesters","College subjects"];results.forEach((r,i)=>{if(r.error)throw new Error(labels[i]+": "+r.error.message)});
+collegeData.universities=results[0].data||[];collegeData.courses=results[1].data||[];collegeData.semesters=results[2].data||[];collegeData.subjects=results[3].data||[]}
+async function showCollegeStudents(){
+resourceMode="college";navigation={category:"College Students",className:"",paperType:""};resetCollegeSelection();setResourceView("College Students","Loading universities...",resetResourceNavigation);updateBreadcrumb();showResourcePanel();
+try{await loadCollegeData();showUniversities()}catch(e){console.error("College data loading error:",e);setResourceView("Unable to load college information",e.message||"Please refresh the page and try again.",resetResourceNavigation)}}
+function showUniversities(){
+resourceMode="college";resetCollegeSelection();setResourceView("Select Your University","Choose your university to explore available courses and study materials.",resetResourceNavigation);updateBreadcrumb();
+if(!collegeData.universities.length){resourceDescription.textContent="No active universities have been added yet. Please check again later.";showResourcePanel();return}
+collegeData.universities.forEach(u=>resourceOptions.append(createResourceOption("🏛️",u.name,u.location||"Explore available courses and resources.",()=>showCollegeCourses(u))));showResourcePanel()}
+function showCollegeCourses(university){
+collegeSelection.university=university;collegeSelection.course=null;collegeSelection.semester=null;collegeSelection.subject=null;collegeSelection.resourceType=null;
+const courses=collegeData.courses.filter(c=>c.university_id===university.id);setResourceView(university.name,"Select your course.",showUniversities);updateBreadcrumb();
+if(!courses.length){resourceDescription.textContent="No active courses are available for this university yet.";showResourcePanel();return}
+courses.forEach(c=>{let details=c.course_code||"College course";if(c.duration_years)details+=" · "+c.duration_years+" year(s)";resourceOptions.append(createResourceOption("🎓",c.course_name,details,()=>showCollegeSemesters(c)))});showResourcePanel()}
+function semesterDisplayName(s){if(s.level_name)return s.level_name;return(s.level_type||"Semester")+" "+(s.level_number||"")}
+function showCollegeSemesters(course){
+collegeSelection.course=course;collegeSelection.semester=null;collegeSelection.subject=null;collegeSelection.resourceType=null;
+const rows=collegeData.semesters.filter(s=>s.course_id===course.id);setResourceView(course.course_name,"Choose your semester, year or academic level.",()=>showCollegeCourses(collegeSelection.university));updateBreadcrumb();
+if(!rows.length){resourceDescription.textContent="No semesters or academic levels have been added for this course yet.";showResourcePanel();return}
+rows.forEach(s=>resourceOptions.append(createResourceOption("📖",semesterDisplayName(s),"Explore subjects and study materials.",()=>showCollegeSubjects(s))));showResourcePanel()}
+function showCollegeSubjects(semester){
+collegeSelection.semester=semester;collegeSelection.subject=null;collegeSelection.resourceType=null;const rows=collegeData.subjects.filter(s=>s.semester_id===semester.id);
+setResourceView(semesterDisplayName(semester),"Select a subject to find its study resources.",()=>showCollegeSemesters(collegeSelection.course));updateBreadcrumb();
+if(!rows.length){resourceDescription.textContent="No subjects have been added for this semester yet.";showResourcePanel();return}
+rows.forEach(s=>resourceOptions.append(createResourceOption("📘",s.subject_name,s.subject_code||"Study subject",()=>showCollegeResourceTypes(s))));showResourcePanel()}
+function showCollegeResourceTypes(subject){
+collegeSelection.subject=subject;collegeSelection.resourceType=null;setResourceView(subject.subject_name,"Choose the type of study material you want to access.",()=>showCollegeSubjects(collegeSelection.semester));updateBreadcrumb();
+collegeResourceTypes.forEach(t=>resourceOptions.append(createResourceOption(t.icon,t.title,t.description,()=>showCollegeResources(t.value))));showResourcePanel()}
+/* SMART SEARCH: books are fetched from the deployed onehub-smart-search Edge Function.
+   Other resource categories continue to show approved resources stored in Supabase. */
+async function searchOnlineCollegeBooks(subjectName){
+const endpoint=`${SUPABASE_URL}/functions/v1/onehub-smart-search`;
+const{data:{session}}=await supabase.auth.getSession();
+const headers={"Content-Type":"application/json","apikey":SUPABASE_KEY};
+if(session?.access_token)headers.Authorization=`Bearer ${session.access_token}`;
+const response=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({subject:subjectName,category:"books"})});
+let result={};try{result=await response.json()}catch(_){}
+if(!response.ok)throw new Error(result.error||result.message||`Online book search failed (${response.status}).`);
+return result}
+function renderOnlineCollegeBooks(books){
+if(!Array.isArray(books)||!books.length)return 0;
+books.forEach(book=>{
+const card=document.createElement("article");card.className="paper-item";
+const title=document.createElement("h3");title.textContent="🌐 "+(book.title||"Untitled Book");card.append(title);
+const meta=document.createElement("p");meta.className="paper-meta";
+const authors=Array.isArray(book.authors)?book.authors.join(", "):(book.authors||"Author not listed");
+meta.textContent=[authors,book.year||null,book.source||"Online catalogue"].filter(Boolean).join(" · ");card.append(meta);
+if(book.cover){const cover=document.createElement("img");cover.src=book.cover;cover.alt="Book cover for "+(book.title||"book");cover.loading="lazy";cover.style.cssText="width:90px;max-height:130px;object-fit:contain;border-radius:6px;margin:8px 0";cover.onerror=()=>cover.remove();card.append(cover)}
+const url=book.url;
+if(url){try{const safeUrl=new URL(url);if(["https:","http:"].includes(safeUrl.protocol)){const a=document.createElement("a");a.className="paper-open-btn";a.href=safeUrl.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="View Book ↗️";card.append(a)}}catch(_){}}
+studentPaperList.append(card);
+});return books.length}
+function renderCollegeResources(resources){
+studentPaperList.replaceChildren();
+if(!resources.length){paperListMessage.textContent="No approved resources are available for this subject yet.";return}
+paperListMessage.textContent=resources.length+" approved resource(s) found.";
+resources.forEach(resource=>{
+const card=document.createElement("article");card.className="paper-item";
+const title=document.createElement("h3");title.textContent="📚 "+(resource.resource_title||"Untitled Resource");
+const meta=document.createElement("p");meta.className="paper-meta";meta.textContent=(collegeResourceTypes.find(t=>t.value===resource.resource_type)?.title||"Study Resource")+" · "+formatPaperDate(resource.created_at);card.append(title,meta);
+if(resource.description){const d=document.createElement("p");d.className="paper-description";d.textContent=resource.description;card.append(d)}
+if(resource.file_path){
+const b=document.createElement("button");b.type="button";b.className="paper-open-btn";b.textContent="Open Resource ↗️";
+b.addEventListener("click",async()=>{const w=window.open("about:blank","_blank");if(!w){alert("Please allow pop-ups for OneHub to open this resource.");return}w.opener=null;b.disabled=true;b.textContent="Preparing Resource...";try{const{data,error}=await supabase.storage.from("college-resources").createSignedUrl(resource.file_path,300);if(error)throw error;if(!data?.signedUrl)throw new Error("Unable to create a secure resource link.");w.location.href=data.signedUrl}catch(e){console.error("College PDF opening error:",e);w.close();alert(e.message||"Unable to open this resource.")}finally{b.disabled=false;b.textContent="Open Resource ↗️"}});card.append(b)
+}else if(resource.external_url){
+const b=document.createElement("button");b.type="button";b.className="paper-open-btn";b.textContent="Open External Resource ↗️";b.addEventListener("click",()=>{try{const u=new URL(resource.external_url);if(!["https:","http:"].includes(u.protocol))throw new Error();window.open(u.href,"_blank","noopener,noreferrer")}catch(_){alert("This resource link is invalid.")}});card.append(b)
+}else{const p=document.createElement("p");p.className="paper-description";p.textContent="Resource link is currently unavailable.";card.append(p)}
+studentPaperList.append(card)})}
+async function showCollegeResources(typeValue){
+collegeSelection.resourceType=typeValue;resourceOptions.replaceChildren();paperResults.hidden=false;
+const selected=collegeResourceTypes.find(t=>t.value===typeValue);
+resourceHeading.textContent=(selected?.title||"Resources")+" – "+collegeSelection.subject.subject_name;
+resourceDescription.textContent=typeValue==="book"?"Approved library books and additional online book catalogue results.":"Only approved study resources are displayed here.";
+resourceBackBtn.hidden=false;resourceBackBtn.onclick=()=>showCollegeResourceTypes(collegeSelection.subject);updateBreadcrumb();
+paperListMessage.textContent="Loading approved resources...";studentPaperList.replaceChildren();showResourcePanel();
+try{
+const{data,error}=await supabase.from("college_resources").select("id,subject_id,resource_title,resource_type,description,file_path,external_url,status,created_at").eq("subject_id",collegeSelection.subject.id).eq("resource_type",typeValue).eq("status","approved").order("created_at",{ascending:false});
+if(error)throw error;renderCollegeResources(data||[]);
+if(typeValue==="book"){
+paperListMessage.textContent="Searching online book catalogue...";
+try{
+const onlineData=await searchOnlineCollegeBooks(collegeSelection.subject.subject_name);
+const books=onlineData.results||onlineData.books||[];
+const count=renderOnlineCollegeBooks(books);
+const approvedCount=(data||[]).length;
+paperListMessage.textContent=`${approvedCount} approved library resource(s) and ${count} online book(s) found.`;
+if(!approvedCount&&!count)paperListMessage.textContent="No approved library resources or online books were found for this subject.";
+}catch(searchError){
+console.error("Online book search error:",searchError);
+const approvedCount=(data||[]).length;
+paperListMessage.textContent=approvedCount?`${approvedCount} approved library resource(s) found. Online book search is temporarily unavailable.`:"Online book search is temporarily unavailable. Please try again later.";
 }
-
-async function showCollegeStudents() {
-
-  resourceMode = "college";
-
-  navigation = {
-    category: "College Students",
-    className: "",
-    paperType: ""
-  };
-
-  resetCollegeSelection();
-
-  setResourceView(
-    "College Students",
-    "Loading universities...",
-    resetResourceNavigation
-  );
-
-  updateBreadcrumb();
-  showResourcePanel();
-
-  try {
-
-    await loadCollegeData();
-    showUniversities();
-
-  } catch (error) {
-
-    console.error("College data loading error:", error);
-
-    setResourceView(
-      "Unable to load college information",
-      error.message || "Please refresh the page and try again.",
-      resetResourceNavigation
-    );
-
-  }
-
 }
-
-function showUniversities() {
-
-  resourceMode = "college";
-  resetCollegeSelection();
-
-  setResourceView(
-    "Select Your University",
-    "Choose your university to explore available courses and study materials.",
-    resetResourceNavigation
-  );
-
-  updateBreadcrumb();
-
-  if (!collegeData.universities.length) {
-
-    resourceDescription.textContent =
-      "No active universities have been added yet. Please check again later.";
-
-    showResourcePanel();
-    return;
-
-  }
-
-  collegeData.universities.forEach(university => {
-
-    const details = university.location
-      ? university.location
-      : "Explore available courses and resources.";
-
-    const option = createResourceOption(
-      "🏛️",
-      university.name,
-      details,
-      () => showCollegeCourses(university)
-    );
-
-    resourceOptions.appendChild(option);
-
-  });
-
-  showResourcePanel();
-
+}catch(error){console.error("College resource loading error:",error);paperListMessage.textContent="Unable to load resources. Please try again later."}
 }
-
-function showCollegeCourses(university) {
-
-  collegeSelection.university = university;
-  collegeSelection.course = null;
-  collegeSelection.semester = null;
-  collegeSelection.subject = null;
-  collegeSelection.resourceType = null;
-
-  const courses = collegeData.courses.filter(
-    course => course.university_id === university.id
-  );
-
-  setResourceView(
-    university.name,
-    "Select your course.",
-    showUniversities
-  );
-
-  updateBreadcrumb();
-
-  if (!courses.length) {
-
-    resourceDescription.textContent =
-      "No active courses are available for this university yet.";
-
-    showResourcePanel();
-    return;
-
-  }
-
-  courses.forEach(course => {
-
-    let details = course.course_code || "College course";
-
-    if (course.duration_years) {
-      details += " · " + course.duration_years + " year(s)";
-    }
-
-    const option = createResourceOption(
-      "🎓",
-      course.course_name,
-      details,
-      () => showCollegeSemesters(course)
-    );
-
-    resourceOptions.appendChild(option);
-
-  });
-
-  showResourcePanel();
-
-}
-
-function semesterDisplayName(semester) {
-
-  if (semester.level_name) return semester.level_name;
-
-  const type = semester.level_type || "Semester";
-
-  return type + " " + (semester.level_number || "");
-
-}
-
-function showCollegeSemesters(course) {
-
-  collegeSelection.course = course;
-  collegeSelection.semester = null;
-  collegeSelection.subject = null;
-  collegeSelection.resourceType = null;
-
-  const semesters = collegeData.semesters.filter(
-    semester => semester.course_id === course.id
-  );
-
-  setResourceView(
-    course.course_name,
-    "Choose your semester, year or academic level.",
-    () => showCollegeCourses(collegeSelection.university)
-  );
-
-  updateBreadcrumb();
-
-  if (!semesters.length) {
-
-    resourceDescription.textContent =
-      "No semesters or academic levels have been added for this course yet.";
-
-    showResourcePanel();
-    return;
-
-  }
-
-  semesters.forEach(semester => {
-
-    const option = createResourceOption(
-      "📖",
-      semesterDisplayName(semester),
-      "Explore subjects and study materials.",
-      () => showCollegeSubjects(semester)
-    );
-
-    resourceOptions.appendChild(option);
-
-  });
-
-  showResourcePanel();
-
-}
-
-function showCollegeSubjects(semester) {
-
-  collegeSelection.semester = semester;
-  collegeSelection.subject = null;
-  collegeSelection.resourceType = null;
-
-  const subjects = collegeData.subjects.filter(
-    subject => subject.semester_id === semester.id
-  );
-
-  setResourceView(
-    semesterDisplayName(semester),
-    "Select a subject to find its study resources.",
-    () => showCollegeSemesters(collegeSelection.course)
-  );
-
-  updateBreadcrumb();
-
-  if (!subjects.length) {
-
-    resourceDescription.textContent =
-      "No subjects have been added for this semester yet.";
-
-    showResourcePanel();
-    return;
-
-  }
-
-  subjects.forEach(subject => {
-
-    const details = subject.subject_code || "Study subject";
-
-    const option = createResourceOption(
-      "📘",
-      subject.subject_name,
-      details,
-      () => showCollegeResourceTypes(subject)
-    );
-
-    resourceOptions.appendChild(option);
-
-  });
-
-  showResourcePanel();
-
-}
-
-function showCollegeResourceTypes(subject) {
-
-  collegeSelection.subject = subject;
-  collegeSelection.resourceType = null;
-
-  setResourceView(
-    subject.subject_name,
-    "Choose the type of study material you want to access.",
-    () => showCollegeSubjects(collegeSelection.semester)
-  );
-
-  updateBreadcrumb();
-
-  collegeResourceTypes.forEach(type => {
-
-    const option = createResourceOption(
-      type.icon,
-      type.title,
-      type.description,
-      () => showCollegeResources(type.value)
-    );
-
-    resourceOptions.appendChild(option);
-
-  });
-
-  showResourcePanel();
-
-}
-
-async function showCollegeResources(typeValue) {
-
-  collegeSelection.resourceType = typeValue;
-
-  resourceOptions.replaceChildren();
-  paperResults.hidden = false;
-
-  const selectedType = collegeResourceTypes.find(
-    type => type.value === typeValue
-  );
-
-  resourceHeading.textContent =
-    selectedType.title + " – " + collegeSelection.subject.subject_name;
-
-  resourceDescription.textContent =
-    "Only approved study resources are displayed here.";
-
-  resourceBackBtn.hidden = false;
-  resourceBackBtn.onclick = () =>
-    showCollegeResourceTypes(collegeSelection.subject);
-
-  updateBreadcrumb();
-
-  paperListMessage.textContent = "Loading approved resources...";
-  studentPaperList.replaceChildren();
-
-  showResourcePanel();
-
-  try {
-
-    const { data, error } = await supabase
-      .from("college_resources")
-      .select(`
-        id,
-        subject_id,
-        resource_title,
-        resource_type,
-        description,
-        file_path,
-        external_url,
-        status,
-        created_at
-      `)
-      .eq("subject_id", collegeSelection.subject.id)
-      .eq("resource_type", typeValue)
-      .eq("status", "approved")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    renderCollegeResources(data || []);
-
-  } catch (error) {
-
-    console.error("College resource loading error:", error);
-
-    paperListMessage.textContent =
-      "Unable to load resources. Please try again later.";
-
-  }
-
-}
-
-function renderCollegeResources(resources) {
-
-  studentPaperList.replaceChildren();
-
-  if (!resources.length) {
-
-    paperListMessage.textContent =
-      "No approved resources are available for this subject yet. Please check again later.";
-
-    return;
-
-  }
-
-  paperListMessage.textContent =
-    resources.length + " approved resource(s) found.";
-
-  resources.forEach(resource => {
-
-    const card = document.createElement("article");
-    card.className = "paper-item";
-
-    const title = document.createElement("h3");
-    title.textContent = "📚 " + (
-      resource.resource_title || "Untitled Resource"
-    );
-
-    const meta = document.createElement("p");
-    meta.className = "paper-meta";
-    meta.textContent =
-      (collegeResourceTypes.find(
-        type => type.value === resource.resource_type
-      )?.title || "Study Resource") +
-      " · " + formatPaperDate(resource.created_at);
-
-    card.appendChild(title);
-    card.appendChild(meta);
-
-    if (resource.description) {
-
-      const description = document.createElement("p");
-      description.className = "paper-description";
-      description.textContent = resource.description;
-
-      card.appendChild(description);
-
-    }
-
-    if (resource.file_path) {
-
-      const openButton = document.createElement("button");
-      openButton.type = "button";
-      openButton.className = "paper-open-btn";
-      openButton.textContent = "Open Resource ↗️";
-
-      openButton.addEventListener("click", async () => {
-
-        const openedWindow = window.open("about:blank", "_blank");
-
-        if (!openedWindow) {
-          alert("Please allow pop-ups for OneHub to open this resource.");
-          return;
-        }
-
-        openedWindow.opener = null;
-
-        openButton.disabled = true;
-        openButton.textContent = "Preparing Resource...";
-
-        try {
-
-          const { data, error } = await supabase.storage
-            .from("college-resources")
-            .createSignedUrl(resource.file_path, 300);
-
-          if (error) throw error;
-
-          if (!data || !data.signedUrl) {
-            throw new Error("Unable to create a secure resource link.");
-          }
-
-          openedWindow.location.href = data.signedUrl;
-
-        } catch (error) {
-
-          console.error("College PDF opening error:", error);
-          openedWindow.close();
-
-          alert(error.message || "Unable to open this resource.");
-
-        } finally {
-
-          openButton.disabled = false;
-          openButton.textContent = "Open Resource ↗️";
-
-        }
-
-      });
-
-      card.appendChild(openButton);
-
-    } else if (resource.external_url) {
-
-      const linkButton = document.createElement("button");
-      linkButton.type = "button";
-      linkButton.className = "paper-open-btn";
-      linkButton.textContent = "Open External Resource ↗️";
-
-      linkButton.addEventListener("click", () => {
-
-        try {
-
-          const url = new URL(resource.external_url);
-
-          if (!["https:", "http:"].includes(url.protocol)) {
-            throw new Error("Invalid resource link.");
-          }
-
-          window.open(url.href, "_blank", "noopener,noreferrer");
-
-        } catch (error) {
-
-          alert("This resource link is invalid.");
-
-        }
-
-      });
-
-      card.appendChild(linkButton);
-
-    } else {
-
-      const unavailable = document.createElement("p");
-      unavailable.className = "paper-description";
-      unavailable.textContent = "Resource link is currently unavailable.";
-      card.appendChild(unavailable);
-
-    }
-
-    studentPaperList.appendChild(card);
-
-  });
-
-}
-
 /* CATEGORY BUTTON EVENTS */
-
-document.getElementById("schoolStudentsBtn")
-  .addEventListener("click", () => {
-    showCategoryOptions("School Students");
-  });
-
-document.getElementById("higherSecondaryBtn")
-  .addEventListener("click", () => {
-    showCategoryOptions("Higher Secondary");
-  });
-
-document.getElementById("collegeStudentsBtn")
-  .addEventListener("click", showCollegeStudents);
-
+document.getElementById("schoolStudentsBtn").addEventListener("click",()=>showCategoryOptions("School Students"));
+document.getElementById("higherSecondaryBtn").addEventListener("click",()=>showCategoryOptions("Higher Secondary"));
+document.getElementById("collegeStudentsBtn").addEventListener("click",showCollegeStudents);
 /* STUDENT LOGIN */
-
-async function checkStudentLogin() {
-
-  try {
-
-    const { data, error } = await supabase.auth.getSession();
-
-    if (error) throw error;
-
-    if (!data.session) {
-      window.location.replace("/onehub/student-login.html");
-      return;
-    }
-
-    currentUser = data.session.user;
-
-    const { data: profile, error: profileError } = await supabase
-      .from("student_profiles")
-      .select("student_name, school_name, mobile_number, date_of_birth")
-      .eq("id", currentUser.id)
-      .maybeSingle();
-
-    if (profileError) throw profileError;
-
-    if (!profile) {
-
-      loadingMessage.textContent =
-        "Student profile not found. Please login again.";
-
-      return;
-    }
-
-    currentProfile = profile;
-
-    displayProfile(currentProfile);
-
-    await loadAvatar();
-
-    loadingMessage.style.display = "none";
-    studentContent.hidden = false;
-
-  } catch (error) {
-
-    console.error(error);
-
-    loadingMessage.textContent =
-      "Unable to load your profile. Please refresh and try again.";
-
-  }
-
-}
-
+async function checkStudentLogin(){
+try{
+const{data,error}=await supabase.auth.getSession();if(error)throw error;
+if(!data.session){window.location.replace("/onehub/student-login.html");return}
+currentUser=data.session.user;
+const{data:profile,error:profileError}=await supabase.from("student_profiles").select("student_name,school_name,mobile_number,date_of_birth").eq("id",currentUser.id).maybeSingle();
+if(profileError)throw profileError;
+if(!profile){loadingMessage.textContent="Student profile not found. Please login again.";return}
+currentProfile=profile;displayProfile(currentProfile);await loadAvatar();loadingMessage.style.display="none";studentContent.hidden=false;
+}catch(error){console.error(error);loadingMessage.textContent="Unable to load your profile. Please refresh and try again."}}
 /* PROFILE PHOTO EVENT */
-
-document.getElementById("avatarInput")
-  .addEventListener("change", event => {
-
-    const file = event.target.files[0];
-
-    if (!file) return;
-
-    if (avatarObjectUrl) {
-      URL.revokeObjectURL(avatarObjectUrl);
-    }
-
-    avatarObjectUrl = URL.createObjectURL(file);
-
-    document.getElementById("profileAvatar").src =
-      avatarObjectUrl;
-
-    uploadAvatar(file);
-
-  });
-
+document.getElementById("avatarInput").addEventListener("change",event=>{
+const file=event.target.files[0];if(!file)return;
+if(avatarObjectUrl)URL.revokeObjectURL(avatarObjectUrl);
+avatarObjectUrl=URL.createObjectURL(file);document.getElementById("profileAvatar").src=avatarObjectUrl;uploadAvatar(file)});
 /* EDIT PROFILE EVENTS */
-
-document.getElementById("editProfileBtn")
-  .addEventListener("click", openEditForm);
-
-document.getElementById("cancelEditBtn")
-  .addEventListener("click", closeEditForm);
-
-document.getElementById("editProfileForm")
-  .addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    const button = document.getElementById("saveProfileBtn");
-
-    const updatedProfile = {
-
-      student_name:
-        document.getElementById("editName").value.trim(),
-
-      school_name:
-        document.getElementById("editSchool").value.trim(),
-
-      mobile_number:
-        document.getElementById("editMobile").value.trim(),
-
-      date_of_birth:
-        document.getElementById("editDob").value
-
-    };
-
-    if (!updatedProfile.student_name || !updatedProfile.school_name) {
-
-      showProfileMessage(
-        "Please fill in all required fields.",
-        true
-      );
-
-      return;
-    }
-
-    if (!/^[0-9]{10}$/.test(updatedProfile.mobile_number)) {
-
-      showProfileMessage(
-        "Please enter a valid 10-digit mobile number.",
-        true
-      );
-
-      return;
-    }
-
-    if (!validDob(updatedProfile.date_of_birth)) {
-
-      showProfileMessage(
-        "Please enter a valid date of birth.",
-        true
-      );
-
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Saving...";
-
-    try {
-
-      const { data: sessionData, error: sessionError } =
-        await supabase.auth.getSession();
-
-      if (sessionError) throw sessionError;
-
-      if (!sessionData.session) {
-        throw new Error("Session expired. Please login again.");
-      }
-
-      const { data, error } = await supabase
-        .from("student_profiles")
-        .update(updatedProfile)
-        .eq("id", currentUser.id)
-        .select("student_name, school_name, mobile_number, date_of_birth")
-        .single();
-
-      if (error) throw error;
-
-      currentProfile = data;
-
-      displayProfile(currentProfile);
-
-      closeEditForm();
-
-      showProfileMessage("Profile updated successfully!");
-
-    } catch (error) {
-
-      console.error(error);
-
-      showProfileMessage(
-        error.message || "Unable to update profile.",
-        true
-      );
-
-    } finally {
-
-      button.disabled = false;
-      button.textContent = "Save Changes";
-
-    }
-
-  });
-
+document.getElementById("editProfileBtn").addEventListener("click",openEditForm);
+document.getElementById("cancelEditBtn").addEventListener("click",closeEditForm);
+document.getElementById("editProfileForm").addEventListener("submit",async event=>{
+event.preventDefault();const button=document.getElementById("saveProfileBtn");
+const updated={student_name:document.getElementById("editName").value.trim(),school_name:document.getElementById("editSchool").value.trim(),mobile_number:document.getElementById("editMobile").value.trim(),date_of_birth:document.getElementById("editDob").value};
+if(!updated.student_name||!updated.school_name){showProfileMessage("Please fill in all required fields.",true);return}
+if(!/^[0-9]{10}$/.test(updated.mobile_number)){showProfileMessage("Please enter a valid 10-digit mobile number.",true);return}
+if(!validDob(updated.date_of_birth)){showProfileMessage("Please enter a valid date of birth.",true);return}
+button.disabled=true;button.textContent="Saving...";
+try{const{data:sessionData,error:sessionError}=await supabase.auth.getSession();if(sessionError)throw sessionError;if(!sessionData.session)throw new Error("Session expired. Please login again.");
+const{data,error}=await supabase.from("student_profiles").update(updated).eq("id",currentUser.id).select("student_name,school_name,mobile_number,date_of_birth").single();if(error)throw error;currentProfile=data;displayProfile(currentProfile);closeEditForm();showProfileMessage("Profile updated successfully!")}
+catch(e){console.error(e);showProfileMessage(e.message||"Unable to update profile.",true)}
+finally{button.disabled=false;button.textContent="Save Changes"}});
 /* CHANGE PASSWORD */
-
-document.getElementById("passwordForm")
-  .addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    const newPassword =
-      document.getElementById("newPassword").value;
-
-    const confirmPassword =
-      document.getElementById("confirmPassword").value;
-
-    const button =
-      document.getElementById("changePasswordBtn");
-
-    if (newPassword.length < 8) {
-
-      showPasswordMessage(
-        "Password must contain at least 8 characters.",
-        true
-      );
-
-      return;
-    }
-
-    if (newPassword !== confirmPassword) {
-
-      showPasswordMessage(
-        "The passwords do not match. Please try again.",
-        true
-      );
-
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Updating...";
-
-    showPasswordMessage("");
-
-    try {
-
-      const { data: sessionData, error: sessionError } =
-        await supabase.auth.getSession();
-
-      if (sessionError) throw sessionError;
-
-      if (!sessionData.session) {
-        throw new Error(
-          "Your session has expired. Please log in again."
-        );
-      }
-
-      const { error } = await supabase.auth.updateUser({
-        password: newPassword
-      });
-
-      if (error) throw error;
-
-      document.getElementById("passwordForm").reset();
-
-      showPasswordMessage("Password changed successfully!");
-
-    } catch (error) {
-
-      console.error(error);
-
-      showPasswordMessage(
-        error.message || "Unable to change password. Please try again.",
-        true
-      );
-
-    } finally {
-
-      button.disabled = false;
-      button.textContent = "Update Password";
-
-    }
-
-  });
-
+document.getElementById("passwordForm").addEventListener("submit",async event=>{
+event.preventDefault();const pass=document.getElementById("newPassword").value,confirm=document.getElementById("confirmPassword").value,button=document.getElementById("changePasswordBtn");
+if(pass.length<8){showPasswordMessage("Password must contain at least 8 characters.",true);return}
+if(pass!==confirm){showPasswordMessage("The passwords do not match. Please try again.",true);return}
+button.disabled=true;button.textContent="Updating...";showPasswordMessage("");
+try{const{data:sessionData,error:sessionError}=await supabase.auth.getSession();if(sessionError)throw sessionError;if(!sessionData.session)throw new Error("Your session has expired. Please log in again.");
+const{error}=await supabase.auth.updateUser({password:pass});if(error)throw error;document.getElementById("passwordForm").reset();showPasswordMessage("Password changed successfully!")}
+catch(e){console.error(e);showPasswordMessage(e.message||"Unable to change password. Please try again.",true)}
+finally{button.disabled=false;button.textContent="Update Password"}});
 /* LOGOUT */
-
-document.getElementById("logoutBtn")
-  .addEventListener("click", async () => {
-
-    const { error } = await supabase.auth.signOut();
-
-    if (error) {
-      alert("Logout failed. Please try again.");
-      return;
-    }
-
-    window.location.replace("/onehub/student-login.html");
-
-  });
-
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+const{error}=await supabase.auth.signOut();if(error){alert("Logout failed. Please try again.");return}window.location.replace("/onehub/student-login.html")});
 /* START */
-
 checkStudentLogin();
-
 </script>
-
 </body>
 </html>
