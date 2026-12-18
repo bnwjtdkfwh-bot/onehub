@@ -382,7 +382,7 @@ body { margin: 0; }
   background: #c7d2fe;
 }
 
-/* PAPER RESULTS */
+/* PAPER AND COLLEGE RESOURCE RESULTS */
 
 .paper-list {
   display: grid;
@@ -477,8 +477,6 @@ body { margin: 0; }
 <p>Everything students need, all in one place.</p>
 </section>
 
-<!-- STUDENT PROFILE -->
-
 <section class="profile-card">
 <h2>👤 My Student Profile</h2>
 
@@ -529,8 +527,6 @@ pattern="[0-9]{10}" maxlength="10" required>
 
 <p id="profileMessage" role="status" aria-live="polite"></p>
 </section>
-
-<!-- CHANGE PASSWORD -->
 
 <section class="profile-card">
 <h2>🔐 Change Password</h2>
@@ -586,12 +582,15 @@ id="higherSecondaryBtn">
 </span>
 </button>
 
-<div class="student-card">
-<div class="student-icon">🎓</div>
+<button type="button" class="student-card resource-option"
+id="collegeStudentsBtn">
+<span class="resource-option-icon">🎓</span>
+<span>
 <h3>College Students</h3>
-<p>Learning resources for college students.</p>
-<span class="tool-hint">Coming Soon</span>
-</div>
+<p>Explore universities, courses, semesters and study materials.</p>
+<span class="tool-hint">Explore Colleges →</span>
+</span>
+</button>
 
 <div class="student-card">
 <div class="student-icon">💼</div>
@@ -601,8 +600,6 @@ id="higherSecondaryBtn">
 </div>
 
 </div>
-
-<!-- DYNAMIC RESOURCE NAVIGATION -->
 
 <div class="resource-panel" id="resourcePanel" hidden>
 
@@ -869,7 +866,7 @@ async function uploadAvatar(file) {
   }
 }
 
-/* LEARNING RESOURCE NAVIGATION */
+/* RESOURCE NAVIGATION */
 
 const resourcePanel = document.getElementById("resourcePanel");
 const resourceHeading = document.getElementById("resourceHeading");
@@ -902,10 +899,37 @@ const paperTypes = [
   }
 ];
 
+const collegeResourceTypes = [
+  { value: "notes", title: "Notes", icon: "📝", description: "Study notes and learning material." },
+  { value: "book", title: "Books", icon: "📚", description: "Books and reading resources." },
+  { value: "question_paper", title: "Question Papers", icon: "📄", description: "Previous year and practice papers." },
+  { value: "mock_test", title: "Mock Tests", icon: "🧠", description: "Practice tests and assessments." },
+  { value: "syllabus", title: "Syllabus", icon: "📋", description: "Course and subject syllabus." },
+  { value: "important_questions", title: "Important Questions", icon: "⭐", description: "Important questions for preparation." },
+  { value: "other", title: "Other Resources", icon: "📂", description: "Additional learning resources." }
+];
+
 let navigation = {
   category: "",
   className: "",
   paperType: ""
+};
+
+let resourceMode = "school";
+
+let collegeData = {
+  universities: [],
+  courses: [],
+  semesters: [],
+  subjects: []
+};
+
+let collegeSelection = {
+  university: null,
+  course: null,
+  semester: null,
+  subject: null,
+  resourceType: null
 };
 
 function showResourcePanel() {
@@ -945,6 +969,19 @@ function createResourceOption(icon, title, description, callback) {
   return button;
 }
 
+function setResourceView(title, description, backAction) {
+
+  resourceHeading.textContent = title;
+  resourceDescription.textContent = description;
+
+  resourceOptions.replaceChildren();
+  paperResults.hidden = true;
+
+  resourceBackBtn.hidden = !backAction;
+  resourceBackBtn.onclick = backAction || null;
+
+}
+
 function updateBreadcrumb() {
 
   resourceBreadcrumb.replaceChildren();
@@ -956,48 +993,77 @@ function updateBreadcrumb() {
 
   resourceBreadcrumb.appendChild(homeButton);
 
-  if (navigation.category) {
+  if (!navigation.category) return;
 
-    const separator = document.createTextNode(" / ");
-    resourceBreadcrumb.appendChild(separator);
+  resourceBreadcrumb.appendChild(document.createTextNode(" / "));
 
-    const categoryButton = document.createElement("button");
-    categoryButton.type = "button";
-    categoryButton.textContent = navigation.category;
+  const categoryButton = document.createElement("button");
+  categoryButton.type = "button";
+  categoryButton.textContent = navigation.category;
 
-    categoryButton.addEventListener("click", () => {
-      navigation.className = "";
-      navigation.paperType = "";
+  categoryButton.addEventListener("click", () => {
+
+    if (resourceMode === "college") {
+      showUniversities();
+    } else {
       showClassOptions();
-    });
+    }
 
-    resourceBreadcrumb.appendChild(categoryButton);
+  });
+
+  resourceBreadcrumb.appendChild(categoryButton);
+
+  if (resourceMode === "school") {
+
+    if (navigation.className) {
+      resourceBreadcrumb.appendChild(document.createTextNode(" / "));
+      const classText = document.createElement("span");
+      classText.textContent = navigation.className;
+      resourceBreadcrumb.appendChild(classText);
+    }
+
+    if (navigation.paperType) {
+      resourceBreadcrumb.appendChild(document.createTextNode(" / "));
+      const typeText = document.createElement("span");
+      typeText.textContent = paperTypes.find(
+        type => type.value === navigation.paperType
+      )?.title || "Papers";
+      resourceBreadcrumb.appendChild(typeText);
+    }
+
+    return;
   }
 
-  if (navigation.className) {
+  const collegeParts = [
+    collegeSelection.university?.name,
+    collegeSelection.course?.course_name,
+    collegeSelection.semester?.level_name,
+    collegeSelection.subject?.subject_name,
+    collegeResourceTypes.find(
+      type => type.value === collegeSelection.resourceType
+    )?.title
+  ];
 
-    resourceBreadcrumb.appendChild(
-      document.createTextNode(" / ")
-    );
+  collegeParts.forEach(part => {
+    if (!part) return;
+    resourceBreadcrumb.appendChild(document.createTextNode(" / "));
+    const span = document.createElement("span");
+    span.textContent = part;
+    resourceBreadcrumb.appendChild(span);
+  });
 
-    const classText = document.createElement("span");
-    classText.textContent = navigation.className;
-    resourceBreadcrumb.appendChild(classText);
-  }
+}
 
-  if (navigation.paperType) {
+function resetCollegeSelection() {
 
-    resourceBreadcrumb.appendChild(
-      document.createTextNode(" / ")
-    );
+  collegeSelection = {
+    university: null,
+    course: null,
+    semester: null,
+    subject: null,
+    resourceType: null
+  };
 
-    const typeText = document.createElement("span");
-    typeText.textContent = paperTypes.find(
-      type => type.value === navigation.paperType
-    )?.title || "Papers";
-
-    resourceBreadcrumb.appendChild(typeText);
-  }
 }
 
 function resetResourceNavigation() {
@@ -1008,16 +1074,26 @@ function resetResourceNavigation() {
     paperType: ""
   };
 
+  resourceMode = "school";
+  resetCollegeSelection();
+
   resourcePanel.hidden = true;
   resourceOptions.replaceChildren();
   paperResults.hidden = true;
+
 }
 
+/* SCHOOL AND HIGHER SECONDARY */
+
 function showCategoryOptions(category) {
+
+  resourceMode = "school";
 
   navigation.category = category;
   navigation.className = "";
   navigation.paperType = "";
+
+  resetCollegeSelection();
 
   paperResults.hidden = true;
   resourceOptions.replaceChildren();
@@ -1156,10 +1232,8 @@ function renderSelectedPapers(papers) {
   studentPaperList.replaceChildren();
 
   if (!papers || papers.length === 0) {
-
     paperListMessage.textContent =
       "No approved papers are available in this section yet. Please check again later.";
-
     return;
   }
 
@@ -1185,27 +1259,18 @@ function renderSelectedPapers(papers) {
     card.appendChild(meta);
 
     if (paper.description) {
-
       const description = document.createElement("p");
       description.className = "paper-description";
       description.textContent = paper.description;
-
       card.appendChild(description);
-
     }
 
     const openButton = document.createElement("button");
     openButton.type = "button";
     openButton.className = "paper-open-btn";
-    openButton.textContent = "Open PDF ↗";
+    openButton.textContent = "Open PDF ↗️";
 
     openButton.addEventListener("click", async () => {
-
-      /*
-       * Open a blank tab immediately during the click.
-       * This avoids most browser popup-blocker problems
-       * while the secure PDF link is being prepared.
-       */
 
       const openedWindow = window.open("about:blank", "_blank");
 
@@ -1236,15 +1301,13 @@ function renderSelectedPapers(papers) {
       } catch (error) {
 
         console.error("PDF opening error:", error);
-
         openedWindow.close();
-
         alert(error.message || "Unable to open this paper.");
 
       } finally {
 
         openButton.disabled = false;
-        openButton.textContent = "Open PDF ↗";
+        openButton.textContent = "Open PDF ↗️";
 
       }
 
@@ -1296,6 +1359,537 @@ async function loadSelectedPapers(className, typeValue) {
 
 }
 
+/* COLLEGE STUDENTS */
+
+async function loadCollegeData() {
+
+  const results = await Promise.all([
+
+    supabase
+      .from("universities")
+      .select("id, name, location, website, description, is_active")
+      .eq("is_active", true)
+      .order("name"),
+
+    supabase
+      .from("college_courses")
+      .select("id, university_id, course_name, course_code, duration_years, description, is_active")
+      .eq("is_active", true)
+      .order("course_name"),
+
+    supabase
+      .from("college_semesters")
+      .select("id, course_id, level_type, level_number, level_name, is_active")
+      .eq("is_active", true)
+      .order("level_number"),
+
+    supabase
+      .from("college_subjects")
+      .select("id, semester_id, subject_name, subject_code, description, is_active")
+      .eq("is_active", true)
+      .order("subject_name")
+
+  ]);
+
+  const labels = [
+    "Universities",
+    "College courses",
+    "College semesters",
+    "College subjects"
+  ];
+
+  results.forEach((result, index) => {
+    if (result.error) {
+      throw new Error(
+        labels[index] + ": " + result.error.message
+      );
+    }
+  });
+
+  collegeData.universities = results[0].data || [];
+  collegeData.courses = results[1].data || [];
+  collegeData.semesters = results[2].data || [];
+  collegeData.subjects = results[3].data || [];
+
+}
+
+async function showCollegeStudents() {
+
+  resourceMode = "college";
+
+  navigation = {
+    category: "College Students",
+    className: "",
+    paperType: ""
+  };
+
+  resetCollegeSelection();
+
+  setResourceView(
+    "College Students",
+    "Loading universities...",
+    resetResourceNavigation
+  );
+
+  updateBreadcrumb();
+  showResourcePanel();
+
+  try {
+
+    await loadCollegeData();
+    showUniversities();
+
+  } catch (error) {
+
+    console.error("College data loading error:", error);
+
+    setResourceView(
+      "Unable to load college information",
+      error.message || "Please refresh the page and try again.",
+      resetResourceNavigation
+    );
+
+  }
+
+}
+
+function showUniversities() {
+
+  resourceMode = "college";
+  resetCollegeSelection();
+
+  setResourceView(
+    "Select Your University",
+    "Choose your university to explore available courses and study materials.",
+    resetResourceNavigation
+  );
+
+  updateBreadcrumb();
+
+  if (!collegeData.universities.length) {
+
+    resourceDescription.textContent =
+      "No active universities have been added yet. Please check again later.";
+
+    showResourcePanel();
+    return;
+
+  }
+
+  collegeData.universities.forEach(university => {
+
+    const details = university.location
+      ? university.location
+      : "Explore available courses and resources.";
+
+    const option = createResourceOption(
+      "🏛️",
+      university.name,
+      details,
+      () => showCollegeCourses(university)
+    );
+
+    resourceOptions.appendChild(option);
+
+  });
+
+  showResourcePanel();
+
+}
+
+function showCollegeCourses(university) {
+
+  collegeSelection.university = university;
+  collegeSelection.course = null;
+  collegeSelection.semester = null;
+  collegeSelection.subject = null;
+  collegeSelection.resourceType = null;
+
+  const courses = collegeData.courses.filter(
+    course => course.university_id === university.id
+  );
+
+  setResourceView(
+    university.name,
+    "Select your course.",
+    showUniversities
+  );
+
+  updateBreadcrumb();
+
+  if (!courses.length) {
+
+    resourceDescription.textContent =
+      "No active courses are available for this university yet.";
+
+    showResourcePanel();
+    return;
+
+  }
+
+  courses.forEach(course => {
+
+    let details = course.course_code || "College course";
+
+    if (course.duration_years) {
+      details += " · " + course.duration_years + " year(s)";
+    }
+
+    const option = createResourceOption(
+      "🎓",
+      course.course_name,
+      details,
+      () => showCollegeSemesters(course)
+    );
+
+    resourceOptions.appendChild(option);
+
+  });
+
+  showResourcePanel();
+
+}
+
+function semesterDisplayName(semester) {
+
+  if (semester.level_name) return semester.level_name;
+
+  const type = semester.level_type || "Semester";
+
+  return type + " " + (semester.level_number || "");
+
+}
+
+function showCollegeSemesters(course) {
+
+  collegeSelection.course = course;
+  collegeSelection.semester = null;
+  collegeSelection.subject = null;
+  collegeSelection.resourceType = null;
+
+  const semesters = collegeData.semesters.filter(
+    semester => semester.course_id === course.id
+  );
+
+  setResourceView(
+    course.course_name,
+    "Choose your semester, year or academic level.",
+    () => showCollegeCourses(collegeSelection.university)
+  );
+
+  updateBreadcrumb();
+
+  if (!semesters.length) {
+
+    resourceDescription.textContent =
+      "No semesters or academic levels have been added for this course yet.";
+
+    showResourcePanel();
+    return;
+
+  }
+
+  semesters.forEach(semester => {
+
+    const option = createResourceOption(
+      "📖",
+      semesterDisplayName(semester),
+      "Explore subjects and study materials.",
+      () => showCollegeSubjects(semester)
+    );
+
+    resourceOptions.appendChild(option);
+
+  });
+
+  showResourcePanel();
+
+}
+
+function showCollegeSubjects(semester) {
+
+  collegeSelection.semester = semester;
+  collegeSelection.subject = null;
+  collegeSelection.resourceType = null;
+
+  const subjects = collegeData.subjects.filter(
+    subject => subject.semester_id === semester.id
+  );
+
+  setResourceView(
+    semesterDisplayName(semester),
+    "Select a subject to find its study resources.",
+    () => showCollegeSemesters(collegeSelection.course)
+  );
+
+  updateBreadcrumb();
+
+  if (!subjects.length) {
+
+    resourceDescription.textContent =
+      "No subjects have been added for this semester yet.";
+
+    showResourcePanel();
+    return;
+
+  }
+
+  subjects.forEach(subject => {
+
+    const details = subject.subject_code || "Study subject";
+
+    const option = createResourceOption(
+      "📘",
+      subject.subject_name,
+      details,
+      () => showCollegeResourceTypes(subject)
+    );
+
+    resourceOptions.appendChild(option);
+
+  });
+
+  showResourcePanel();
+
+}
+
+function showCollegeResourceTypes(subject) {
+
+  collegeSelection.subject = subject;
+  collegeSelection.resourceType = null;
+
+  setResourceView(
+    subject.subject_name,
+    "Choose the type of study material you want to access.",
+    () => showCollegeSubjects(collegeSelection.semester)
+  );
+
+  updateBreadcrumb();
+
+  collegeResourceTypes.forEach(type => {
+
+    const option = createResourceOption(
+      type.icon,
+      type.title,
+      type.description,
+      () => showCollegeResources(type.value)
+    );
+
+    resourceOptions.appendChild(option);
+
+  });
+
+  showResourcePanel();
+
+}
+
+async function showCollegeResources(typeValue) {
+
+  collegeSelection.resourceType = typeValue;
+
+  resourceOptions.replaceChildren();
+  paperResults.hidden = false;
+
+  const selectedType = collegeResourceTypes.find(
+    type => type.value === typeValue
+  );
+
+  resourceHeading.textContent =
+    selectedType.title + " – " + collegeSelection.subject.subject_name;
+
+  resourceDescription.textContent =
+    "Only approved study resources are displayed here.";
+
+  resourceBackBtn.hidden = false;
+  resourceBackBtn.onclick = () =>
+    showCollegeResourceTypes(collegeSelection.subject);
+
+  updateBreadcrumb();
+
+  paperListMessage.textContent = "Loading approved resources...";
+  studentPaperList.replaceChildren();
+
+  showResourcePanel();
+
+  try {
+
+    const { data, error } = await supabase
+      .from("college_resources")
+      .select(`
+        id,
+        subject_id,
+        resource_title,
+        resource_type,
+        description,
+        file_path,
+        external_url,
+        status,
+        created_at
+      `)
+      .eq("subject_id", collegeSelection.subject.id)
+      .eq("resource_type", typeValue)
+      .eq("status", "approved")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    renderCollegeResources(data || []);
+
+  } catch (error) {
+
+    console.error("College resource loading error:", error);
+
+    paperListMessage.textContent =
+      "Unable to load resources. Please try again later.";
+
+  }
+
+}
+
+function renderCollegeResources(resources) {
+
+  studentPaperList.replaceChildren();
+
+  if (!resources.length) {
+
+    paperListMessage.textContent =
+      "No approved resources are available for this subject yet. Please check again later.";
+
+    return;
+
+  }
+
+  paperListMessage.textContent =
+    resources.length + " approved resource(s) found.";
+
+  resources.forEach(resource => {
+
+    const card = document.createElement("article");
+    card.className = "paper-item";
+
+    const title = document.createElement("h3");
+    title.textContent = "📚 " + (
+      resource.resource_title || "Untitled Resource"
+    );
+
+    const meta = document.createElement("p");
+    meta.className = "paper-meta";
+    meta.textContent =
+      (collegeResourceTypes.find(
+        type => type.value === resource.resource_type
+      )?.title || "Study Resource") +
+      " · " + formatPaperDate(resource.created_at);
+
+    card.appendChild(title);
+    card.appendChild(meta);
+
+    if (resource.description) {
+
+      const description = document.createElement("p");
+      description.className = "paper-description";
+      description.textContent = resource.description;
+
+      card.appendChild(description);
+
+    }
+
+    if (resource.file_path) {
+
+      const openButton = document.createElement("button");
+      openButton.type = "button";
+      openButton.className = "paper-open-btn";
+      openButton.textContent = "Open Resource ↗️";
+
+      openButton.addEventListener("click", async () => {
+
+        const openedWindow = window.open("about:blank", "_blank");
+
+        if (!openedWindow) {
+          alert("Please allow pop-ups for OneHub to open this resource.");
+          return;
+        }
+
+        openedWindow.opener = null;
+
+        openButton.disabled = true;
+        openButton.textContent = "Preparing Resource...";
+
+        try {
+
+          const { data, error } = await supabase.storage
+            .from("college-resources")
+            .createSignedUrl(resource.file_path, 300);
+
+          if (error) throw error;
+
+          if (!data || !data.signedUrl) {
+            throw new Error("Unable to create a secure resource link.");
+          }
+
+          openedWindow.location.href = data.signedUrl;
+
+        } catch (error) {
+
+          console.error("College PDF opening error:", error);
+          openedWindow.close();
+
+          alert(error.message || "Unable to open this resource.");
+
+        } finally {
+
+          openButton.disabled = false;
+          openButton.textContent = "Open Resource ↗️";
+
+        }
+
+      });
+
+      card.appendChild(openButton);
+
+    } else if (resource.external_url) {
+
+      const linkButton = document.createElement("button");
+      linkButton.type = "button";
+      linkButton.className = "paper-open-btn";
+      linkButton.textContent = "Open External Resource ↗️";
+
+      linkButton.addEventListener("click", () => {
+
+        try {
+
+          const url = new URL(resource.external_url);
+
+          if (!["https:", "http:"].includes(url.protocol)) {
+            throw new Error("Invalid resource link.");
+          }
+
+          window.open(url.href, "_blank", "noopener,noreferrer");
+
+        } catch (error) {
+
+          alert("This resource link is invalid.");
+
+        }
+
+      });
+
+      card.appendChild(linkButton);
+
+    } else {
+
+      const unavailable = document.createElement("p");
+      unavailable.className = "paper-description";
+      unavailable.textContent = "Resource link is currently unavailable.";
+      card.appendChild(unavailable);
+
+    }
+
+    studentPaperList.appendChild(card);
+
+  });
+
+}
+
 /* CATEGORY BUTTON EVENTS */
 
 document.getElementById("schoolStudentsBtn")
@@ -1307,6 +1901,9 @@ document.getElementById("higherSecondaryBtn")
   .addEventListener("click", () => {
     showCategoryOptions("Higher Secondary");
   });
+
+document.getElementById("collegeStudentsBtn")
+  .addEventListener("click", showCollegeStudents);
 
 /* STUDENT LOGIN */
 
