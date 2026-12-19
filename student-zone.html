@@ -76,6 +76,7 @@ body{margin:0}
 .resource-source.online{color:#0f766e}
 .resource-source.approved{color:#4338ca}
 [hidden]{display:none!important}
+
 @media(max-width:600px){
 .student-page{padding:20px 14px}
 .student-hero{padding:32px 22px}
@@ -346,7 +347,8 @@ const studentPaperList=document.getElementById("studentPaperList");
 const paperTypes=[
 {value:"question_paper",title:"Question Papers",description:"Previous and practice question papers.",icon:"📄"},
 {value:"mock_test",title:"Mock Papers / Mock Tests",description:"Test your preparation with mock papers.",icon:"📝"},
-{value:"revision_paper",title:"Revision Papers",description:"Revise important topics and concepts.",icon:"📚"}
+{value:"revision_paper",title:"Revision Papers",description:"Revise important topics and concepts.",icon:"📚"},
+{value:"worksheet",title:"Worksheets",description:"Practice worksheets to improve your learning.",icon:"📑"}
 ];
 
 const collegeResourceTypes=[
@@ -532,7 +534,12 @@ resourceBackBtn.onclick=showClassOptions;
 
 updateBreadcrumb();
 
-paperTypes.forEach(t=>{
+/* Worksheets are available only for Classes 1–10 */
+const availableTypes=navigation.category==="School Students"
+?paperTypes
+:paperTypes.filter(t=>t.value!=="worksheet");
+
+availableTypes.forEach(t=>{
 resourceOptions.append(
 createResourceOption(t.icon,t.title,t.description,()=>showPapers(t.value))
 );
@@ -545,7 +552,8 @@ function paperTypeLabel(type){
 return({
 question_paper:"Question Paper",
 mock_test:"Mock Test",
-revision_paper:"Revision Paper"
+revision_paper:"Revision Paper",
+worksheet:"Worksheet"
 })[type]||"Study Paper";
 }
 
@@ -1062,7 +1070,6 @@ let onlineCount=0;
 let approvedError=false;
 let onlineError=false;
 
-/* Run both requests at the same time */
 const approvedPromise=supabase
 .from("college_resources")
 .select("id,subject_id,resource_title,resource_type,description,file_path,external_url,status,created_at")
@@ -1078,7 +1085,6 @@ approvedPromise,
 onlinePromise
 ]);
 
-/* Prevent old results from appearing after a new selection */
 if(collegeSelection.resourceType!==typeValue)return;
 
 if(approvedResult.status==="fulfilled"&&!approvedResult.value.error){
