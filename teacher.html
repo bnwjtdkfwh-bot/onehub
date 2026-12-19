@@ -159,6 +159,12 @@ button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+input[type="file"] {
+  background: #f8fafc;
+  cursor: pointer;
+}
+
 </style>
 </head>
 
@@ -259,34 +265,61 @@ button:disabled {
   <div class="status" id="approvalStatus"></div>
 
 
-  <!-- EXISTING SCHOOL UPLOAD SECTION -->
+  <!-- SCHOOL STUDY MATERIAL UPLOAD -->
 
   <section id="uploadSection" class="hidden">
 
+    <hr class="section-divider">
+
     <h2>School Study Material</h2>
 
-    <input id="paperTitle" placeholder="Paper Title">
+    <p class="info-text">
+      Upload question papers, mock tests, revision papers
+      and worksheets for school students.
+      All submissions require admin approval.
+    </p>
 
-    <input id="className" placeholder="Class (e.g. Class 10)">
+    <label>Paper / Worksheet Title</label>
+    <input id="paperTitle" placeholder="Enter title">
 
-    <input id="paperSubject" placeholder="Subject">
+    <label>Class</label>
+    <input id="className" placeholder="e.g. Class 10">
+
+    <label>Subject</label>
+    <input id="paperSubject" placeholder="Enter subject">
+
+    <label>Resource Type</label>
 
     <select id="paperType">
 
       <option value="question_paper">Question Paper</option>
-      <option value="mock_test">Mock Test</option>
-      <option value="revision_paper">Revision Paper</option>
+
+      <option value="mock_test">Mock Papers / Mock Tests</option>
+
+      <option value="revision_paper">Revision Papers</option>
+
+      <option value="worksheet">Worksheet</option>
 
     </select>
 
+    <label>Description</label>
     <input id="description"
       placeholder="Description (optional)">
 
     <label style="display:block;margin-top:18px;">
-      Select PDF file
+      Select Image, Word or PDF File
     </label>
 
-    <input id="paperFile" type="file" accept="application/pdf">
+    <input
+      id="paperFile"
+      type="file"
+      accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png,image/webp"
+    >
+
+    <p class="info-text" style="margin-top:10px;">
+      Accepted formats: PDF, DOC, DOCX, JPG, JPEG, PNG and WEBP.
+      Maximum file size: 10 MB.
+    </p>
 
     <button id="schoolUploadButton" onclick="uploadPaper()">
       Submit for Approval
@@ -295,7 +328,7 @@ button:disabled {
   </section>
 
 
-  <!-- NEW COLLEGE RESOURCE SECTION -->
+  <!-- COLLEGE RESOURCE UPLOAD -->
 
   <section id="collegeUploadSection" class="hidden">
 
@@ -330,6 +363,7 @@ button:disabled {
     </select>
 
     <label>Resource Type</label>
+
     <select id="collegeResourceType">
 
       <option value="">Select Resource Type</option>
@@ -358,6 +392,10 @@ button:disabled {
     <input id="collegeResourceFile"
       type="file"
       accept="application/pdf">
+
+    <p class="info-text">
+      PDF only. Maximum file size: 10 MB.
+    </p>
 
     <button id="collegeUploadButton"
       onclick="uploadCollegeResource()">
@@ -717,50 +755,93 @@ async function loadDashboard(user) {
 
 
 // ========================================
-// EXISTING SCHOOL PAPER UPLOAD
+// SCHOOL STUDY MATERIAL UPLOAD
+// PDF, DOC, DOCX, JPG, JPEG, PNG, WEBP
 // ========================================
 
 async function uploadPaper() {
 
-  const { data: authData } = await client.auth.getUser();
+  const button = $("schoolUploadButton");
+  const message = $("dashboardMessage");
 
-  const user = authData.user;
-
-  if (!user) {
-    $("dashboardMessage").textContent =
-      "Please log in again.";
-    return;
-  }
-
-  const title = $("paperTitle").value.trim();
-  const class_name = $("className").value.trim();
-  const subject = $("paperSubject").value.trim();
-  const paper_type = $("paperType").value;
-  const description = $("description").value.trim();
-  const file = $("paperFile").files[0];
-
-  if (!title || !class_name || !subject || !file) {
-    $("dashboardMessage").textContent =
-      "Please complete all required fields and select a PDF.";
-    return;
-  }
-
-  if (file.type !== "application/pdf") {
-    $("dashboardMessage").textContent =
-      "Only PDF files are allowed.";
-    return;
-  }
-
-  if (file.size > 10 * 1024 * 1024) {
-    $("dashboardMessage").textContent =
-      "PDF size must be 10 MB or less.";
-    return;
-  }
-
-  $("schoolUploadButton").disabled = true;
-  $("dashboardMessage").textContent = "Uploading PDF...";
+  button.disabled = true;
 
   try {
+
+    // Verify logged-in teacher
+
+    const { data: authData, error: authError } =
+      await client.auth.getUser();
+
+    if (authError || !authData.user) {
+      throw new Error("Please log in again.");
+    }
+
+    const user = authData.user;
+
+    // Verify teacher approval
+
+    const { data: teacher, error: teacherError } =
+      await client
+        .from("teachers")
+        .select("id, status")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (teacherError) throw teacherError;
+
+    if (!teacher || teacher.status !== "approved") {
+      throw new Error(
+        "Only approved teachers can upload materials."
+      );
+    }
+
+    // Get form values
+
+    const title = $("paperTitle").value.trim();
+    const class_name = $("className").value.trim();
+    const subject = $("paperSubject").value.trim();
+    const paper_type = $("paperType").value;
+    const description = $("description").value.trim();
+    const file = $("paperFile").files[0];
+
+    if (!title || !class_name || !subject || !file) {
+      throw new Error(
+        "Please complete all required fields and select a file."
+      );
+    }
+
+    // Validate file extension
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    const allowedTypes = {
+      pdf: "application/pdf",
+      doc: "application/msword",
+      docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      jpg: "image/jpeg",
+      jpeg: "image/jpeg",
+      png: "image/png",
+      webp: "image/webp"
+    };
+
+    if (!allowedTypes[extension]) {
+      throw new Error(
+        "Invalid file. Upload PDF, DOC, DOCX, JPG, JPEG, PNG or WEBP."
+      );
+    }
+
+    if (file.size === 0) {
+      throw new Error("The selected file is empty.");
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      throw new Error("File size must be 10 MB or less.");
+    }
+
+    message.textContent = "Uploading your study material...";
+
+    // Generate unique file path
 
     const safeName = file.name.replace(
       /[^a-zA-Z0-9._-]/g,
@@ -768,18 +849,22 @@ async function uploadPaper() {
     );
 
     const filePath =
-      user.id + "/" + crypto.randomUUID() + "-" + safeName;
+      user.id + "/" +
+      crypto.randomUUID() + "-" +
+      safeName;
+
+    // Upload to Supabase Storage
 
     const { error: uploadError } = await client.storage
       .from("question-papers")
       .upload(filePath, file, {
-        contentType: "application/pdf",
+        contentType: allowedTypes[extension],
         upsert: false
       });
 
-    if (uploadError) {
-      throw uploadError;
-    }
+    if (uploadError) throw uploadError;
+
+    // Save record in database
 
     const { error: insertError } = await client
       .from("question_papers")
@@ -794,17 +879,25 @@ async function uploadPaper() {
         status: "pending"
       });
 
+    // Delete uploaded file if database insert fails
+
     if (insertError) {
 
-      await client.storage
+      const { error: cleanupError } = await client.storage
         .from("question-papers")
         .remove([filePath]);
+
+      if (cleanupError) {
+        console.error("File cleanup failed:", cleanupError);
+      }
 
       throw insertError;
     }
 
-    $("dashboardMessage").textContent =
-      "Paper submitted successfully! It is now awaiting admin approval.";
+    message.textContent =
+      "Study material submitted successfully! It is now awaiting admin approval.";
+
+    // Clear form
 
     $("paperTitle").value = "";
     $("className").value = "";
@@ -814,12 +907,12 @@ async function uploadPaper() {
 
   } catch (error) {
 
-    $("dashboardMessage").textContent =
+    message.textContent =
       "Upload failed: " + error.message;
 
   } finally {
 
-    $("schoolUploadButton").disabled = false;
+    button.disabled = false;
 
   }
 }
@@ -1150,6 +1243,7 @@ $("collegeSemester").addEventListener(
 
 // ========================================
 // COLLEGE: UPLOAD RESOURCE
+// PDF ONLY
 // ========================================
 
 async function uploadCollegeResource() {
@@ -1172,8 +1266,7 @@ async function uploadCollegeResource() {
 
     const user = authData.user;
 
-
-    // Verify teacher approval again
+    // Verify teacher approval
 
     const { data: teacher, error: teacherError } =
       await client
@@ -1192,7 +1285,6 @@ async function uploadCollegeResource() {
       );
     }
 
-
     // Get form values
 
     const subjectId = $("collegeSubject").value;
@@ -1202,7 +1294,6 @@ async function uploadCollegeResource() {
       $("collegeResourceDescription").value.trim();
 
     const file = $("collegeResourceFile").files[0];
-
 
     // Validate form
 
@@ -1226,13 +1317,15 @@ async function uploadCollegeResource() {
       throw new Error("Only PDF files are allowed.");
     }
 
+    if (file.size === 0) {
+      throw new Error("The selected file is empty.");
+    }
+
     if (file.size > 10 * 1024 * 1024) {
       throw new Error("PDF size must be 10 MB or less.");
     }
 
-
     message.textContent = "Uploading college resource...";
-
 
     // Create unique file path
 
@@ -1247,7 +1340,6 @@ async function uploadCollegeResource() {
       "-" +
       safeName;
 
-
     // Upload PDF to Storage
 
     const { error: uploadError } = await client.storage
@@ -1260,7 +1352,6 @@ async function uploadCollegeResource() {
     if (uploadError) {
       throw uploadError;
     }
-
 
     // Insert database record
 
@@ -1286,24 +1377,25 @@ async function uploadCollegeResource() {
 
       });
 
-
     // Clean up uploaded file if database insert fails
 
     if (insertError) {
 
-      await client.storage
+      const { error: cleanupError } = await client.storage
         .from("college-resources")
         .remove([filePath]);
 
+      if (cleanupError) {
+        console.error("File cleanup failed:", cleanupError);
+      }
+
       throw insertError;
     }
-
 
     // Success
 
     message.textContent =
       "College resource submitted successfully! It is now awaiting admin approval.";
-
 
     // Clear form
 
