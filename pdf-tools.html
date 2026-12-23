@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#10172a">
 <title>PDF Tools | OneHub</title>
 
-<!-- PDF Libraries -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -15,20 +14,16 @@
 <style>
 :root{
   --bg:#f4f6fc;
-  --card:#ffffff;
+  --card:#fff;
   --text:#182238;
   --muted:#718096;
   --primary:#6258e8;
-  --primary2:#8177ff;
   --border:#e5e9f2;
-  --navy:#111a31;
-  --success:#15803d;
-  --danger:#dc2626;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:Inter,Arial,sans-serif;
+  font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
 }
@@ -45,22 +40,10 @@ header{
   justify-content:space-between;
   gap:15px;
 }
-.brand{
-  font-size:22px;
-  font-weight:800;
-  letter-spacing:-.5px;
-}
+.brand{font-size:23px;font-weight:800}
 .brand span{color:#9b96ff}
-header a{
-  color:#c9c7ff;
-  text-decoration:none;
-  font-size:14px;
-}
-main{
-  max-width:1100px;
-  margin:32px auto;
-  padding:0 18px 50px;
-}
+header a{color:#c9c7ff;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:32px auto;padding:0 18px 50px}
 .hero{
   background:linear-gradient(125deg,#242e59,#5145c9);
   color:white;
@@ -69,15 +52,8 @@ main{
   margin-bottom:28px;
   box-shadow:0 12px 35px #303b7020;
 }
-.hero h1{
-  font-size:clamp(27px,5vw,38px);
-  margin:0 0 10px;
-}
-.hero p{
-  color:#e0e2ff;
-  line-height:1.6;
-  margin:0;
-}
+.hero h1{font-size:clamp(27px,5vw,38px);margin:0 0 10px}
+.hero p{color:#e0e2ff;line-height:1.6;margin:0}
 .hero-tag{
   display:inline-block;
   background:#ffffff20;
@@ -87,10 +63,7 @@ main{
   font-size:12px;
   margin-bottom:15px;
 }
-.section-heading{
-  font-size:20px;
-  margin:28px 0 15px;
-}
+.section-heading{font-size:20px;margin:28px 0 15px}
 .tool-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -102,10 +75,10 @@ main{
   border-radius:17px;
   padding:20px;
   cursor:pointer;
-  transition:.2s;
   text-align:left;
   color:var(--text);
   width:100%;
+  transition:.2s;
 }
 .tool-card:hover{
   transform:translateY(-3px);
@@ -113,22 +86,15 @@ main{
   box-shadow:0 9px 25px #33315b12;
 }
 .tool-icon{
-  width:46px;
-  height:46px;
-  display:grid;
-  place-items:center;
+  width:46px;height:46px;
+  display:grid;place-items:center;
   background:#eeedff;
   border-radius:13px;
   font-size:23px;
   margin-bottom:14px;
 }
 .tool-card h3{font-size:16px;margin:0 0 7px}
-.tool-card p{
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.5;
-  margin:0;
-}
+.tool-card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
 .workspace{
   display:none;
   background:var(--card);
@@ -147,19 +113,14 @@ main{
   margin-bottom:15px;
 }
 .workspace h2{margin:0;font-size:22px}
-.close-btn{
-  background:#eef0f7;
-  color:#36415b;
-  padding:9px 13px;
-  margin:0;
-}
+.close-btn{background:#eef0f7;color:#36415b;padding:9px 13px;margin:0}
 .field-label{
   display:block;
   font-size:13px;
   font-weight:700;
   margin:17px 0 7px;
 }
-input,select,textarea{
+input,select{
   width:100%;
   padding:12px;
   border:1px solid #d9deea;
@@ -169,15 +130,8 @@ input,select,textarea{
   color:var(--text);
 }
 input[type=file]{background:#fafbff}
-input[type=color]{
-  height:45px;
-  padding:5px;
-}
-button{
-  border:0;
-  font:inherit;
-  cursor:pointer;
-}
+input[type=color]{height:45px;padding:5px}
+button{border:0;font:inherit;cursor:pointer}
 .primary-btn{
   background:var(--primary);
   color:white;
@@ -196,12 +150,7 @@ button{
   margin-top:10px;
 }
 button:disabled{opacity:.5;cursor:not-allowed}
-.hint{
-  font-size:13px;
-  line-height:1.6;
-  color:var(--muted);
-  margin-top:7px;
-}
+.hint{font-size:13px;line-height:1.6;color:var(--muted);margin-top:7px}
 .status{
   margin-top:14px;
   font-size:14px;
@@ -210,8 +159,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
   color:#475569;
   overflow-wrap:anywhere;
 }
-.status.success{color:var(--success)}
-.status.error{color:var(--danger)}
+.status.success{color:#15803d}
+.status.error{color:#dc2626}
 .progress{
   width:100%;
   height:7px;
@@ -222,8 +171,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   display:none;
 }
 .progress-bar{
-  width:0%;
-  height:100%;
+  width:0%;height:100%;
   background:var(--primary);
   transition:width .2s;
 }
@@ -234,23 +182,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
   font-size:13px;
   color:#5145c9;
   margin-top:14px;
+  line-height:1.6;
 }
-.editor-toolbar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:15px 0;
-}
+.editor-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
 .editor-toolbar button{
   background:#eef0f7;
   color:#28334b;
   padding:9px 12px;
   border-radius:8px;
 }
-.editor-toolbar button.selected{
-  background:var(--primary);
-  color:white;
-}
+.editor-toolbar button.selected{background:var(--primary);color:white}
 .canvas-wrap{
   position:relative;
   width:100%;
@@ -274,17 +215,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
   touch-action:none;
   cursor:crosshair;
 }
-.editor-help{
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.6;
-}
-footer{
-  text-align:center;
-  color:#8b94a8;
-  font-size:12px;
-  padding:20px;
-}
+.editor-help{font-size:13px;color:var(--muted);line-height:1.6}
+footer{text-align:center;color:#8b94a8;font-size:12px;padding:20px}
+
 @media(max-width:760px){
   .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   main{margin-top:20px}
@@ -309,233 +242,249 @@ footer{
 
 <main>
 
-  <section class="hero">
-    <div class="hero-tag">ONEHUB STUDENT TOOLS</div>
-    <h1>PDF Workspace</h1>
-    <p>Manage, convert and edit your documents with simple tools, all in one place.</p>
-  </section>
+<section class="hero">
+  <div class="hero-tag">ONEHUB STUDENT TOOLS</div>
+  <h1>PDF Workspace</h1>
+  <p>Manage, convert and edit your documents with simple tools, all in one place.</p>
+</section>
 
-  <h2 class="section-heading">Choose a PDF Tool</h2>
+<h2 class="section-heading">Choose a PDF Tool</h2>
 
-  <div class="tool-grid">
+<div class="tool-grid">
 
-    <button class="tool-card" onclick="openTool('merge')">
-      <div class="tool-icon">📚</div>
-      <h3>Merge PDF</h3>
-      <p>Combine multiple PDF files into one document.</p>
-    </button>
+<button class="tool-card" onclick="openTool('merge')">
+  <div class="tool-icon">📚</div>
+  <h3>Merge PDF</h3>
+  <p>Combine multiple PDF files into one document.</p>
+</button>
 
-    <button class="tool-card" onclick="openTool('split')">
-      <div class="tool-icon">✂️</div>
-      <h3>Split PDF</h3>
-      <p>Extract selected pages or page ranges.</p>
-    </button>
+<button class="tool-card" onclick="openTool('split')">
+  <div class="tool-icon">✂️</div>
+  <h3>Split PDF</h3>
+  <p>Extract selected pages or page ranges.</p>
+</button>
 
-    <button class="tool-card" onclick="openTool('compress')">
-      <div class="tool-icon">🗜️</div>
-      <h3>Compress PDF</h3>
-      <p>Reduce document size with quality options.</p>
-    </button>
+<button class="tool-card" onclick="openTool('compress')">
+  <div class="tool-icon">🗜️</div>
+  <h3>Compress PDF</h3>
+  <p>Reduce document size with quality options.</p>
+</button>
 
-    <button class="tool-card" onclick="openTool('imagepdf')">
-      <div class="tool-icon">🖼️</div>
-      <h3>Image to PDF</h3>
-      <p>Convert multiple images into a PDF file.</p>
-    </button>
+<button class="tool-card" onclick="openTool('imagepdf')">
+  <div class="tool-icon">🖼️</div>
+  <h3>Image to PDF</h3>
+  <p>Convert multiple images into a PDF file.</p>
+</button>
 
-    <button class="tool-card" onclick="openTool('pdfimage')">
-      <div class="tool-icon">🌄</div>
-      <h3>PDF to Image</h3>
-      <p>Convert PDF pages into PNG or JPG images.</p>
-    </button>
+<button class="tool-card" onclick="openTool('pdfimage')">
+  <div class="tool-icon">🌄</div>
+  <h3>PDF to Image</h3>
+  <p>Convert PDF pages into PNG or JPG images.</p>
+</button>
 
-    <button class="tool-card" onclick="openTool('word')">
-      <div class="tool-icon">📝</div>
-      <h3>PDF to Word</h3>
-      <p>Extract PDF text into an editable DOCX document.</p>
-    </button>
+<button class="tool-card" onclick="openTool('word')">
+  <div class="tool-icon">📝</div>
+  <h3>PDF to Word</h3>
+  <p>Extract PDF text into an editable DOCX document.</p>
+</button>
 
-    <button class="tool-card" onclick="openTool('edit')">
-      <div class="tool-icon">✏️</div>
-      <h3>Edit PDF</h3>
-      <p>Add text, draw and highlight on PDF pages.</p>
-    </button>
+<button class="tool-card" onclick="openTool('edit')">
+  <div class="tool-icon">✏️</div>
+  <h3>Edit PDF</h3>
+  <p>Add text, draw and highlight on PDF pages.</p>
+</button>
 
+</div>
+
+<!-- MERGE -->
+<section class="workspace" id="merge">
+  <div class="workspace-title">
+    <h2>📚 Merge PDF</h2>
+    <button class="close-btn" onclick="closeTools()">✕</button>
+  </div>
+  <p class="hint">Select two or more PDF files. Their selected order will be preserved.</p>
+  <label class="field-label">Choose PDF files</label>
+  <input id="mergeFiles" type="file" accept=".pdf,application/pdf" multiple>
+  <button class="primary-btn" onclick="mergePDFs()">Merge PDFs</button>
+  <div id="mergeStatus" class="status"></div>
+</section>
+
+<!-- SPLIT -->
+<section class="workspace" id="split">
+  <div class="workspace-title">
+    <h2>✂️ Split PDF</h2>
+    <button class="close-btn" onclick="closeTools()">✕</button>
+  </div>
+  <label class="field-label">Choose PDF</label>
+  <input id="splitFile" type="file" accept=".pdf,application/pdf">
+  <label class="field-label">Pages to extract</label>
+  <input id="pageRange" type="text" placeholder="Example: 1-3,5,8">
+  <p class="hint">Example: 1-3 extracts pages 1, 2 and 3. 1,3,5 extracts individual pages.</p>
+  <button class="primary-btn" onclick="splitPDF()">Extract Pages</button>
+  <div id="splitStatus" class="status"></div>
+</section>
+
+<!-- COMPRESS -->
+<section class="workspace" id="compress">
+  <div class="workspace-title">
+    <h2>🗜️ Smart PDF Compressor</h2>
+    <button class="close-btn" onclick="closeTools()">✕</button>
   </div>
 
-  <!-- MERGE -->
-  <section class="workspace" id="merge">
-    <div class="workspace-title">
-      <h2>📚 Merge PDF</h2>
-      <button class="close-btn" onclick="closeTools()">✕</button>
-    </div>
-    <p class="hint">Select two or more PDF files. Their selected order will be preserved.</p>
-    <label class="field-label">Choose PDF files</label>
-    <input id="mergeFiles" type="file" accept=".pdf,application/pdf" multiple>
-    <button class="primary-btn" onclick="mergePDFs()">Merge PDFs</button>
-    <div id="mergeStatus" class="status"></div>
-  </section>
+  <label class="field-label">Choose PDF</label>
+  <input id="compressFile" type="file" accept=".pdf,application/pdf">
 
-  <!-- SPLIT -->
-  <section class="workspace" id="split">
-    <div class="workspace-title">
-      <h2>✂️ Split PDF</h2>
-      <button class="close-btn" onclick="closeTools()">✕</button>
-    </div>
-    <label class="field-label">Choose PDF</label>
-    <input id="splitFile" type="file" accept=".pdf,application/pdf">
-    <label class="field-label">Pages to extract</label>
-    <input id="pageRange" type="text" placeholder="Example: 1-3,5,8">
-    <p class="hint">Example: 1-3 extracts pages 1, 2 and 3. 1,3,5 extracts individual pages.</p>
-    <button class="primary-btn" onclick="splitPDF()">Extract Pages</button>
-    <div id="splitStatus" class="status"></div>
-  </section>
+  <p class="hint">Select a PDF file. Processing capacity depends on your device and available memory.</p>
 
-  <!-- COMPRESS -->
-  <section class="workspace" id="compress">
-    <div class="workspace-title">
-      <h2>🗜️ Compress PDF</h2>
-      <button class="close-btn" onclick="closeTools()">✕</button>
-    </div>
-    <label class="field-label">Choose PDF</label>
-    <input id="compressFile" type="file" accept=".pdf,application/pdf">
+  <label class="field-label">Choose target size</label>
+  <select id="targetSize">
+    <option value="200">200 KB — Small</option>
+    <option value="500" selected>500 KB — Recommended</option>
+    <option value="1000">1 MB — Balanced</option>
+    <option value="2000">2 MB — High Quality</option>
+    <option value="5000">5 MB</option>
+    <option value="custom">Custom size</option>
+  </select>
 
-    <label class="field-label">Choose target size</label>
-    <select id="targetSize">
-      <option value="200">200 KB — Small</option>
-      <option value="500" selected>500 KB — Recommended</option>
-      <option value="1000">1 MB — Balanced</option>
-      <option value="2000">2 MB — High Quality</option>
-      <option value="custom">Custom size</option>
+  <div id="customSizeBox" style="display:none">
+    <label class="field-label">Custom target size (KB)</label>
+    <input id="customSize" type="number" min="50" max="50000" placeholder="Enter size in KB">
+  </div>
+
+  <label class="field-label">Compression quality</label>
+  <select id="compressionQuality">
+    <option value="smart" selected>Smart — Recommended</option>
+    <option value="high">High Quality</option>
+    <option value="balanced">Balanced</option>
+    <option value="small">Smallest Size</option>
+  </select>
+
+  <div class="drop-note">
+    This free browser-based version processes PDFs locally on your device. It has no fixed input file-size or page-count restriction, but very large files may fail if your device runs out of memory. Compressed pages are converted into images, so searchable text, links, forms and accessibility information may be lost. Always keep your original PDF.
+  </div>
+
+  <button class="primary-btn" id="compressButton" onclick="compressPDF()">Compress PDF</button>
+
+  <div class="progress" id="compressProgress">
+    <div class="progress-bar" id="compressBar"></div>
+  </div>
+
+  <div id="compressStatus" class="status"></div>
+</section>
+
+<!-- IMAGE TO PDF -->
+<section class="workspace" id="imagepdf">
+  <div class="workspace-title">
+    <h2>🖼️ Image to PDF</h2>
+    <button class="close-btn" onclick="closeTools()">✕</button>
+  </div>
+  <p class="hint">Select multiple JPG or PNG images to combine into a single PDF.</p>
+  <label class="field-label">Choose images</label>
+  <input id="imageFiles" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple>
+  <label class="field-label">Page size</label>
+  <select id="imagePageSize">
+    <option value="a4">A4</option>
+    <option value="letter">Letter</option>
+    <option value="image">Fit to image</option>
+  </select>
+  <button class="primary-btn" onclick="imagesToPDF()">Convert Images to PDF</button>
+  <div id="imagePDFStatus" class="status"></div>
+</section>
+
+<!-- PDF TO IMAGE -->
+<section class="workspace" id="pdfimage">
+  <div class="workspace-title">
+    <h2>🌄 PDF to Image</h2>
+    <button class="close-btn" onclick="closeTools()">✕</button>
+  </div>
+  <label class="field-label">Choose PDF</label>
+  <input id="pdfImageFile" type="file" accept=".pdf,application/pdf">
+  <label class="field-label">Image format</label>
+  <select id="imageFormat">
+    <option value="png">PNG — Higher quality</option>
+    <option value="jpeg">JPG — Smaller file size</option>
+  </select>
+  <label class="field-label">Image quality</label>
+  <select id="imageQuality">
+    <option value="1">Standard</option>
+    <option value="1.5" selected>High</option>
+    <option value="2">Very High</option>
+  </select>
+  <button class="primary-btn" onclick="pdfToImages()">Convert PDF to Images</button>
+  <div id="pdfImageStatus" class="status"></div>
+</section>
+
+<!-- PDF TO WORD -->
+<section class="workspace" id="word">
+  <div class="workspace-title">
+    <h2>📝 PDF to Word</h2>
+    <button class="close-btn" onclick="closeTools()">✕</button>
+  </div>
+  <label class="field-label">Choose PDF</label>
+  <input id="wordFile" type="file" accept=".pdf,application/pdf">
+  <div class="drop-note">
+    This tool extracts selectable text and creates an editable Word document. Complex formatting, tables and scanned documents may not convert perfectly. OCR is not included.
+  </div>
+  <button class="primary-btn" onclick="pdfToWord()">Convert to Word</button>
+  <div id="wordStatus" class="status"></div>
+</section>
+
+<!-- EDIT PDF -->
+<section class="workspace" id="edit">
+  <div class="workspace-title">
+    <h2>✏️ Edit PDF</h2>
+    <button class="close-btn" onclick="closeTools()">✕</button>
+  </div>
+
+  <label class="field-label">Choose PDF</label>
+  <input id="editFile" type="file" accept=".pdf,application/pdf">
+  <button class="primary-btn" onclick="loadEditor()">Open PDF Editor</button>
+
+  <div id="editorArea" style="display:none;margin-top:20px">
+
+    <label class="field-label">Select page</label>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="secondary-btn" onclick="changeEditorPage(-1)">← Previous</button>
+      <span id="editorPageLabel">Page 1</span>
+      <button class="secondary-btn" onclick="changeEditorPage(1)">Next →</button>
+    </div>
+
+    <div class="editor-toolbar">
+      <button id="toolText" class="selected" onclick="setEditorMode('text')">Add Text</button>
+      <button id="toolDraw" onclick="setEditorMode('draw')">Draw</button>
+      <button id="toolHighlight" onclick="setEditorMode('highlight')">Highlight</button>
+      <button onclick="clearEditorPage()">Clear Page Marks</button>
+    </div>
+
+    <label class="field-label">Text to add</label>
+    <input id="editorText" type="text" placeholder="Type your text here">
+
+    <label class="field-label">Text / drawing colour</label>
+    <input id="editorColor" type="color" value="#e53935">
+
+    <label class="field-label">Text size</label>
+    <select id="editorFontSize">
+      <option value="16">Small</option>
+      <option value="24" selected>Medium</option>
+      <option value="32">Large</option>
+      <option value="42">Extra Large</option>
     </select>
 
-    <div id="customSizeBox" style="display:none">
-      <label class="field-label">Custom target size (KB)</label>
-      <input id="customSize" type="number" min="50" max="50000" placeholder="Enter size in KB">
+    <p class="editor-help">
+      Add Text: type your text, then tap the page.<br>
+      Draw: drag your finger or mouse across the page.<br>
+      Highlight: drag across an area.
+    </p>
+
+    <div class="canvas-wrap">
+      <canvas id="editorBase"></canvas>
+      <canvas id="editorOverlay"></canvas>
     </div>
 
-    <div class="drop-note">
-      Compression works by converting PDF pages into optimised images. Text may no longer be selectable, and quality may decrease. Keep your original file.
-    </div>
-    <button class="primary-btn" id="compressButton" onclick="compressPDF()">Compress PDF</button>
-    <div class="progress" id="compressProgress"><div class="progress-bar" id="compressBar"></div></div>
-    <div id="compressStatus" class="status"></div>
-  </section>
-
-  <!-- IMAGE TO PDF -->
-  <section class="workspace" id="imagepdf">
-    <div class="workspace-title">
-      <h2>🖼️ Image to PDF</h2>
-      <button class="close-btn" onclick="closeTools()">✕</button>
-    </div>
-    <p class="hint">Select multiple images to combine them into a single PDF. Their selection order will be used.</p>
-    <label class="field-label">Choose images</label>
-    <input id="imageFiles" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple>
-    <label class="field-label">Page size</label>
-    <select id="imagePageSize">
-      <option value="a4">A4</option>
-      <option value="letter">Letter</option>
-      <option value="image">Fit to image</option>
-    </select>
-    <button class="primary-btn" onclick="imagesToPDF()">Convert Images to PDF</button>
-    <div id="imagePDFStatus" class="status"></div>
-  </section>
-
-  <!-- PDF TO IMAGE -->
-  <section class="workspace" id="pdfimage">
-    <div class="workspace-title">
-      <h2>🌄 PDF to Image</h2>
-      <button class="close-btn" onclick="closeTools()">✕</button>
-    </div>
-    <label class="field-label">Choose PDF</label>
-    <input id="pdfImageFile" type="file" accept=".pdf,application/pdf">
-    <label class="field-label">Image format</label>
-    <select id="imageFormat">
-      <option value="png">PNG — Higher quality</option>
-      <option value="jpeg">JPG — Smaller file size</option>
-    </select>
-    <label class="field-label">Image quality</label>
-    <select id="imageQuality">
-      <option value="1">Standard</option>
-      <option value="1.5" selected>High</option>
-      <option value="2">Very High</option>
-    </select>
-    <button class="primary-btn" onclick="pdfToImages()">Convert PDF to Images</button>
-    <div id="pdfImageStatus" class="status"></div>
-  </section>
-
-  <!-- PDF TO WORD -->
-  <section class="workspace" id="word">
-    <div class="workspace-title">
-      <h2>📝 PDF to Word</h2>
-      <button class="close-btn" onclick="closeTools()">✕</button>
-    </div>
-    <label class="field-label">Choose PDF</label>
-    <input id="wordFile" type="file" accept=".pdf,application/pdf">
-    <div class="drop-note">
-      This tool extracts selectable text and creates an editable Word document. Complex formatting, tables and scanned documents may not convert perfectly. OCR is not included in this version.
-    </div>
-    <button class="primary-btn" onclick="pdfToWord()">Convert to Word</button>
-    <div id="wordStatus" class="status"></div>
-  </section>
-
-  <!-- EDIT PDF -->
-  <section class="workspace" id="edit">
-    <div class="workspace-title">
-      <h2>✏️ Edit PDF</h2>
-      <button class="close-btn" onclick="closeTools()">✕</button>
-    </div>
-
-    <label class="field-label">Choose PDF</label>
-    <input id="editFile" type="file" accept=".pdf,application/pdf">
-
-    <button class="primary-btn" onclick="loadEditor()">Open PDF Editor</button>
-
-    <div id="editorArea" style="display:none;margin-top:20px">
-
-      <label class="field-label">Select page</label>
-      <div style="display:flex;gap:10px;align-items:center">
-        <button class="secondary-btn" onclick="changeEditorPage(-1)">← Previous</button>
-        <span id="editorPageLabel">Page 1</span>
-        <button class="secondary-btn" onclick="changeEditorPage(1)">Next →</button>
-      </div>
-
-      <div class="editor-toolbar">
-        <button id="toolText" class="selected" onclick="setEditorMode('text')">Add Text</button>
-        <button id="toolDraw" onclick="setEditorMode('draw')">Draw</button>
-        <button id="toolHighlight" onclick="setEditorMode('highlight')">Highlight</button>
-        <button onclick="clearEditorPage()">Clear Page Marks</button>
-      </div>
-
-      <label class="field-label">Text to add</label>
-      <input id="editorText" type="text" placeholder="Type your text here">
-
-      <label class="field-label">Text / drawing colour</label>
-      <input id="editorColor" type="color" value="#e53935">
-
-      <label class="field-label">Text size</label>
-      <select id="editorFontSize">
-        <option value="16">Small</option>
-        <option value="24" selected>Medium</option>
-        <option value="32">Large</option>
-        <option value="42">Extra Large</option>
-      </select>
-
-      <p class="editor-help">
-        Add Text: type your text, then tap the page where it should appear.<br>
-        Draw: drag your finger or mouse across the page.<br>
-        Highlight: drag across an area to highlight it.
-      </p>
-
-      <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="editorBase"></canvas>
-        <canvas id="editorOverlay"></canvas>
-      </div>
-
-      <button class="primary-btn" onclick="saveEditedPDF()">Download Edited PDF</button>
-      <div id="editStatus" class="status"></div>
-    </div>
-  </section>
+    <button class="primary-btn" onclick="saveEditedPDF()">Download Edited PDF</button>
+    <div id="editStatus" class="status"></div>
+  </div>
+</section>
 
 </main>
 
@@ -545,6 +494,7 @@ footer{
 </footer>
 
 <script>
+
 pdfjsLib.GlobalWorkerOptions.workerSrc =
 "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
@@ -555,14 +505,17 @@ function openTool(id){
   $(id).classList.add("active");
   $(id).scrollIntoView({behavior:"smooth",block:"start"});
 }
+
 function closeTools(){
   document.querySelectorAll(".workspace").forEach(el=>el.classList.remove("active"));
 }
+
 function setStatus(id,message,type=""){
   const el=$(id);
   el.textContent=message;
   el.className="status "+type;
 }
+
 function downloadBlob(blob,name){
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
@@ -571,20 +524,27 @@ function downloadBlob(blob,name){
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
-function readFile(file){return file.arrayBuffer()}
+
+function readFile(file){
+  return file.arrayBuffer();
+}
+
 function checkPDF(file){
   if(!file)throw Error("Please select a PDF file.");
-  if(!file.name.toLowerCase().endsWith(".pdf") && file.type!=="application/pdf"){
+  if(!file.name.toLowerCase().endsWith(".pdf")&&file.type!=="application/pdf"){
     throw Error("Please select a valid PDF file.");
   }
 }
+
 function parsePages(text,total){
   const pages=new Set();
+
   for(const part of text.split(",")){
     const p=part.trim();
     if(!p)continue;
+
     if(/^\d+-\d+$/.test(p)){
       const [a,b]=p.split("-").map(Number);
       if(a<1||b<a||b>total)throw Error("Invalid page range: "+p);
@@ -597,6 +557,7 @@ function parsePages(text,total){
       throw Error("Please enter a valid page range.");
     }
   }
+
   return [...pages].sort((a,b)=>a-b);
 }
 
@@ -605,18 +566,29 @@ async function mergePDFs(){
   try{
     const files=[...$("mergeFiles").files];
     if(files.length<2)throw Error("Select at least two PDF files.");
+
     setStatus("mergeStatus","Merging PDFs...");
     const merged=await PDFLib.PDFDocument.create();
+
     for(const file of files){
       checkPDF(file);
       const pdf=await PDFLib.PDFDocument.load(await readFile(file));
       const pages=await merged.copyPages(pdf,pdf.getPageIndices());
       pages.forEach(p=>merged.addPage(p));
     }
+
     const bytes=await merged.save();
-    downloadBlob(new Blob([bytes],{type:"application/pdf"}),"onehub-merged.pdf");
+
+    downloadBlob(
+      new Blob([bytes],{type:"application/pdf"}),
+      "onehub-merged.pdf"
+    );
+
     setStatus("mergeStatus","PDFs merged successfully!","success");
-  }catch(e){setStatus("mergeStatus","Error: "+e.message,"error")}
+
+  }catch(e){
+    setStatus("mergeStatus","Error: "+e.message,"error");
+  }
 }
 
 /* 2. SPLIT PDF */
@@ -624,120 +596,332 @@ async function splitPDF(){
   try{
     const file=$("splitFile").files[0];
     checkPDF(file);
+
     const source=await PDFLib.PDFDocument.load(await readFile(file));
     const pages=parsePages($("pageRange").value,source.getPageCount());
+
     if(!pages.length)throw Error("Enter the pages to extract.");
+
     setStatus("splitStatus","Extracting pages...");
+
     const output=await PDFLib.PDFDocument.create();
     const copied=await output.copyPages(source,pages);
     copied.forEach(p=>output.addPage(p));
+
     const bytes=await output.save();
-    downloadBlob(new Blob([bytes],{type:"application/pdf"}),"onehub-extracted.pdf");
+
+    downloadBlob(
+      new Blob([bytes],{type:"application/pdf"}),
+      "onehub-extracted.pdf"
+    );
+
     setStatus("splitStatus","Selected pages extracted successfully!","success");
-  }catch(e){setStatus("splitStatus","Error: "+e.message,"error")}
+
+  }catch(e){
+    setStatus("splitStatus","Error: "+e.message,"error");
+  }
 }
 
-/* 3. COMPRESSION */
+/* 3. SMART PDF COMPRESSION */
+
 $("targetSize").addEventListener("change",()=>{
-  $("customSizeBox").style.display=$("targetSize").value==="custom"?"block":"none";
+  $("customSizeBox").style.display =
+    $("targetSize").value === "custom" ? "block" : "none";
 });
 
+function updateCompressionProgress(percent){
+  $("compressBar").style.width =
+    Math.min(100,Math.max(0,percent)) + "%";
+}
+
+async function createCompressedPDF(pdf,profile,attempt,totalAttempts){
+
+  const output=await PDFLib.PDFDocument.create();
+
+  for(let i=1;i<=pdf.numPages;i++){
+
+    setStatus(
+      "compressStatus",
+      `Attempt ${attempt}/${totalAttempts}\nProcessing page ${i} of ${pdf.numPages}...`
+    );
+
+    const page=await pdf.getPage(i);
+    const originalViewport=page.getViewport({scale:1});
+
+    const maxPixels=6000000;
+    let scale=profile.scale;
+
+    const estimatedPixels=
+      originalViewport.width*
+      originalViewport.height*
+      scale*scale;
+
+    if(estimatedPixels>maxPixels){
+      scale*=Math.sqrt(maxPixels/estimatedPixels);
+    }
+
+    const viewport=page.getViewport({scale});
+
+    const canvas=document.createElement("canvas");
+
+    canvas.width=Math.max(1,Math.ceil(viewport.width));
+    canvas.height=Math.max(1,Math.ceil(viewport.height));
+
+    const context=canvas.getContext("2d",{alpha:false});
+
+    if(!context){
+      throw Error("Your browser could not create the PDF canvas.");
+    }
+
+    context.fillStyle="#ffffff";
+    context.fillRect(0,0,canvas.width,canvas.height);
+
+    try{
+
+      await page.render({
+        canvasContext:context,
+        viewport
+      }).promise;
+
+      const blob=await new Promise(resolve=>{
+        canvas.toBlob(
+          resolve,
+          "image/jpeg",
+          profile.quality
+        );
+      });
+
+      if(!blob){
+        throw Error("Could not process page "+i);
+      }
+
+      const imageBytes=await blob.arrayBuffer();
+      const embedded=await output.embedJpg(imageBytes);
+
+      const outputPage=output.addPage([
+        originalViewport.width,
+        originalViewport.height
+      ]);
+
+      outputPage.drawImage(embedded,{
+        x:0,
+        y:0,
+        width:originalViewport.width,
+        height:originalViewport.height
+      });
+
+    }finally{
+
+      canvas.width=0;
+      canvas.height=0;
+
+      page.cleanup();
+
+    }
+
+    const progress=
+      ((attempt-1+i/pdf.numPages)/totalAttempts)*100;
+
+    updateCompressionProgress(progress);
+  }
+
+  return await output.save({
+    useObjectStreams:true,
+    addDefaultPage:false
+  });
+}
+
 async function compressPDF(){
+
   const button=$("compressButton");
-  const progress=$("compressProgress");
-  const bar=$("compressBar");
+  let pdf=null;
+
   try{
+
     const file=$("compressFile").files[0];
     checkPDF(file);
 
     let target=Number($("targetSize").value);
+
     if($("targetSize").value==="custom"){
+
       target=Number($("customSize").value);
-      if(!Number.isFinite(target)||target<50||target>50000){
-        throw Error("Enter a custom target between 50 KB and 50000 KB.");
+
+      if(
+        !Number.isFinite(target)||
+        target<50||
+        target>50000
+      ){
+        throw Error("Enter a target between 50 KB and 50000 KB.");
       }
     }
 
-    if(file.size>35*1024*1024){
-      throw Error("This file is over 35 MB. Please use a smaller PDF to avoid browser memory issues.");
+    if(file.size>50*1024*1024){
+
+      const proceed=confirm(
+        "This PDF is "+(file.size/1024/1024).toFixed(1)+
+        " MB.\n\nLarge files may require substantial memory and processing time. Your device may not complete this job.\n\nContinue?"
+      );
+
+      if(!proceed)return;
     }
 
     button.disabled=true;
-    progress.style.display="block";
-    bar.style.width="0%";
-    setStatus("compressStatus","Reading PDF...");
 
-    const pdf=await pdfjsLib.getDocument({data:await readFile(file)}).promise;
-    if(pdf.numPages>60)throw Error("This version supports up to 60 pages per compression job.");
+    $("compressProgress").style.display="block";
+    updateCompressionProgress(0);
+
+    setStatus(
+      "compressStatus",
+      "Reading your PDF. Please keep this page open..."
+    );
+
+    const fileData=await file.arrayBuffer();
+
+    pdf=await pdfjsLib.getDocument({
+      data:new Uint8Array(fileData)
+    }).promise;
+
+    if(!pdf.numPages){
+      throw Error("No pages were found in this PDF.");
+    }
 
     const originalKB=file.size/1024;
     const targetBytes=target*1024;
-    let finalBytes=null;
-    let chosenQuality=0.72;
 
-    // Re-render pages with progressively lower image quality.
-    const attempts=[
-      {scale:1.35,quality:0.82},
-      {scale:1.15,quality:0.72},
-      {scale:0.95,quality:0.62},
-      {scale:0.78,quality:0.52},
-      {scale:0.65,quality:0.42}
+    const qualityMode=$("compressionQuality").value;
+
+    const allProfiles=[
+      {scale:1.00,quality:0.78},
+      {scale:0.85,quality:0.65},
+      {scale:0.70,quality:0.52},
+      {scale:0.58,quality:0.40},
+      {scale:0.45,quality:0.30}
     ];
 
-    for(let attempt=0;attempt<attempts.length;attempt++){
-      const setting=attempts[attempt];
-      const output=await PDFLib.PDFDocument.create();
+    let profiles=allProfiles;
 
-      for(let i=1;i<=pdf.numPages;i++){
-        const page=await pdf.getPage(i);
-        const viewport=page.getViewport({scale:setting.scale});
-        const canvas=document.createElement("canvas");
-        canvas.width=Math.ceil(viewport.width);
-        canvas.height=Math.ceil(viewport.height);
-        const ctx=canvas.getContext("2d");
-        await page.render({canvasContext:ctx,viewport}).promise;
+    if(qualityMode==="high"){
+      profiles=[
+        {scale:1.20,quality:0.85},
+        {scale:1.00,quality:0.78},
+        {scale:0.90,quality:0.68}
+      ];
+    }
 
-        const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",setting.quality));
-        if(!blob)throw Error("Could not compress page "+i);
+    if(qualityMode==="balanced"){
+      profiles=[
+        {scale:0.90,quality:0.68},
+        {scale:0.75,quality:0.55},
+        {scale:0.60,quality:0.42},
+        {scale:0.48,quality:0.32}
+      ];
+    }
 
-        const jpg=await blob.arrayBuffer();
-        const image=await output.embedJpg(jpg);
-        const size=page.getViewport({scale:1});
-        const newPage=output.addPage([size.width,size.height]);
-        newPage.drawImage(image,{x:0,y:0,width:size.width,height:size.height});
+    if(qualityMode==="small"){
+      profiles=[
+        {scale:0.65,quality:0.48},
+        {scale:0.52,quality:0.36},
+        {scale:0.40,quality:0.25},
+        {scale:0.32,quality:0.20}
+      ];
+    }
 
-        canvas.width=1;
-        canvas.height=1;
-        bar.style.width=Math.round(((attempt*pdf.numPages+i)/(attempts.length*pdf.numPages))*100)+"%";
-        setStatus("compressStatus",`Optimising page ${i} of ${pdf.numPages} (attempt ${attempt+1}/${attempts.length})...`);
+    let bestBytes=null;
+    let achieved=false;
+
+    for(let attempt=0;attempt<profiles.length;attempt++){
+
+      const currentBytes=await createCompressedPDF(
+        pdf,
+        profiles[attempt],
+        attempt+1,
+        profiles.length
+      );
+
+      if(!bestBytes||currentBytes.length<bestBytes.length){
+        bestBytes=currentBytes;
       }
 
-      finalBytes=await output.save();
-      chosenQuality=setting.quality;
-      if(finalBytes.length<=targetBytes)break;
+      if(currentBytes.length<=targetBytes){
+        bestBytes=currentBytes;
+        achieved=true;
+        break;
+      }
+
     }
 
-    const result=new Blob([finalBytes],{type:"application/pdf"});
-    downloadBlob(result,"onehub-compressed.pdf");
-    bar.style.width="100%";
-
-    const afterKB=finalBytes.length/1024;
-    const difference=originalKB-afterKB;
-    let resultText=`Original size: ${originalKB.toFixed(1)} KB\nNew size: ${afterKB.toFixed(1)} KB\nRequested target: ${target} KB\n`;
-
-    if(afterKB<=target){
-      resultText+="Your requested target was achieved.";
-    }else{
-      resultText+="The target could not be reached with the available quality settings. The best result has been downloaded.";
+    if(!bestBytes){
+      throw Error("Could not create the compressed PDF.");
     }
-    resultText+=difference>0
-      ?`\nSize reduced by ${((difference/originalKB)*100).toFixed(1)}%.`
-      :"\nThe new file is not smaller than the original.";
-    resultText+="\n\nNote: This compressed PDF contains page images. Text selection and search may no longer work.";
-    setStatus("compressStatus",resultText,"success");
-  }catch(e){
-    setStatus("compressStatus","Error: "+e.message,"error");
+
+    const afterKB=bestBytes.length/1024;
+
+    if(bestBytes.length>=file.size){
+
+      downloadBlob(
+        new Blob([fileData],{type:"application/pdf"}),
+        "onehub-original.pdf"
+      );
+
+      updateCompressionProgress(100);
+
+      setStatus(
+        "compressStatus",
+        "This PDF could not be reduced with the available settings.\n\nOriginal size: "+
+        originalKB.toFixed(1)+
+        " KB\nBest compressed attempt: "+
+        afterKB.toFixed(1)+
+        " KB\n\nYour original PDF has been downloaded instead.",
+        "error"
+      );
+
+      return;
+    }
+
+    downloadBlob(
+      new Blob([bestBytes],{type:"application/pdf"}),
+      "onehub-compressed.pdf"
+    );
+
+    updateCompressionProgress(100);
+
+    const reduction=
+      ((originalKB-afterKB)/originalKB)*100;
+
+    let message=
+      "Compression completed!\n\n"+
+      "Original size: "+originalKB.toFixed(1)+" KB\n"+
+      "Compressed size: "+afterKB.toFixed(1)+" KB\n"+
+      "Requested target: "+target+" KB\n"+
+      "Size reduction: "+reduction.toFixed(1)+"%\n\n";
+
+    message+=achieved
+      ?"Your requested target size was achieved."
+      :"The requested target could not be reached. The best available result has been downloaded.";
+
+    message+=
+      "\n\nNote: Pages were converted into images. Selectable text, search, links, forms and accessibility information may be lost.";
+
+    setStatus("compressStatus",message,"success");
+
+  }catch(error){
+
+    setStatus(
+      "compressStatus",
+      "Compression failed: "+error.message+
+      "\n\nTry again with a smaller PDF or a device with more available memory.",
+      "error"
+    );
+
   }finally{
+
+    if(pdf){
+      try{
+        await pdf.destroy();
+      }catch(error){}
+    }
+
     button.disabled=false;
   }
 }
@@ -747,20 +931,26 @@ async function imagesToPDF(){
   try{
     const files=[...$("imageFiles").files];
     if(!files.length)throw Error("Select at least one image.");
+
     const output=await PDFLib.PDFDocument.create();
     const pageSize=$("imagePageSize").value;
+
     setStatus("imagePDFStatus","Creating PDF...");
 
     for(const file of files){
+
       if(!["image/jpeg","image/png"].includes(file.type)){
         throw Error("Only JPG and PNG images are supported.");
       }
+
       const bytes=await readFile(file);
+
       const image=file.type==="image/png"
         ?await output.embedPng(bytes)
         :await output.embedJpg(bytes);
 
       let width,height;
+
       if(pageSize==="image"){
         width=image.width;
         height=image.height;
@@ -772,12 +962,15 @@ async function imagesToPDF(){
 
       const page=output.addPage([width,height]);
       const margin=24;
+
       const ratio=Math.min(
         (width-margin*2)/image.width,
         (height-margin*2)/image.height
       );
+
       const w=image.width*ratio;
       const h=image.height*ratio;
+
       page.drawImage(image,{
         x:(width-w)/2,
         y:(height-h)/2,
@@ -787,69 +980,128 @@ async function imagesToPDF(){
     }
 
     const bytes=await output.save();
-    downloadBlob(new Blob([bytes],{type:"application/pdf"}),"onehub-images.pdf");
+
+    downloadBlob(
+      new Blob([bytes],{type:"application/pdf"}),
+      "onehub-images.pdf"
+    );
+
     setStatus("imagePDFStatus","Images converted into PDF successfully!","success");
-  }catch(e){setStatus("imagePDFStatus","Error: "+e.message,"error")}
+
+  }catch(e){
+    setStatus("imagePDFStatus","Error: "+e.message,"error");
+  }
 }
 
 /* 5. PDF TO IMAGE */
 async function pdfToImages(){
+  let pdf=null;
+
   try{
     const file=$("pdfImageFile").files[0];
     checkPDF(file);
-    if(file.size>35*1024*1024)throw Error("Please choose a PDF smaller than 35 MB.");
+
     setStatus("pdfImageStatus","Preparing images...");
 
-    const pdf=await pdfjsLib.getDocument({data:await readFile(file)}).promise;
-    if(pdf.numPages>60)throw Error("This version supports up to 60 pages.");
+    pdf=await pdfjsLib.getDocument({
+      data:new Uint8Array(await readFile(file))
+    }).promise;
+
     const format=$("imageFormat").value;
     const scale=Number($("imageQuality").value);
     const zip=new JSZip();
 
     for(let i=1;i<=pdf.numPages;i++){
+
       setStatus("pdfImageStatus",`Converting page ${i} of ${pdf.numPages}...`);
+
       const page=await pdf.getPage(i);
       const viewport=page.getViewport({scale});
+
       const canvas=document.createElement("canvas");
       canvas.width=Math.ceil(viewport.width);
       canvas.height=Math.ceil(viewport.height);
-      await page.render({
-        canvasContext:canvas.getContext("2d"),
-        viewport
-      }).promise;
 
-      const mime=format==="png"?"image/png":"image/jpeg";
-      const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,0.9));
-      if(!blob)throw Error("Could not convert page "+i);
-      zip.file(`onehub-page-${i}.${format}`,blob);
-      canvas.width=1;
-      canvas.height=1;
+      try{
+
+        await page.render({
+          canvasContext:canvas.getContext("2d"),
+          viewport
+        }).promise;
+
+        const mime=format==="png"?"image/png":"image/jpeg";
+
+        const blob=await new Promise(resolve=>{
+          canvas.toBlob(resolve,mime,0.9);
+        });
+
+        if(!blob)throw Error("Could not convert page "+i);
+
+        zip.file(`onehub-page-${i}.${format}`,blob);
+
+      }finally{
+
+        canvas.width=0;
+        canvas.height=0;
+        page.cleanup();
+
+      }
     }
 
     setStatus("pdfImageStatus","Preparing ZIP download...");
+
     const zipBlob=await zip.generateAsync({type:"blob"});
+
     downloadBlob(zipBlob,"onehub-pdf-images.zip");
-    setStatus("pdfImageStatus","Conversion complete! All images are inside the downloaded ZIP file.","success");
-  }catch(e){setStatus("pdfImageStatus","Error: "+e.message,"error")}
+
+    setStatus(
+      "pdfImageStatus",
+      "Conversion complete! All images are inside the downloaded ZIP file.",
+      "success"
+    );
+
+  }catch(e){
+    setStatus("pdfImageStatus","Error: "+e.message,"error");
+  }finally{
+    if(pdf){
+      try{await pdf.destroy()}catch(e){}
+    }
+  }
 }
 
 /* 6. PDF TO WORD */
 async function pdfToWord(){
+  let pdf=null;
+
   try{
     const file=$("wordFile").files[0];
     checkPDF(file);
-    if(file.size>25*1024*1024)throw Error("Please choose a PDF smaller than 25 MB.");
-    if(!window.docx)throw Error("The Word document library could not load. Check your internet connection and refresh the page.");
+
+    if(file.size>25*1024*1024){
+      throw Error("Please choose a PDF smaller than 25 MB.");
+    }
+
+    if(!window.docx){
+      throw Error("The Word document library could not load. Check your internet connection and refresh.");
+    }
 
     setStatus("wordStatus","Extracting PDF text...");
-    const pdf=await pdfjsLib.getDocument({data:await readFile(file)}).promise;
-    if(pdf.numPages>100)throw Error("This version supports up to 100 pages.");
+
+    pdf=await pdfjsLib.getDocument({
+      data:new Uint8Array(await readFile(file))
+    }).promise;
+
+    if(pdf.numPages>100){
+      throw Error("This version supports up to 100 pages.");
+    }
 
     const {Document,Packer,Paragraph,TextRun,HeadingLevel}=window.docx;
     const children=[];
 
     for(let i=1;i<=pdf.numPages;i++){
+
       setStatus("wordStatus",`Extracting page ${i} of ${pdf.numPages}...`);
+
       const page=await pdf.getPage(i);
       const content=await page.getTextContent();
 
@@ -859,14 +1111,18 @@ async function pdfToWord(){
 
       for(const item of content.items){
         if(!item.str)continue;
+
         const y=item.transform?item.transform[5]:0;
+
         if(currentY!==null&&Math.abs(y-currentY)>4){
           if(currentLine.trim())lines.push(currentLine.trim());
           currentLine="";
         }
+
         currentLine+=(currentLine?" ":"")+item.str;
         currentY=y;
       }
+
       if(currentLine.trim())lines.push(currentLine.trim());
 
       if(i>1){
@@ -888,18 +1144,34 @@ async function pdfToWord(){
           }));
         });
       }
+
+      page.cleanup();
     }
 
     const doc=new Document({
       sections:[{children}]
     });
+
     const blob=await Packer.toBlob(doc);
+
     downloadBlob(blob,"onehub-converted.docx");
-    setStatus("wordStatus","Word document created successfully! Open the DOCX file in Microsoft Word or another compatible editor.","success");
-  }catch(e){setStatus("wordStatus","Error: "+e.message,"error")}
+
+    setStatus(
+      "wordStatus",
+      "Word document created successfully! Open it in Microsoft Word or another compatible editor.",
+      "success"
+    );
+
+  }catch(e){
+    setStatus("wordStatus","Error: "+e.message,"error");
+  }finally{
+    if(pdf){
+      try{await pdf.destroy()}catch(e){}
+    }
+  }
 }
 
-/* 7. PDF EDITOR */
+/* 7. EDIT PDF */
 let editorPDF=null;
 let editorOriginal=null;
 let editorPageNumber=1;
@@ -918,25 +1190,43 @@ async function loadEditor(){
   try{
     const file=$("editFile").files[0];
     checkPDF(file);
-    if(file.size>35*1024*1024)throw Error("Please choose a PDF smaller than 35 MB.");
+
+    if(file.size>35*1024*1024){
+      throw Error("Please choose a PDF smaller than 35 MB for editing.");
+    }
+
     setStatus("editStatus","Loading PDF...");
+
     editorOriginal=await readFile(file);
-    editorPDF=await pdfjsLib.getDocument({data:editorOriginal.slice(0)}).promise;
+
+    editorPDF=await pdfjsLib.getDocument({
+      data:editorOriginal.slice(0)
+    }).promise;
+
     editorPageCount=editorPDF.numPages;
     editorPageNumber=1;
     editorMarks={};
+
     $("editorArea").style.display="block";
+
     await renderEditorPage();
-    setStatus("editStatus","PDF editor is ready. Select a tool and edit your page.","success");
-  }catch(e){setStatus("editStatus","Error: "+e.message,"error")}
+
+    setStatus("editStatus","PDF editor is ready.","success");
+
+  }catch(e){
+    setStatus("editStatus","Error: "+e.message,"error");
+  }
 }
 
 async function renderEditorPage(){
   if(!editorPDF)return;
+
   const page=await editorPDF.getPage(editorPageNumber);
   const viewport=page.getViewport({scale:editorScale});
+
   baseCanvas.width=Math.ceil(viewport.width);
   baseCanvas.height=Math.ceil(viewport.height);
+
   overlay.width=baseCanvas.width;
   overlay.height=baseCanvas.height;
 
@@ -946,33 +1236,45 @@ async function renderEditorPage(){
   }).promise;
 
   overlayCtx.clearRect(0,0,overlay.width,overlay.height);
+
   if(editorMarks[editorPageNumber]){
     const img=new Image();
     img.src=editorMarks[editorPageNumber];
+
     await new Promise(resolve=>{
       img.onload=resolve;
       img.onerror=resolve;
     });
+
     if(img.complete&&img.naturalWidth){
       overlayCtx.drawImage(img,0,0,overlay.width,overlay.height);
     }
   }
 
-  $("editorPageLabel").textContent=`Page ${editorPageNumber} of ${editorPageCount}`;
+  $("editorPageLabel").textContent=
+    `Page ${editorPageNumber} of ${editorPageCount}`;
 }
 
 async function changeEditorPage(direction){
   if(!editorPDF)return;
+
   const next=editorPageNumber+direction;
+
   if(next<1||next>editorPageCount)return;
+
   editorMarks[editorPageNumber]=overlay.toDataURL("image/png");
   editorPageNumber=next;
+
   await renderEditorPage();
 }
 
 function setEditorMode(mode){
   editorMode=mode;
-  ["toolText","toolDraw","toolHighlight"].forEach(id=>$(id).classList.remove("selected"));
+
+  ["toolText","toolDraw","toolHighlight"].forEach(id=>{
+    $(id).classList.remove("selected");
+  });
+
   $("tool"+mode.charAt(0).toUpperCase()+mode.slice(1)).classList.add("selected");
 }
 
@@ -983,6 +1285,7 @@ function clearEditorPage(){
 
 function editorCoordinates(event){
   const rect=overlay.getBoundingClientRect();
+
   return {
     x:(event.clientX-rect.left)*(overlay.width/rect.width),
     y:(event.clientY-rect.top)*(overlay.height/rect.height)
@@ -991,52 +1294,59 @@ function editorCoordinates(event){
 
 overlay.addEventListener("pointerdown",event=>{
   if(!editorPDF)return;
+
   event.preventDefault();
+
   const pos=editorCoordinates(event);
 
   if(editorMode==="text"){
     const text=$("editorText").value.trim();
+
     if(!text){
       setStatus("editStatus","Type some text before tapping the page.");
       return;
     }
+
     const color=$("editorColor").value;
     const size=Number($("editorFontSize").value);
+
     overlayCtx.fillStyle=color;
     overlayCtx.font=`${size}px Arial`;
     overlayCtx.fillText(text,pos.x,pos.y);
+
     editorMarks[editorPageNumber]=overlay.toDataURL("image/png");
     return;
   }
 
   editorDrawing=true;
   editorLast=pos;
+
   overlay.setPointerCapture(event.pointerId);
 });
 
 overlay.addEventListener("pointermove",event=>{
   if(!editorDrawing)return;
+
   event.preventDefault();
+
   const pos=editorCoordinates(event);
   const color=$("editorColor").value;
 
+  overlayCtx.beginPath();
+  overlayCtx.moveTo(editorLast.x,editorLast.y);
+  overlayCtx.lineTo(pos.x,pos.y);
+
   if(editorMode==="draw"){
-    overlayCtx.beginPath();
-    overlayCtx.moveTo(editorLast.x,editorLast.y);
-    overlayCtx.lineTo(pos.x,pos.y);
     overlayCtx.strokeStyle=color;
     overlayCtx.lineWidth=3;
-    overlayCtx.lineCap="round";
-    overlayCtx.stroke();
-  }else if(editorMode==="highlight"){
-    overlayCtx.beginPath();
-    overlayCtx.moveTo(editorLast.x,editorLast.y);
-    overlayCtx.lineTo(pos.x,pos.y);
+  }else{
     overlayCtx.strokeStyle="rgba(255,220,0,0.38)";
     overlayCtx.lineWidth=18;
-    overlayCtx.lineCap="round";
-    overlayCtx.stroke();
   }
+
+  overlayCtx.lineCap="round";
+  overlayCtx.stroke();
+
   editorLast=pos;
 });
 
@@ -1046,13 +1356,18 @@ function stopEditorDrawing(){
     editorMarks[editorPageNumber]=overlay.toDataURL("image/png");
   }
 }
+
 overlay.addEventListener("pointerup",stopEditorDrawing);
 overlay.addEventListener("pointercancel",stopEditorDrawing);
 
 async function saveEditedPDF(){
   try{
-    if(!editorPDF||!editorOriginal)throw Error("Open a PDF first.");
+    if(!editorPDF||!editorOriginal){
+      throw Error("Open a PDF first.");
+    }
+
     editorMarks[editorPageNumber]=overlay.toDataURL("image/png");
+
     setStatus("editStatus","Preparing edited PDF...");
 
     const output=await PDFLib.PDFDocument.load(editorOriginal);
@@ -1061,8 +1376,11 @@ async function saveEditedPDF(){
     for(const key of Object.keys(editorMarks)){
       const index=Number(key)-1;
       const page=pages[index];
+
       if(!page)continue;
+
       const image=await output.embedPng(editorMarks[key]);
+
       page.drawImage(image,{
         x:0,
         y:0,
@@ -1072,10 +1390,19 @@ async function saveEditedPDF(){
     }
 
     const bytes=await output.save();
-    downloadBlob(new Blob([bytes],{type:"application/pdf"}),"onehub-edited.pdf");
+
+    downloadBlob(
+      new Blob([bytes],{type:"application/pdf"}),
+      "onehub-edited.pdf"
+    );
+
     setStatus("editStatus","Edited PDF downloaded successfully!","success");
-  }catch(e){setStatus("editStatus","Error: "+e.message,"error")}
+
+  }catch(e){
+    setStatus("editStatus","Error: "+e.message,"error");
+  }
 }
+
 </script>
 
 </body>
