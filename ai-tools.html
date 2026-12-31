@@ -7,14 +7,13 @@
 
 <title>OneHub AI Studio | Your AI Workspace</title>
 <meta name="description" content="OneHub AI Studio – Chat, create, write, learn and explore AI in one workspace.">
-<link rel="canonical" href="https://bnwjtdkfwh-bot.github.io/onehub/ai-tools.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --bg:#0b0e20;
   --sidebar:#0d1124;
   --panel:#17233b;
@@ -28,6 +27,7 @@
 }
 
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
 
 body{
@@ -38,11 +38,13 @@ body{
   font-family:'DM Sans',sans-serif;
 }
 
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 
-button:focus-visible,a:focus-visible,textarea:focus-visible{
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible{
   outline:2px solid var(--purple);
   outline-offset:3px;
 }
@@ -118,7 +120,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
 
 .nav-icon{width:21px;text-align:center;font-size:17px}
 
-.nav-item:hover,.nav-item.active{
+.nav-item:hover,
+.nav-item.active{
   color:#fff;
   background:rgba(145,119,255,.16);
 }
@@ -257,7 +260,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   color:transparent;
 }
 
-/* COMPOSER */
+/* HOME COMPOSER */
 
 .composer{
   max-width:850px;
@@ -300,32 +303,114 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
 .composer-tools{
   display:flex;
   align-items:center;
-  gap:9px;
-  flex-wrap:wrap;
+  gap:10px;
 }
 
-.attachment-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
+/* PLUS BUTTON */
+
+.attach-wrap{position:relative}
+
+.attach-btn{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
   border:1px solid var(--line);
-  background:rgba(149,132,255,.09);
-  color:#dce5f5;
-  border-radius:10px;
-  padding:9px 12px;
-  font-size:12px;
+  border-radius:13px;
+  background:#0c1423;
+  color:white;
+  font-size:27px;
+  font-weight:400;
+  line-height:1;
   transition:.2s;
 }
 
-.attachment-btn:hover{
+.attach-btn:hover,
+.attach-btn.active{
+  background:rgba(149,132,255,.18);
   border-color:var(--purple);
-  color:white;
-  background:rgba(149,132,255,.17);
 }
 
-.attachment-btn .attachment-icon{
-  font-size:17px;
+/* DROPDOWN */
+
+.attach-menu{
+  position:absolute;
+  left:0;
+  bottom:53px;
+  width:205px;
+  padding:8px;
+  border:1px solid rgba(180,198,230,.2);
+  border-radius:15px;
+  background:#111b30;
+  box-shadow:0 15px 45px rgba(0,0,0,.4);
+  display:none;
+  z-index:300;
+  animation:menuIn .16s ease;
+}
+
+.attach-menu.show{display:block}
+
+@keyframes menuIn{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.attach-option{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:#e8edff;
+  text-align:left;
+  font-size:13px;
+  transition:.2s;
+}
+
+.attach-option:hover{
+  background:rgba(149,132,255,.16);
+}
+
+.attach-option .option-icon{
+  width:25px;
+  text-align:center;
+  font-size:19px;
+}
+
+/* FILE PREVIEW */
+
+.selected-files{
+  display:none;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+
+.selected-files.show{display:flex}
+
+.file-chip{
+  max-width:100%;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 10px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  background:#0c1423;
+  color:#dce5f5;
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+
+.file-chip button{
+  border:0;
+  background:transparent;
+  color:#ffaaaa;
+  padding:0 2px;
+  font-size:15px;
 }
 
 .send-btn{
@@ -333,82 +418,18 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   border-radius:12px;
   width:51px;
   height:51px;
-  flex-shrink:0;
   color:white;
   background:var(--gradient);
   font-size:23px;
   font-weight:700;
   transition:.2s;
+  flex-shrink:0;
 }
 
 .send-btn:hover{transform:translateY(-2px)}
 .send-btn:disabled{opacity:.5;cursor:wait}
 
-.composer-note{
-  text-align:center;
-  color:#74839f;
-  font-size:11px;
-  margin-top:12px;
-}
-
-/* ATTACHMENTS */
-
-.attachment-list{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:12px;
-}
-
-.attachment-chip{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  min-width:0;
-  max-width:100%;
-  padding:7px 9px;
-  background:#0c1423;
-  border:1px solid var(--line);
-  border-radius:11px;
-  color:#dce5f5;
-  font-size:11px;
-}
-
-.attachment-chip .file-name{
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-  max-width:170px;
-}
-
-.attachment-chip .file-icon{
-  flex-shrink:0;
-  font-size:16px;
-}
-
-.attachment-chip .remove-file{
-  flex-shrink:0;
-  border:0;
-  background:transparent;
-  color:#ff9d9d;
-  font-size:18px;
-  line-height:1;
-  padding:2px 4px;
-}
-
-.attachment-chip .remove-file:hover{
-  color:white;
-}
-
-.attachment-preview{
-  width:34px;
-  height:34px;
-  object-fit:cover;
-  border-radius:7px;
-  flex-shrink:0;
-}
-
-/* CAPABILITIES */
+/* FEATURES */
 
 .section-heading{
   display:flex;
@@ -446,7 +467,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   transition:.25s;
 }
 
-.feature-card:hover,.feature-card.active{
+.feature-card:hover{
   transform:translateY(-3px);
   border-color:var(--purple);
   background:linear-gradient(145deg,#292b55,#19243e);
@@ -477,7 +498,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   line-height:1.6;
 }
 
-/* CHAT */
+/* WORKSPACE PAGES */
 
 .subpage-heading{margin-bottom:25px}
 
@@ -604,7 +625,14 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   font-size:12px;
 }
 
-/* OTHER WORKSPACES */
+.mode-select{
+  background:#0c1423;
+  border:1px solid var(--line);
+  color:#dce5f5;
+  border-radius:9px;
+  padding:9px;
+  font-size:12px;
+}
 
 .empty-state{
   padding:45px 20px;
@@ -623,22 +651,6 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   line-height:1.7;
   max-width:480px;
   margin:auto;
-}
-
-.subpage-actions{
-  display:flex;
-  justify-content:center;
-  margin-top:20px;
-}
-
-.primary-link{
-  padding:12px 18px;
-  background:var(--gradient);
-  border-radius:11px;
-  color:white;
-  font-weight:700;
-  font-size:13px;
-  border:0;
 }
 
 /* HISTORY */
@@ -724,8 +736,6 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   .hero p{font-size:14px;line-height:1.6}
   .composer{padding:15px;border-radius:20px;margin-bottom:35px}
   .composer textarea{font-size:15px;min-height:70px}
-  .composer-tools{gap:7px}
-  .attachment-btn{padding:9px 10px;font-size:11px}
   .feature-grid{gap:11px}
   .feature-card{min-height:155px;padding:16px}
   .feature-card h3{font-size:15px}
@@ -735,6 +745,12 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   .chat-messages{min-height:200px;padding:13px}
   .message{max-width:94%;font-size:13px}
   .subpage-heading h1{font-size:27px}
+
+  .attach-menu{
+    left:0;
+    bottom:53px;
+    width:195px;
+  }
 
   .mobile-bottom{
     position:fixed;
@@ -776,7 +792,6 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   .hero h1{font-size:32px}
   .feature-card{padding:13px}
   .feature-card h3{font-size:13px}
-  .attachment-btn{padding:8px;font-size:10px}
 }
 </style>
 </head>
@@ -798,6 +813,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   <div class="sidebar-label">WORKSPACE</div>
 
   <nav class="nav-list">
+
     <button class="nav-item active" data-page="home">
       <span class="nav-icon">⌂</span> Home
     </button>
@@ -825,11 +841,13 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     <button class="nav-item" data-page="voice">
       <span class="nav-icon">♬</span> Voice Studio
     </button>
+
   </nav>
 
   <div class="sidebar-label">YOUR CONTENT</div>
 
   <nav class="nav-list">
+
     <button class="nav-item" data-page="history">
       <span class="nav-icon">◷</span> History
     </button>
@@ -837,9 +855,11 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     <button class="nav-item" data-page="library">
       <span class="nav-icon">▣</span> My Library
     </button>
+
   </nav>
 
   <div class="sidebar-bottom">
+
     <div class="account-info">
       <strong>Signed in as</strong>
       <span id="accountEmail">Checking account...</span>
@@ -852,13 +872,14 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     <a href="index.html" class="back-home">
       <span>←</span> Back to OneHub
     </a>
-  </div>
 
+  </div>
 </aside>
 
 <main class="main">
 
 <header class="topbar">
+
   <div class="topbar-left">
     <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
     <div class="top-title">OneHub AI <span>/ Studio</span></div>
@@ -867,6 +888,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   <div class="topbar-right">
     <div class="top-icon" title="AI Studio">✦</div>
   </div>
+
 </header>
 
 <div class="page">
@@ -882,70 +904,68 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
 
   <div class="composer">
 
-    <textarea id="mainPrompt"
+    <textarea
+      id="mainPrompt"
       placeholder="Ask anything or describe what you want..."
       aria-label="Your AI prompt"></textarea>
 
-    <!-- Hidden file inputs -->
-
-    <input type="file"
-      id="imageInput"
-      accept="image/*"
-      multiple
-      hidden>
-
-    <input type="file"
-      id="cameraInput"
-      accept="image/*"
-      capture="environment"
-      hidden>
-
-    <input type="file"
-      id="fileInput"
-      accept=".pdf,.doc,.docx,.txt,.csv,.xlsx,.ppt,.pptx"
-      multiple
-      hidden>
-
-    <!-- Selected attachment previews -->
-
-    <div class="attachment-list" id="attachmentList"></div>
+    <div class="selected-files" id="selectedFiles"></div>
 
     <div class="composer-bottom">
 
       <div class="composer-tools">
 
-        <button type="button"
-          class="attachment-btn"
-          id="uploadImageBtn">
-          <span class="attachment-icon">▧</span>
-          <span>Image</span>
-        </button>
+        <div class="attach-wrap" id="attachWrap">
 
-        <button type="button"
-          class="attachment-btn"
-          id="uploadFileBtn">
-          <span class="attachment-icon">📎</span>
-          <span>File</span>
-        </button>
+          <button
+            class="attach-btn"
+            id="attachBtn"
+            type="button"
+            aria-label="Add attachment"
+            aria-expanded="false"
+            aria-controls="attachMenu">+</button>
 
-        <button type="button"
-          class="attachment-btn"
-          id="cameraBtn">
-          <span class="attachment-icon">📷</span>
-          <span>Camera</span>
-        </button>
+          <div class="attach-menu" id="attachMenu">
+
+            <button class="attach-option" type="button" data-attach="camera">
+              <span class="option-icon">📷</span>
+              <span>Camera</span>
+            </button>
+
+            <button class="attach-option" type="button" data-attach="photos">
+              <span class="option-icon">🖼️</span>
+              <span>Photos</span>
+            </button>
+
+            <button class="attach-option" type="button" data-attach="files">
+              <span class="option-icon">📄</span>
+              <span>Files</span>
+            </button>
+
+            <button class="attach-option" type="button" data-attach="plugins">
+              <span class="option-icon">🔌</span>
+              <span>Plugins</span>
+            </button>
+
+          </div>
+
+        </div>
+
+        <input type="file" id="cameraInput"
+          accept="image/*" capture="environment" hidden>
+
+        <input type="file" id="photosInput"
+          accept="image/*" multiple hidden>
+
+        <input type="file" id="filesInput"
+          multiple hidden>
 
       </div>
 
-      <button class="send-btn"
-        id="sendBtn"
-        aria-label="Send prompt">↑</button>
+      <button class="send-btn" id="sendBtn" aria-label="Send prompt">↑</button>
 
     </div>
-  </div>
 
-  <div class="composer-note" id="composerNote">
-    Your OneHub AI workspace is connected to your account.
   </div>
 
   <div class="section-heading">
@@ -994,6 +1014,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     </button>
 
   </div>
+
 </section>
 
 <!-- CHAT -->
@@ -1017,16 +1038,18 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
 
     <div class="chat-messages" id="chatMessages">
       <div class="message assistant">
-        Welcome to OneHub AI! Select a mode and send your first prompt.
+        Welcome to OneHub AI! Send your first prompt.
       </div>
     </div>
 
     <div class="chat-composer">
+
       <textarea id="chatPrompt"
         placeholder="Message OneHub AI..."
         aria-label="Chat message"></textarea>
 
       <button id="chatSendBtn" aria-label="Send message">↑</button>
+
     </div>
 
   </div>
@@ -1035,26 +1058,12 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     General AI conversation mode.
   </p>
 
-  <div style="margin-top:15px">
-    <label for="chatMode" style="font-size:12px;color:#a2afc9">
-      SELECT AI MODE
-    </label>
-
-    <select class="mode-select" id="chatMode" style="margin-top:8px">
-      <option value="chat">AI Chat</option>
-      <option value="writing">AI Writing</option>
-      <option value="learning">AI Learning</option>
-      <option value="translation">Translation</option>
-      <option value="summarizer">Summarizer</option>
-      <option value="coding">Coding</option>
-    </select>
-  </div>
-
 </section>
 
 <!-- IMAGE -->
 
 <section id="page-image" class="page-content">
+
   <div class="subpage-heading">
     <h1>▧ Image Studio</h1>
     <p>Turn your imagination into images using text prompts.</p>
@@ -1065,11 +1074,13 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     <h3>Image generation is coming</h3>
     <p>Image generation needs a specialised AI service. This workspace will be activated after a supported provider is connected.</p>
   </div>
+
 </section>
 
 <!-- VIDEO -->
 
 <section id="page-video" class="page-content">
+
   <div class="subpage-heading">
     <h1>▷ Video Studio</h1>
     <p>Explore video creation from text and images.</p>
@@ -1080,17 +1091,20 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     <h3>Video generation is coming</h3>
     <p>Video generation needs a specialised service. This workspace will be activated after integration.</p>
   </div>
+
 </section>
 
 <!-- WRITING -->
 
 <section id="page-writing" class="page-content">
+
   <div class="subpage-heading">
     <h1>✎ Writing Studio</h1>
     <p>Create emails, articles, captions, scripts and more.</p>
   </div>
 
   <div class="chat-box">
+
     <div class="chat-header">
       <strong>Writing Assistant</strong>
       <span style="font-size:11px;color:#a2afc9">AI Writing Mode</span>
@@ -1103,23 +1117,30 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     </div>
 
     <div class="chat-composer">
+
       <textarea id="writingPrompt"
         placeholder="What would you like to write?"
         aria-label="Writing prompt"></textarea>
+
       <button id="writingSendBtn" aria-label="Send writing prompt">↑</button>
+
     </div>
+
   </div>
+
 </section>
 
 <!-- LEARNING -->
 
 <section id="page-learning" class="page-content">
+
   <div class="subpage-heading">
     <h1>⌑ Learning Studio</h1>
     <p>Understand topics, explore knowledge and improve your learning.</p>
   </div>
 
   <div class="chat-box">
+
     <div class="chat-header">
       <strong>Learning Assistant</strong>
       <span style="font-size:11px;color:#a2afc9">AI Learning Mode</span>
@@ -1132,17 +1153,23 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     </div>
 
     <div class="chat-composer">
+
       <textarea id="learningPrompt"
         placeholder="What would you like to learn?"
         aria-label="Learning prompt"></textarea>
+
       <button id="learningSendBtn" aria-label="Send learning prompt">↑</button>
+
     </div>
+
   </div>
+
 </section>
 
 <!-- VOICE -->
 
 <section id="page-voice" class="page-content">
+
   <div class="subpage-heading">
     <h1>♬ Voice Studio</h1>
     <p>Explore speech-to-text, text-to-speech and audio tools.</p>
@@ -1153,28 +1180,34 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     <h3>Voice Studio is coming</h3>
     <p>Audio features will be added through supported speech services.</p>
   </div>
+
 </section>
 
 <!-- HISTORY -->
 
 <section id="page-history" class="page-content">
+
   <div class="subpage-heading">
     <h1>◷ History</h1>
     <p>Your recent conversations in this browser session.</p>
   </div>
 
   <div class="history-list" id="historyList">
+
     <div class="empty-state">
       <div class="big-icon">◷</div>
       <h3>No conversations yet</h3>
       <p>Your recent prompts will appear here during this session.</p>
     </div>
+
   </div>
+
 </section>
 
 <!-- LIBRARY -->
 
 <section id="page-library" class="page-content">
+
   <div class="subpage-heading">
     <h1>▣ My Library</h1>
     <p>Keep your generated content organised in one place.</p>
@@ -1185,6 +1218,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     <h3>Your creative library</h3>
     <p>Saved documents, images, audio and other creations will appear here after library integration.</p>
   </div>
+
 </section>
 
 </div>
@@ -1197,9 +1231,11 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
 </div>
 
 <nav class="mobile-bottom">
+
   <button class="active" data-page="home" aria-label="Home">⌂</button>
   <button data-page="library" aria-label="Library">▧</button>
   <button data-page="chat" aria-label="AI Chat">◉</button>
+
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1207,9 +1243,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
 <script>
 "use strict";
 
-/* =================================
-   SUPABASE CONFIGURATION
-================================= */
+/* SUPABASE CONFIGURATION */
 
 const SUPABASE_URL =
   "https://gxrxeuslzqfjtpgqprpf.supabase.co";
@@ -1225,16 +1259,14 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-/* =================================
-   AUTHENTICATION
-================================= */
+/* AUTHENTICATION */
 
 let currentSession = null;
 let requestInProgress = false;
 
 const accountEmail = document.getElementById("accountEmail");
 
-function redirectToLogin() {
+function redirectToLogin(){
   const returnUrl =
     "login.html?returnTo=" +
     encodeURIComponent("ai-tools.html");
@@ -1242,14 +1274,13 @@ function redirectToLogin() {
   window.location.replace(returnUrl);
 }
 
-async function checkAuthentication() {
-  try {
-    const { data, error } =
-      await client.auth.getSession();
+async function checkAuthentication(){
+  try{
+    const {data,error} = await client.auth.getSession();
 
-    if (error) throw error;
+    if(error) throw error;
 
-    if (!data.session) {
+    if(!data.session){
       redirectToLogin();
       return false;
     }
@@ -1261,24 +1292,20 @@ async function checkAuthentication() {
 
     return true;
 
-  } catch (error) {
-    console.error("Authentication error:", error);
-
+  }catch(error){
+    console.error("Authentication error:",error);
     showToast("Unable to verify your account. Please login again.");
-
     redirectToLogin();
-
     return false;
   }
 }
 
 document.getElementById("logoutBtn").addEventListener(
   "click",
-  async () => {
+  async ()=>{
+    const {error} = await client.auth.signOut();
 
-    const { error } = await client.auth.signOut();
-
-    if (error) {
+    if(error){
       showToast(error.message);
       return;
     }
@@ -1287,39 +1314,180 @@ document.getElementById("logoutBtn").addEventListener(
   }
 );
 
-client.auth.onAuthStateChange((event, session) => {
-
-  if (event === "SIGNED_OUT") {
+client.auth.onAuthStateChange((event,session)=>{
+  if(event === "SIGNED_OUT"){
     currentSession = null;
     redirectToLogin();
   }
 
-  if (session) {
+  if(session){
     currentSession = session;
   }
 });
 
-/* =================================
-   TOAST
-================================= */
+/* TOAST */
 
 const toast = document.getElementById("toast");
 let toastTimer;
 
-function showToast(text) {
+function showToast(text){
   toast.textContent = text;
   toast.style.display = "block";
 
   clearTimeout(toastTimer);
 
-  toastTimer = setTimeout(() => {
+  toastTimer = setTimeout(()=>{
     toast.style.display = "none";
-  }, 3500);
+  },3500);
 }
 
-/* =================================
-   NAVIGATION
-================================= */
+/* ATTACHMENT DROPDOWN */
+
+const attachBtn = document.getElementById("attachBtn");
+const attachMenu = document.getElementById("attachMenu");
+const attachWrap = document.getElementById("attachWrap");
+
+const cameraInput = document.getElementById("cameraInput");
+const photosInput = document.getElementById("photosInput");
+const filesInput = document.getElementById("filesInput");
+
+const selectedFilesBox =
+  document.getElementById("selectedFiles");
+
+let selectedAttachments = [];
+
+function toggleAttachMenu(force){
+  const shouldOpen =
+    typeof force === "boolean"
+      ? force
+      : !attachMenu.classList.contains("show");
+
+  attachMenu.classList.toggle("show",shouldOpen);
+  attachBtn.classList.toggle("active",shouldOpen);
+
+  attachBtn.setAttribute(
+    "aria-expanded",
+    String(shouldOpen)
+  );
+}
+
+attachBtn.addEventListener("click",event=>{
+  event.stopPropagation();
+  toggleAttachMenu();
+});
+
+/* Close dropdown on outside click */
+
+document.addEventListener("click",event=>{
+  if(!attachWrap.contains(event.target)){
+    toggleAttachMenu(false);
+  }
+});
+
+/* Close dropdown with Escape */
+
+document.addEventListener("keydown",event=>{
+  if(event.key === "Escape"){
+    toggleAttachMenu(false);
+  }
+});
+
+/* Dropdown options */
+
+document.querySelectorAll("[data-attach]").forEach(option=>{
+  option.addEventListener("click",()=>{
+    const type = option.dataset.attach;
+
+    toggleAttachMenu(false);
+
+    if(type === "camera"){
+      cameraInput.click();
+    }
+
+    if(type === "photos"){
+      photosInput.click();
+    }
+
+    if(type === "files"){
+      filesInput.click();
+    }
+
+    if(type === "plugins"){
+      showToast("No plugins are connected yet.");
+    }
+  });
+});
+
+/* FILE SELECTION */
+
+function addSelectedFiles(fileList){
+  const incoming = Array.from(fileList || []);
+
+  if(!incoming.length) return;
+
+  incoming.forEach(file=>{
+    const duplicate = selectedAttachments.some(existing=>
+      existing.name === file.name &&
+      existing.size === file.size &&
+      existing.lastModified === file.lastModified
+    );
+
+    if(!duplicate){
+      selectedAttachments.push(file);
+    }
+  });
+
+  renderSelectedFiles();
+}
+
+function renderSelectedFiles(){
+  selectedFilesBox.replaceChildren();
+
+  if(!selectedAttachments.length){
+    selectedFilesBox.classList.remove("show");
+    return;
+  }
+
+  selectedFilesBox.classList.add("show");
+
+  selectedAttachments.forEach((file,index)=>{
+    const chip = document.createElement("div");
+    chip.className = "file-chip";
+
+    const name = document.createElement("span");
+    name.textContent = file.name;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label","Remove " + file.name);
+
+    remove.addEventListener("click",()=>{
+      selectedAttachments.splice(index,1);
+      renderSelectedFiles();
+    });
+
+    chip.append(name,remove);
+    selectedFilesBox.appendChild(chip);
+  });
+}
+
+cameraInput.addEventListener("change",()=>{
+  addSelectedFiles(cameraInput.files);
+  cameraInput.value = "";
+});
+
+photosInput.addEventListener("change",()=>{
+  addSelectedFiles(photosInput.files);
+  photosInput.value = "";
+});
+
+filesInput.addEventListener("change",()=>{
+  addSelectedFiles(filesInput.files);
+  filesInput.value = "";
+});
+
+/* NAVIGATION */
 
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("overlay");
@@ -1328,31 +1496,30 @@ const menuBtn = document.getElementById("menuBtn");
 const pages = document.querySelectorAll(".page-content");
 const navItems = document.querySelectorAll("[data-page]");
 
-function closeMenu() {
+function closeMenu(){
   sidebar.classList.remove("open");
   overlay.classList.remove("show");
 }
 
-menuBtn.addEventListener("click", () => {
+menuBtn.addEventListener("click",()=>{
   sidebar.classList.toggle("open");
   overlay.classList.toggle("show");
 });
 
-overlay.addEventListener("click", closeMenu);
+overlay.addEventListener("click",closeMenu);
 
-function openPage(page) {
-
+function openPage(page){
   const target = document.getElementById("page-" + page);
 
-  if (!target) return;
+  if(!target) return;
 
-  pages.forEach(section => {
+  pages.forEach(section=>{
     section.classList.remove("show");
   });
 
   target.classList.add("show");
 
-  navItems.forEach(item => {
+  navItems.forEach(item=>{
     item.classList.toggle(
       "active",
       item.dataset.page === page
@@ -1360,231 +1527,39 @@ function openPage(page) {
   });
 
   closeMenu();
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-navItems.forEach(item => {
-  item.addEventListener("click", () => {
+navItems.forEach(item=>{
+  item.addEventListener("click",()=>{
     openPage(item.dataset.page);
   });
 });
 
-document.querySelectorAll(".feature-card[data-page]").forEach(card => {
-  card.addEventListener("click", () => {
+document.querySelectorAll(".feature-card[data-page]").forEach(card=>{
+  card.addEventListener("click",()=>{
     openPage(card.dataset.page);
   });
 });
 
-/* =================================
-   ATTACHMENT SYSTEM
-================================= */
-
-const selectedAttachments = [];
-
-const imageInput = document.getElementById("imageInput");
-const cameraInput = document.getElementById("cameraInput");
-const fileInput = document.getElementById("fileInput");
-const attachmentList = document.getElementById("attachmentList");
-
-document.getElementById("uploadImageBtn").addEventListener("click", () => {
-  imageInput.click();
-});
-
-document.getElementById("uploadFileBtn").addEventListener("click", () => {
-  fileInput.click();
-});
-
-document.getElementById("cameraBtn").addEventListener("click", () => {
-  cameraInput.click();
-});
-
-function addAttachments(files) {
-
-  Array.from(files).forEach(file => {
-
-    const duplicate = selectedAttachments.some(item =>
-      item.name === file.name &&
-      item.size === file.size &&
-      item.lastModified === file.lastModified
-    );
-
-    if (duplicate) return;
-
-    const isImage = file.type.startsWith("image/");
-
-    const allowedFileTypes = [
-      "application/pdf",
-      "application/msword",
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "text/plain",
-      "text/csv",
-      "application/vnd.ms-excel",
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "application/vnd.ms-powerpoint",
-      "application/vnd.openxmlformats-officedocument.presentationml.presentation"
-    ];
-
-    const extension = file.name.split(".").pop().toLowerCase();
-
-    const allowedExtensions = [
-      "pdf", "doc", "docx", "txt", "csv",
-      "xls", "xlsx", "ppt", "pptx"
-    ];
-
-    if (!isImage &&
-        !allowedFileTypes.includes(file.type) &&
-        !allowedExtensions.includes(extension)) {
-
-      showToast("This file type is not supported.");
-      return;
-    }
-
-    selectedAttachments.push({
-      file,
-      previewUrl: isImage ? URL.createObjectURL(file) : null
-    });
-  });
-
-  renderAttachments();
-}
-
-function renderAttachments() {
-
-  attachmentList.replaceChildren();
-
-  selectedAttachments.forEach((attachment, index) => {
-
-    const file = attachment.file;
-
-    const chip = document.createElement("div");
-    chip.className = "attachment-chip";
-
-    if (attachment.previewUrl) {
-
-      const preview = document.createElement("img");
-
-      preview.src = attachment.previewUrl;
-      preview.alt = file.name;
-      preview.className = "attachment-preview";
-
-      chip.appendChild(preview);
-
-    } else {
-
-      const icon = document.createElement("span");
-      icon.className = "file-icon";
-      icon.textContent = "📎";
-
-      chip.appendChild(icon);
-    }
-
-    const name = document.createElement("span");
-    name.className = "file-name";
-    name.textContent = file.name;
-    name.title = file.name;
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-file";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", "Remove " + file.name);
-
-    remove.addEventListener("click", () => {
-      removeAttachment(index);
-    });
-
-    chip.append(name, remove);
-
-    attachmentList.appendChild(chip);
-  });
-}
-
-function removeAttachment(index) {
-
-  const attachment = selectedAttachments[index];
-
-  if (attachment && attachment.previewUrl) {
-    URL.revokeObjectURL(attachment.previewUrl);
-  }
-
-  selectedAttachments.splice(index, 1);
-
-  renderAttachments();
-}
-
-function clearAttachments() {
-
-  selectedAttachments.forEach(attachment => {
-    if (attachment.previewUrl) {
-      URL.revokeObjectURL(attachment.previewUrl);
-    }
-  });
-
-  selectedAttachments.length = 0;
-
-  renderAttachments();
-}
-
-imageInput.addEventListener("change", event => {
-  addAttachments(event.target.files);
-  event.target.value = "";
-});
-
-cameraInput.addEventListener("change", event => {
-  addAttachments(event.target.files);
-  event.target.value = "";
-});
-
-fileInput.addEventListener("change", event => {
-  addAttachments(event.target.files);
-  event.target.value = "";
-});
-
-/* =================================
-   AI MODE INFORMATION
-================================= */
-
-const modeDescriptions = {
-  chat: "General AI conversation mode.",
-  writing: "Create articles, emails, captions and scripts.",
-  learning: "Understand concepts with clear explanations.",
-  translation: "Translate text between languages.",
-  summarizer: "Summarise long text into clear key points.",
-  coding: "Get help understanding and writing code."
-};
-
-const chatMode = document.getElementById("chatMode");
-
-function updateModeDescription() {
-  document.getElementById("modeDescription").textContent =
-    modeDescriptions[chatMode.value];
-}
-
-chatMode.addEventListener("change", updateModeDescription);
-
-/* =================================
-   HISTORY
-================================= */
+/* HISTORY */
 
 const historyItems = [];
 
-function addHistory(prompt, mode) {
-
+function addHistory(prompt,mode){
   historyItems.unshift({
     prompt,
     mode,
-    time: new Date().toLocaleString()
+    time:new Date().toLocaleString()
   });
 
   renderHistory();
 }
 
-function renderHistory() {
-
+function renderHistory(){
   const historyList = document.getElementById("historyList");
 
-  if (!historyItems.length) {
+  if(!historyItems.length){
     historyList.innerHTML = `
       <div class="empty-state">
         <div class="big-icon">◷</div>
@@ -1597,8 +1572,7 @@ function renderHistory() {
 
   historyList.replaceChildren();
 
-  historyItems.forEach(item => {
-
+  historyItems.forEach(item=>{
     const element = document.createElement("div");
     element.className = "history-item";
 
@@ -1608,43 +1582,36 @@ function renderHistory() {
     const detail = document.createElement("small");
     detail.textContent = item.mode + " · " + item.time;
 
-    element.append(title, detail);
+    element.append(title,detail);
     historyList.appendChild(element);
   });
 }
 
-/* =================================
-   CHAT MESSAGE DISPLAY
-================================= */
+/* MESSAGE DISPLAY */
 
-function addMessage(container, text, type = "assistant") {
-
+function addMessage(container,text,type="assistant"){
   const message = document.createElement("div");
 
   message.className = "message " + type;
   message.textContent = text;
 
   container.appendChild(message);
-
   container.scrollTop = container.scrollHeight;
 
   return message;
 }
 
-/* =================================
-   AI BACKEND REQUEST
-================================= */
+/* AI BACKEND REQUEST */
 
-async function callOneHubAI(mode, prompt) {
-
-  if (!currentSession) {
+async function callOneHubAI(mode,prompt){
+  if(!currentSession){
     throw new Error("Your login session has expired. Please login again.");
   }
 
-  const { data, error: sessionError } =
+  const {data,error:sessionError} =
     await client.auth.getSession();
 
-  if (sessionError || !data.session) {
+  if(sessionError || !data.session){
     currentSession = null;
     redirectToLogin();
     throw new Error("Please login again.");
@@ -1652,44 +1619,41 @@ async function callOneHubAI(mode, prompt) {
 
   currentSession = data.session;
 
-  const response = await fetch(AI_FUNCTION_URL, {
+  const response = await fetch(AI_FUNCTION_URL,{
+    method:"POST",
 
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json",
-      "apikey": SUPABASE_KEY,
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_KEY,
       "Authorization":
         "Bearer " + currentSession.access_token
     },
 
-    body: JSON.stringify({
-      mode: mode,
-      prompt: prompt
+    body:JSON.stringify({
+      mode:mode,
+      prompt:prompt
     })
-
   });
 
   let result;
 
-  try {
+  try{
     result = await response.json();
-  } catch {
+  }catch{
     throw new Error("The AI server returned an invalid response.");
   }
 
-  if (!response.ok || result.success !== true) {
+  if(!response.ok || result.success !== true){
 
-    if (
+    if(
       result.status === "provider_not_configured" ||
       response.status === 503
-    ) {
+    ){
       const pendingError = new Error(
         "OneHub AI backend is ready, but the AI provider connection is still pending."
       );
 
       pendingError.code = "PROVIDER_PENDING";
-
       throw pendingError;
     }
 
@@ -1704,7 +1668,7 @@ async function callOneHubAI(mode, prompt) {
     result.response ||
     result.output;
 
-  if (typeof answer !== "string" || !answer.trim()) {
+  if(typeof answer !== "string" || !answer.trim()){
     throw new Error(
       "The AI server did not return a valid answer."
     );
@@ -1713,44 +1677,40 @@ async function callOneHubAI(mode, prompt) {
   return answer;
 }
 
-/* =================================
-   SEND AI MESSAGE
-================================= */
+/* SEND AI MESSAGE */
 
 async function sendAIMessage({
   prompt,
   mode,
   container,
   button
-}) {
-
-  if (requestInProgress) {
+}){
+  if(requestInProgress){
     showToast("Please wait for the current request.");
     return;
   }
 
   prompt = prompt.trim();
 
-  if (!prompt) {
+  if(!prompt){
     showToast("Please enter a prompt first.");
     return;
   }
 
-  if (prompt.length > 10000) {
+  if(prompt.length > 10000){
     showToast("Your prompt is too long. Maximum 10,000 characters.");
     return;
   }
 
-  if (!currentSession) {
+  if(!currentSession){
     redirectToLogin();
     return;
   }
 
   requestInProgress = true;
-
   button.disabled = true;
 
-  addMessage(container, prompt, "user");
+  addMessage(container,prompt,"user");
 
   const loadingMessage = addMessage(
     container,
@@ -1758,17 +1718,15 @@ async function sendAIMessage({
     "assistant"
   );
 
-  addHistory(prompt, mode);
+  addHistory(prompt,mode);
 
-  try {
-
-    const answer = await callOneHubAI(mode, prompt);
+  try{
+    const answer = await callOneHubAI(mode,prompt);
 
     loadingMessage.textContent = answer;
 
-  } catch (error) {
-
-    console.error("OneHub AI error:", error);
+  }catch(error){
+    console.error("OneHub AI error:",error);
 
     loadingMessage.classList.add(
       error.code === "PROVIDER_PENDING"
@@ -1776,92 +1734,71 @@ async function sendAIMessage({
         : "error"
     );
 
-    if (error.code === "PROVIDER_PENDING") {
-
+    if(error.code === "PROVIDER_PENDING"){
       loadingMessage.textContent =
         "AI provider connection is pending. Your OneHub account and AI workspace are connected, but the AI service has not been activated yet. Please try again after provider setup.";
-
-    } else {
-
+    }else{
       loadingMessage.textContent =
         error.message || "Something went wrong. Please try again.";
-
     }
 
-  } finally {
-
+  }finally{
     requestInProgress = false;
     button.disabled = false;
-
   }
 }
 
-/* =================================
-   HOME COMPOSER
-================================= */
+/* HOME COMPOSER - DEFAULT CHAT MODE */
 
 const mainPrompt = document.getElementById("mainPrompt");
 const sendBtn = document.getElementById("sendBtn");
 
-sendBtn.addEventListener("click", async () => {
-
+sendBtn.addEventListener("click",async()=>{
   const prompt = mainPrompt.value.trim();
 
-  if (!prompt && selectedAttachments.length === 0) {
+  if(!prompt){
     mainPrompt.focus();
-    showToast("Please enter a prompt or select a file.");
+    showToast("Please enter a prompt first.");
     return;
   }
 
-  if (selectedAttachments.length > 0) {
+  if(selectedAttachments.length){
     showToast(
-      "Attachment selection is ready. AI file processing will be activated after backend integration."
+      "Files are selected, but AI file processing is not connected yet."
     );
-    return;
   }
 
-  if (!prompt) {
-    mainPrompt.focus();
-    return;
-  }
+  /* Default mode. No mode selector in the composer. */
+  const mode = "chat";
 
   mainPrompt.value = "";
 
   openPage("chat");
 
-  chatMode.value = "chat";
-  updateModeDescription();
-
   await sendAIMessage({
     prompt,
-    mode: "chat",
-    container: document.getElementById("chatMessages"),
-    button: document.getElementById("chatSendBtn")
+    mode,
+    container:document.getElementById("chatMessages"),
+    button:document.getElementById("chatSendBtn")
   });
-
 });
 
-mainPrompt.addEventListener("keydown", event => {
-
-  if (event.key === "Enter" && !event.shiftKey) {
+mainPrompt.addEventListener("keydown",event=>{
+  if(event.key === "Enter" && !event.shiftKey){
     event.preventDefault();
     sendBtn.click();
   }
-
 });
 
-/* =================================
-   CHAT COMPOSER
-================================= */
+/* CHAT WORKSPACE */
 
 const chatPrompt = document.getElementById("chatPrompt");
 const chatSendBtn = document.getElementById("chatSendBtn");
 
-chatSendBtn.addEventListener("click", async () => {
-
+chatSendBtn.addEventListener("click",async()=>{
   const prompt = chatPrompt.value.trim();
 
-  if (!prompt) {
+  if(!prompt){
     chatPrompt.focus();
     return;
   }
@@ -1870,34 +1807,28 @@ chatSendBtn.addEventListener("click", async () => {
 
   await sendAIMessage({
     prompt,
-    mode: chatMode.value,
-    container: document.getElementById("chatMessages"),
-    button: chatSendBtn
+    mode:"chat",
+    container:document.getElementById("chatMessages"),
+    button:chatSendBtn
   });
-
 });
 
-chatPrompt.addEventListener("keydown", event => {
-
-  if (event.key === "Enter" && !event.shiftKey) {
+chatPrompt.addEventListener("keydown",event=>{
+  if(event.key === "Enter" && !event.shiftKey){
     event.preventDefault();
     chatSendBtn.click();
   }
-
 });
 
-/* =================================
-   WRITING STUDIO
-================================= */
+/* WRITING STUDIO */
 
 const writingPrompt = document.getElementById("writingPrompt");
 const writingSendBtn = document.getElementById("writingSendBtn");
 
-writingSendBtn.addEventListener("click", async () => {
-
+writingSendBtn.addEventListener("click",async()=>{
   const prompt = writingPrompt.value.trim();
 
-  if (!prompt) {
+  if(!prompt){
     writingPrompt.focus();
     return;
   }
@@ -1906,34 +1837,28 @@ writingSendBtn.addEventListener("click", async () => {
 
   await sendAIMessage({
     prompt,
-    mode: "writing",
-    container: document.getElementById("writingMessages"),
-    button: writingSendBtn
+    mode:"writing",
+    container:document.getElementById("writingMessages"),
+    button:writingSendBtn
   });
-
 });
 
-writingPrompt.addEventListener("keydown", event => {
-
-  if (event.key === "Enter" && !event.shiftKey) {
+writingPrompt.addEventListener("keydown",event=>{
+  if(event.key === "Enter" && !event.shiftKey){
     event.preventDefault();
     writingSendBtn.click();
   }
-
 });
 
-/* =================================
-   LEARNING STUDIO
-================================= */
+/* LEARNING STUDIO */
 
 const learningPrompt = document.getElementById("learningPrompt");
 const learningSendBtn = document.getElementById("learningSendBtn");
 
-learningSendBtn.addEventListener("click", async () => {
-
+learningSendBtn.addEventListener("click",async()=>{
   const prompt = learningPrompt.value.trim();
 
-  if (!prompt) {
+  if(!prompt){
     learningPrompt.focus();
     return;
   }
@@ -1942,25 +1867,20 @@ learningSendBtn.addEventListener("click", async () => {
 
   await sendAIMessage({
     prompt,
-    mode: "learning",
-    container: document.getElementById("learningMessages"),
-    button: learningSendBtn
+    mode:"learning",
+    container:document.getElementById("learningMessages"),
+    button:learningSendBtn
   });
-
 });
 
-learningPrompt.addEventListener("keydown", event => {
-
-  if (event.key === "Enter" && !event.shiftKey) {
+learningPrompt.addEventListener("keydown",event=>{
+  if(event.key === "Enter" && !event.shiftKey){
     event.preventDefault();
     learningSendBtn.click();
   }
-
 });
 
-/* =================================
-   INITIAL STATUS
-================================= */
+/* INITIALIZE */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
@@ -1968,17 +1888,12 @@ document.getElementById("year").textContent =
 document.getElementById("backendStatus").textContent =
   "Provider setup pending";
 
-async function initializeAIStudio() {
-
+async function initializeAIStudio(){
   const authenticated = await checkAuthentication();
 
-  if (!authenticated) return;
+  if(!authenticated) return;
 
   openPage("home");
-
-  document.getElementById("composerNote").textContent =
-    "Signed in successfully. AI provider activation is still pending.";
-
 }
 
 initializeAIStudio();
