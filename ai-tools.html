@@ -29,6 +29,7 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
   margin:0;
   min-height:100vh;
@@ -36,18 +37,17 @@ body{
   color:var(--text);
   font-family:'DM Sans',sans-serif;
 }
+
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
+
 button:focus-visible,a:focus-visible,textarea:focus-visible{
   outline:2px solid var(--purple);
   outline-offset:3px;
 }
 
-.app{
-  display:flex;
-  min-height:100vh;
-}
+.app{display:flex;min-height:100vh}
 
 /* SIDEBAR */
 
@@ -88,6 +88,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   font-weight:800;
   font-size:20px;
 }
+
 .brand-name span{color:var(--purple)}
 
 .sidebar-label{
@@ -98,11 +99,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   padding:25px 10px 10px;
 }
 
-.nav-list{
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-}
+.nav-list{display:flex;flex-direction:column;gap:5px}
 
 .nav-item{
   width:100%;
@@ -119,26 +116,32 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   transition:.2s;
 }
 
-.nav-item .nav-icon{
-  width:21px;
-  text-align:center;
-  font-size:17px;
-}
+.nav-icon{width:21px;text-align:center;font-size:17px}
 
-.nav-item:hover,
-.nav-item.active{
+.nav-item:hover,.nav-item.active{
   color:#fff;
   background:rgba(145,119,255,.16);
 }
 
-.nav-item.active{
-  box-shadow:inset 3px 0 var(--purple);
-}
+.nav-item.active{box-shadow:inset 3px 0 var(--purple)}
 
 .sidebar-bottom{
   margin-top:auto;
   border-top:1px solid var(--line);
   padding-top:15px;
+}
+
+.account-info{
+  padding:10px 12px;
+  color:var(--muted);
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+
+.account-info strong{
+  display:block;
+  color:white;
+  margin-bottom:5px;
 }
 
 .back-home{
@@ -150,7 +153,20 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   font-size:13px;
   border-radius:10px;
 }
+
 .back-home:hover{background:var(--panel)}
+
+.logout-btn{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#ff9d9d;
+  padding:12px;
+  text-align:left;
+  border-radius:10px;
+}
+
+.logout-btn:hover{background:rgba(255,100,100,.09)}
 
 /* MAIN */
 
@@ -198,10 +214,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   font-weight:800;
 }
 
-.top-title span{
-  color:var(--muted);
-  font-weight:500;
-}
+.top-title span{color:var(--muted);font-weight:500}
 
 .top-icon{
   width:39px;
@@ -214,7 +227,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   font-size:17px;
 }
 
-/* HOME */
+/* PAGE */
 
 .page{
   max-width:1120px;
@@ -222,10 +235,10 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   padding:50px 5% 100px;
 }
 
-.hero{
-  text-align:center;
-  padding:30px 0 35px;
-}
+.page-content{display:none}
+.page-content.show{display:block}
+
+.hero{text-align:center;padding:30px 0 35px}
 
 .hero h1{
   font-family:'Manrope',sans-serif;
@@ -235,11 +248,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   margin:0 0 13px;
 }
 
-.hero p{
-  color:var(--muted);
-  font-size:16px;
-  margin:0;
-}
+.hero p{color:var(--muted);font-size:16px;margin:0}
 
 .gradient-text{
   background:var(--gradient);
@@ -288,11 +297,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   margin-top:12px;
 }
 
-.composer-tools{
-  display:flex;
-  align-items:center;
-  gap:13px;
-}
+.composer-tools{display:flex;align-items:center;gap:13px}
 
 .tool-btn{
   border:0;
@@ -301,6 +306,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   font-size:21px;
   padding:5px;
 }
+
 .tool-btn:hover{color:white}
 
 .send-btn{
@@ -314,13 +320,24 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   font-weight:700;
   transition:.2s;
 }
+
 .send-btn:hover{transform:translateY(-2px)}
+.send-btn:disabled{opacity:.5;cursor:wait}
 
 .composer-note{
   text-align:center;
   color:#74839f;
-  font-size:10px;
+  font-size:11px;
   margin-top:12px;
+}
+
+.mode-select{
+  background:#0c1423;
+  border:1px solid var(--line);
+  color:#dce5f5;
+  border-radius:9px;
+  padding:9px;
+  font-size:12px;
 }
 
 /* CAPABILITIES */
@@ -361,8 +378,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   transition:.25s;
 }
 
-.feature-card:hover,
-.feature-card.active{
+.feature-card:hover,.feature-card.active{
   transform:translateY(-3px);
   border-color:var(--purple);
   background:linear-gradient(145deg,#292b55,#19243e);
@@ -393,43 +409,187 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   line-height:1.6;
 }
 
-/* SECONDARY PAGES */
+/* CHAT */
 
-.subpage{display:none}
-.subpage.show{display:block}
+.subpage-heading{margin-bottom:25px}
 
-.subpage-heading{
-  margin-bottom:30px;
-}
 .subpage-heading h1{
   font-family:'Manrope',sans-serif;
   font-size:32px;
   margin:0 0 10px;
 }
+
 .subpage-heading p{
   color:var(--muted);
   line-height:1.7;
   font-size:14px;
 }
 
+.chat-box{
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--panel);
+  overflow:hidden;
+}
+
+.chat-header{
+  padding:17px 20px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.chat-header strong{font-size:14px}
+
+.status-dot{
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#f0b75e;
+  margin-right:7px;
+}
+
+.chat-messages{
+  min-height:230px;
+  max-height:500px;
+  overflow-y:auto;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.message{
+  max-width:85%;
+  padding:14px 16px;
+  border-radius:15px;
+  font-size:14px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.message.user{
+  align-self:flex-end;
+  background:linear-gradient(120deg,#6555c8,#3978b9);
+  color:white;
+  border-bottom-right-radius:4px;
+}
+
+.message.assistant{
+  align-self:flex-start;
+  background:#202e48;
+  color:#e4eaff;
+  border-bottom-left-radius:4px;
+}
+
+.message.error{
+  border:1px solid rgba(255,130,130,.35);
+  color:#ffc2c2;
+}
+
+.message.pending{
+  border:1px solid rgba(240,183,94,.3);
+  color:#ffe0a3;
+}
+
+.chat-composer{
+  padding:15px;
+  border-top:1px solid var(--line);
+  display:flex;
+  gap:10px;
+  align-items:flex-end;
+}
+
+.chat-composer textarea{
+  flex:1;
+  min-width:0;
+  resize:vertical;
+  min-height:48px;
+  max-height:140px;
+  padding:13px;
+  background:#0c1423;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  outline:none;
+}
+
+.chat-composer button{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  border:0;
+  border-radius:12px;
+  color:white;
+  background:var(--gradient);
+  font-size:21px;
+}
+
+.chat-composer button:disabled{opacity:.5}
+
+.mode-description{
+  margin:12px 0 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* OTHER WORKSPACES */
+
 .empty-state{
-  padding:55px 20px;
+  padding:45px 20px;
   text-align:center;
   border:1px solid var(--line);
   border-radius:20px;
   background:var(--panel);
 }
-.empty-state .big-icon{
-  font-size:38px;
-  margin-bottom:15px;
-}
+
+.empty-state .big-icon{font-size:38px;margin-bottom:15px}
 .empty-state h3{margin:0 0 10px}
+
 .empty-state p{
   color:var(--muted);
   font-size:13px;
   line-height:1.7;
-  max-width:450px;
+  max-width:480px;
   margin:auto;
+}
+
+.subpage-actions{
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+}
+
+.primary-link{
+  padding:12px 18px;
+  background:var(--gradient);
+  border-radius:11px;
+  color:white;
+  font-weight:700;
+  font-size:13px;
+  border:0;
+}
+
+/* HISTORY */
+
+.history-list{display:grid;gap:10px}
+
+.history-item{
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  font-size:13px;
+  color:#dce5f5;
+}
+
+.history-item small{
+  display:block;
+  color:var(--muted);
+  margin-top:6px;
 }
 
 /* FOOTER */
@@ -442,8 +602,6 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   font-size:11px;
 }
 
-/* MOBILE */
-
 .overlay{
   display:none;
   position:fixed;
@@ -451,6 +609,25 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   z-index:150;
   background:rgba(0,0,0,.6);
 }
+
+.toast{
+  position:fixed;
+  bottom:90px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:500;
+  padding:12px 18px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#202e48;
+  color:white;
+  font-size:13px;
+  display:none;
+  max-width:90%;
+  text-align:center;
+}
+
+/* MOBILE */
 
 @media(max-width:1000px){
   .feature-grid{grid-template-columns:repeat(2,1fr)}
@@ -461,17 +638,20 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     transform:translateX(-100%);
     width:270px;
   }
+
   .sidebar.open{transform:translateX(0)}
   .overlay.show{display:block}
+
   .main{
     width:100%;
     margin-left:0;
     padding-bottom:75px;
   }
+
   .menu-btn{display:grid;place-items:center}
   .topbar{height:65px;padding:0 17px}
   .page{padding:35px 17px 70px}
-  .hero{padding:25px 0 25px}
+  .hero{padding:25px 0}
   .hero h1{font-size:37px;letter-spacing:-1.3px}
   .hero p{font-size:14px;line-height:1.6}
   .composer{padding:15px;border-radius:20px;margin-bottom:35px}
@@ -482,6 +662,10 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   .feature-card p{font-size:11px}
   .feature-icon{width:39px;height:39px;font-size:21px}
   .section-heading h2{font-size:19px}
+  .chat-messages{min-height:200px;padding:13px}
+  .message{max-width:94%;font-size:13px}
+  .subpage-heading h1{font-size:27px}
+
   .mobile-bottom{
     position:fixed;
     bottom:0;
@@ -497,6 +681,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     border-top:1px solid var(--line);
     padding-bottom:env(safe-area-inset-bottom);
   }
+
   .mobile-bottom button{
     border:0;
     background:transparent;
@@ -506,6 +691,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     height:48px;
     border-radius:15px;
   }
+
   .mobile-bottom button.active{
     color:#fff;
     background:rgba(149,132,255,.17);
@@ -527,15 +713,14 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
 <body>
 
 <div class="overlay" id="overlay"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="app">
-
-<!-- SIDEBAR -->
 
 <aside class="sidebar" id="sidebar">
 
   <a href="index.html" class="brand">
-    <div class="brand-icon">♧</div>
+    <div class="brand-icon">✦</div>
     <div class="brand-name">one<span>hub</span></div>
   </a>
 
@@ -584,14 +769,21 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   </nav>
 
   <div class="sidebar-bottom">
+    <div class="account-info">
+      <strong>Signed in as</strong>
+      <span id="accountEmail">Checking account...</span>
+    </div>
+
+    <button class="logout-btn" id="logoutBtn" type="button">
+      ↪ Logout
+    </button>
+
     <a href="index.html" class="back-home">
       <span>←</span> Back to OneHub
     </a>
   </div>
 
 </aside>
-
-<!-- MAIN CONTENT -->
 
 <main class="main">
 
@@ -608,9 +800,9 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
 
 <div class="page">
 
-<!-- HOME PAGE -->
+<!-- HOME -->
 
-<section id="page-home" class="page-content">
+<section id="page-home" class="page-content show">
 
   <div class="hero">
     <h1>Your AI. Your <span class="gradient-text">Workspace.</span></h1>
@@ -618,15 +810,22 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   </div>
 
   <div class="composer">
+
     <textarea id="mainPrompt"
       placeholder="Ask anything or describe what you want..."
       aria-label="Your AI prompt"></textarea>
 
     <div class="composer-bottom">
+
       <div class="composer-tools">
-        <button class="tool-btn" id="attachBtn" title="Attach a file">♧</button>
-        <button class="tool-btn" id="voiceBtn" title="Voice input">♩</button>
-        <input type="file" id="fileInput" hidden>
+        <select class="mode-select" id="homeMode" aria-label="AI mode">
+          <option value="chat">AI Chat</option>
+          <option value="writing">AI Writing</option>
+          <option value="learning">AI Learning</option>
+          <option value="translation">Translation</option>
+          <option value="summarizer">Summarizer</option>
+          <option value="coding">Coding</option>
+        </select>
       </div>
 
       <button class="send-btn" id="sendBtn" aria-label="Send prompt">↑</button>
@@ -634,7 +833,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   </div>
 
   <div class="composer-note" id="composerNote">
-    AI integrations are being prepared. Your prompt is not sent yet.
+    Your OneHub AI workspace is connected to your account.
   </div>
 
   <div class="section-heading">
@@ -649,137 +848,230 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
     <button class="feature-card" data-page="chat">
       <div class="feature-icon">◉</div>
       <h3>AI Chat</h3>
-      <p>Ask anything</p>
+      <p>Ask questions and explore ideas.</p>
     </button>
 
     <button class="feature-card" data-page="image">
       <div class="feature-icon">▧</div>
       <h3>AI Image</h3>
-      <p>Create images</p>
+      <p>Create images from text prompts.</p>
     </button>
 
     <button class="feature-card" data-page="video">
       <div class="feature-icon">▷</div>
       <h3>AI Video</h3>
-      <p>Generate videos</p>
+      <p>Explore AI video creation.</p>
     </button>
 
     <button class="feature-card" data-page="writing">
       <div class="feature-icon">✎</div>
       <h3>AI Writing</h3>
-      <p>Create content</p>
+      <p>Create articles, captions and scripts.</p>
     </button>
 
     <button class="feature-card" data-page="learning">
       <div class="feature-icon">⌑</div>
       <h3>AI Learning</h3>
-      <p>Learn anything</p>
+      <p>Understand topics step by step.</p>
     </button>
 
     <button class="feature-card" data-page="voice">
       <div class="feature-icon">♬</div>
       <h3>AI Voice</h3>
-      <p>Work with audio</p>
+      <p>Explore speech and audio tools.</p>
     </button>
 
   </div>
 </section>
 
-<!-- INDIVIDUAL WORKSPACES -->
+<!-- CHAT -->
 
-<section id="page-chat" class="subpage page-content">
+<section id="page-chat" class="page-content">
+
   <div class="subpage-heading">
     <h1>◉ AI Chat</h1>
     <p>Your central OneHub AI assistant for questions, ideas and everyday help.</p>
   </div>
-  <div class="empty-state">
-    <div class="big-icon">✦</div>
-    <h3>Your AI conversation workspace</h3>
-    <p>The central AI engine will power this workspace once its secure API integration is complete.</p>
+
+  <div class="chat-box">
+
+    <div class="chat-header">
+      <strong>OneHub AI Assistant</strong>
+      <span style="font-size:11px;color:#a2afc9">
+        <span class="status-dot"></span>
+        <span id="backendStatus">Checking</span>
+      </span>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message assistant">
+        Welcome to OneHub AI! Select a mode and send your first prompt.
+      </div>
+    </div>
+
+    <div class="chat-composer">
+      <textarea id="chatPrompt"
+        placeholder="Message OneHub AI..."
+        aria-label="Chat message"></textarea>
+
+      <button id="chatSendBtn" aria-label="Send message">↑</button>
+    </div>
+
   </div>
+
+  <p class="mode-description" id="modeDescription">
+    General AI conversation mode.
+  </p>
+
+  <div style="margin-top:15px">
+    <label for="chatMode" style="font-size:12px;color:#a2afc9">
+      SELECT AI MODE
+    </label>
+
+    <select class="mode-select" id="chatMode" style="margin-top:8px">
+      <option value="chat">AI Chat</option>
+      <option value="writing">AI Writing</option>
+      <option value="learning">AI Learning</option>
+      <option value="translation">Translation</option>
+      <option value="summarizer">Summarizer</option>
+      <option value="coding">Coding</option>
+    </select>
+  </div>
+
 </section>
 
-<section id="page-image" class="subpage page-content">
+<!-- IMAGE -->
+
+<section id="page-image" class="page-content">
   <div class="subpage-heading">
     <h1>▧ Image Studio</h1>
     <p>Turn your imagination into images using text prompts.</p>
   </div>
+
   <div class="empty-state">
     <div class="big-icon">🎨</div>
-    <h3>Create something amazing</h3>
-    <p>Image generation integration is planned. The image generation workspace will be activated after connecting a supported service.</p>
+    <h3>Image generation is coming</h3>
+    <p>Image generation needs a specialised AI service. This workspace will be activated after a supported provider is connected.</p>
   </div>
 </section>
 
-<section id="page-video" class="subpage page-content">
+<!-- VIDEO -->
+
+<section id="page-video" class="page-content">
   <div class="subpage-heading">
     <h1>▷ Video Studio</h1>
     <p>Explore video creation from text and images.</p>
   </div>
+
   <div class="empty-state">
     <div class="big-icon">🎬</div>
-    <h3>Bring your ideas to life</h3>
-    <p>Video generation requires a specialised service. This workspace will be activated after integration.</p>
+    <h3>Video generation is coming</h3>
+    <p>Video generation needs a specialised service. This workspace will be activated after integration.</p>
   </div>
 </section>
 
-<section id="page-writing" class="subpage page-content">
+<!-- WRITING -->
+
+<section id="page-writing" class="page-content">
   <div class="subpage-heading">
     <h1>✎ Writing Studio</h1>
     <p>Create emails, articles, captions, scripts and more.</p>
   </div>
-  <div class="empty-state">
-    <div class="big-icon">📝</div>
-    <h3>Your creative writing space</h3>
-    <p>Writing will use the central OneHub AI engine once the AI API is connected.</p>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <strong>Writing Assistant</strong>
+      <span style="font-size:11px;color:#a2afc9">AI Writing Mode</span>
+    </div>
+
+    <div class="chat-messages" id="writingMessages">
+      <div class="message assistant">
+        Tell me what you want to write. You can create drafts, captions, articles and scripts.
+      </div>
+    </div>
+
+    <div class="chat-composer">
+      <textarea id="writingPrompt"
+        placeholder="What would you like to write?"
+        aria-label="Writing prompt"></textarea>
+      <button id="writingSendBtn" aria-label="Send writing prompt">↑</button>
+    </div>
   </div>
 </section>
 
-<section id="page-learning" class="subpage page-content">
+<!-- LEARNING -->
+
+<section id="page-learning" class="page-content">
   <div class="subpage-heading">
     <h1>⌑ Learning Studio</h1>
     <p>Understand topics, explore knowledge and improve your learning.</p>
   </div>
-  <div class="empty-state">
-    <div class="big-icon">🎓</div>
-    <h3>Learn something new</h3>
-    <p>Your AI learning assistant will be available after the central AI integration.</p>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <strong>Learning Assistant</strong>
+      <span style="font-size:11px;color:#a2afc9">AI Learning Mode</span>
+    </div>
+
+    <div class="chat-messages" id="learningMessages">
+      <div class="message assistant">
+        Welcome! Ask me to explain a topic, simplify a concept or help you understand a subject.
+      </div>
+    </div>
+
+    <div class="chat-composer">
+      <textarea id="learningPrompt"
+        placeholder="What would you like to learn?"
+        aria-label="Learning prompt"></textarea>
+      <button id="learningSendBtn" aria-label="Send learning prompt">↑</button>
+    </div>
   </div>
 </section>
 
-<section id="page-voice" class="subpage page-content">
+<!-- VOICE -->
+
+<section id="page-voice" class="page-content">
   <div class="subpage-heading">
     <h1>♬ Voice Studio</h1>
     <p>Explore speech-to-text, text-to-speech and audio tools.</p>
   </div>
+
   <div class="empty-state">
     <div class="big-icon">🎙️</div>
-    <h3>Your audio workspace</h3>
-    <p>Voice capabilities will be added through supported audio services.</p>
+    <h3>Voice Studio is coming</h3>
+    <p>Audio features will be added through supported speech services.</p>
   </div>
 </section>
 
-<section id="page-history" class="subpage page-content">
+<!-- HISTORY -->
+
+<section id="page-history" class="page-content">
   <div class="subpage-heading">
     <h1>◷ History</h1>
-    <p>Access your previous AI conversations and creations.</p>
+    <p>Your recent conversations in this browser session.</p>
   </div>
-  <div class="empty-state">
-    <div class="big-icon">◷</div>
-    <h3>Your history will appear here</h3>
-    <p>Conversation history will be available after account and database integration.</p>
+
+  <div class="history-list" id="historyList">
+    <div class="empty-state">
+      <div class="big-icon">◷</div>
+      <h3>No conversations yet</h3>
+      <p>Your recent prompts will appear here during this session.</p>
+    </div>
   </div>
 </section>
 
-<section id="page-library" class="subpage page-content">
+<!-- LIBRARY -->
+
+<section id="page-library" class="page-content">
   <div class="subpage-heading">
     <h1>▣ My Library</h1>
     <p>Keep your generated content organised in one place.</p>
   </div>
+
   <div class="empty-state">
     <div class="big-icon">📁</div>
     <h3>Your creative library</h3>
-    <p>Saved images, documents, audio and other creations will appear here after library integration.</p>
+    <p>Saved documents, images, audio and other creations will appear here after library integration.</p>
   </div>
 </section>
 
@@ -792,15 +1084,135 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
 </main>
 </div>
 
-<!-- MOBILE BOTTOM NAV -->
-
 <nav class="mobile-bottom">
   <button class="active" data-page="home" aria-label="Home">⌂</button>
   <button data-page="library" aria-label="Library">▧</button>
   <button data-page="chat" aria-label="AI Chat">◉</button>
 </nav>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+"use strict";
+
+/* =================================
+   SUPABASE CONFIGURATION
+================================= */
+
+const SUPABASE_URL =
+  "https://gxrxeuslzqfjtpgqprpf.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_dQnh7KsjTBM98jtnDynEsw_wDEIw5xs";
+
+const AI_FUNCTION_URL =
+  SUPABASE_URL + "/functions/v1/onehub-ai";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* =================================
+   AUTHENTICATION
+================================= */
+
+let currentSession = null;
+let requestInProgress = false;
+
+const accountEmail = document.getElementById("accountEmail");
+
+function redirectToLogin() {
+  const returnUrl =
+    "login.html?returnTo=" +
+    encodeURIComponent("ai-tools.html");
+
+  window.location.replace(returnUrl);
+}
+
+async function checkAuthentication() {
+
+  try {
+
+    const { data, error } =
+      await client.auth.getSession();
+
+    if (error) throw error;
+
+    if (!data.session) {
+      redirectToLogin();
+      return false;
+    }
+
+    currentSession = data.session;
+
+    accountEmail.textContent =
+      currentSession.user.email || "OneHub User";
+
+    return true;
+
+  } catch (error) {
+
+    console.error("Authentication error:", error);
+
+    showToast("Unable to verify your account. Please login again.");
+
+    redirectToLogin();
+
+    return false;
+  }
+}
+
+document.getElementById("logoutBtn").addEventListener(
+  "click",
+  async () => {
+
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+      showToast(error.message);
+      return;
+    }
+
+    window.location.replace("login.html");
+  }
+);
+
+client.auth.onAuthStateChange((event, session) => {
+
+  if (event === "SIGNED_OUT") {
+    currentSession = null;
+    redirectToLogin();
+  }
+
+  if (session) {
+    currentSession = session;
+  }
+});
+
+/* =================================
+   TOAST
+================================= */
+
+const toast = document.getElementById("toast");
+let toastTimer;
+
+function showToast(text) {
+
+  toast.textContent = text;
+  toast.style.display = "block";
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 3500);
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("overlay");
 const menuBtn = document.getElementById("menuBtn");
@@ -808,30 +1220,31 @@ const menuBtn = document.getElementById("menuBtn");
 const pages = document.querySelectorAll(".page-content");
 const navItems = document.querySelectorAll("[data-page]");
 
-function closeMenu(){
+function closeMenu() {
   sidebar.classList.remove("open");
   overlay.classList.remove("show");
 }
 
-menuBtn.addEventListener("click",()=>{
+menuBtn.addEventListener("click", () => {
   sidebar.classList.toggle("open");
   overlay.classList.toggle("show");
 });
 
-overlay.addEventListener("click",closeMenu);
+overlay.addEventListener("click", closeMenu);
 
-function openPage(page){
-  const target = document.getElementById("page-"+page);
+function openPage(page) {
 
-  if(!target) return;
+  const target = document.getElementById("page-" + page);
 
-  pages.forEach(section=>{
-    section.style.display = "none";
+  if (!target) return;
+
+  pages.forEach(section => {
+    section.classList.remove("show");
   });
 
-  target.style.display = "block";
+  target.classList.add("show");
 
-  navItems.forEach(item=>{
+  navItems.forEach(item => {
     item.classList.toggle(
       "active",
       item.dataset.page === page
@@ -840,78 +1253,453 @@ function openPage(page){
 
   closeMenu();
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-navItems.forEach(item=>{
-  item.addEventListener("click",()=>{
+navItems.forEach(item => {
+  item.addEventListener("click", () => {
     openPage(item.dataset.page);
   });
 });
 
-// Prompt navigation
-
-const mainPrompt = document.getElementById("mainPrompt");
-
-document.getElementById("sendBtn").addEventListener("click",()=>{
-  const prompt = mainPrompt.value.trim();
-
-  if(!prompt){
-    mainPrompt.focus();
-    alert("Please enter a prompt first.");
-    return;
-  }
-
-  // AI backend is not connected yet.
-  alert(
-    "Your prompt is ready, but the OneHub AI engine is not connected yet. Your prompt has not been sent."
-  );
-});
-
-mainPrompt.addEventListener("keydown",event=>{
-  if(event.key==="Enter" && !event.shiftKey){
-    event.preventDefault();
-    document.getElementById("sendBtn").click();
-  }
-});
-
-// Feature cards
-
-document.querySelectorAll(".feature-card[data-page]").forEach(card=>{
-  card.addEventListener("click",()=>{
+document.querySelectorAll(".feature-card[data-page]").forEach(card => {
+  card.addEventListener("click", () => {
     openPage(card.dataset.page);
   });
 });
 
-// Attachment selection
+/* =================================
+   AI MODE INFORMATION
+================================= */
 
-document.getElementById("attachBtn").addEventListener("click",()=>{
-  document.getElementById("fileInput").click();
-});
+const modeDescriptions = {
+  chat: "General AI conversation mode.",
+  writing: "Create articles, emails, captions and scripts.",
+  learning: "Understand concepts with clear explanations.",
+  translation: "Translate text between languages.",
+  summarizer: "Summarise long text into clear key points.",
+  coding: "Get help understanding and writing code."
+};
 
-document.getElementById("fileInput").addEventListener("change",event=>{
-  const file = event.target.files[0];
+const chatMode = document.getElementById("chatMode");
 
-  if(file){
-    document.getElementById("composerNote").textContent =
-      "Selected file: "+file.name+". File upload will be enabled after backend integration.";
+function updateModeDescription() {
+  document.getElementById("modeDescription").textContent =
+    modeDescriptions[chatMode.value];
+}
+
+chatMode.addEventListener("change", updateModeDescription);
+
+/* =================================
+   HISTORY
+================================= */
+
+const historyItems = [];
+
+function addHistory(prompt, mode) {
+
+  historyItems.unshift({
+    prompt,
+    mode,
+    time: new Date().toLocaleString()
+  });
+
+  renderHistory();
+}
+
+function renderHistory() {
+
+  const historyList = document.getElementById("historyList");
+
+  if (!historyItems.length) {
+    historyList.innerHTML = `
+      <div class="empty-state">
+        <div class="big-icon">◷</div>
+        <h3>No conversations yet</h3>
+        <p>Your recent prompts will appear here during this session.</p>
+      </div>
+    `;
+    return;
   }
+
+  historyList.replaceChildren();
+
+  historyItems.forEach(item => {
+
+    const element = document.createElement("div");
+    element.className = "history-item";
+
+    const title = document.createElement("strong");
+    title.textContent = item.prompt;
+
+    const detail = document.createElement("small");
+    detail.textContent = item.mode + " · " + item.time;
+
+    element.append(title, detail);
+    historyList.appendChild(element);
+  });
+}
+
+/* =================================
+   CHAT MESSAGE DISPLAY
+================================= */
+
+function addMessage(container, text, type = "assistant") {
+
+  const message = document.createElement("div");
+
+  message.className = "message " + type;
+  message.textContent = text;
+
+  container.appendChild(message);
+
+  container.scrollTop = container.scrollHeight;
+
+  return message;
+}
+
+/* =================================
+   AI BACKEND REQUEST
+================================= */
+
+async function callOneHubAI(mode, prompt) {
+
+  if (!currentSession) {
+    throw new Error("Your login session has expired. Please login again.");
+  }
+
+  const { data, error: sessionError } =
+    await client.auth.getSession();
+
+  if (sessionError || !data.session) {
+    currentSession = null;
+    redirectToLogin();
+    throw new Error("Please login again.");
+  }
+
+  currentSession = data.session;
+
+  const response = await fetch(AI_FUNCTION_URL, {
+
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_KEY,
+      "Authorization":
+        "Bearer " + currentSession.access_token
+    },
+
+    body: JSON.stringify({
+      mode: mode,
+      prompt: prompt
+    })
+
+  });
+
+  let result;
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("The AI server returned an invalid response.");
+  }
+
+  if (!response.ok || result.success !== true) {
+
+    if (
+      result.status === "provider_not_configured" ||
+      response.status === 503
+    ) {
+      const pendingError = new Error(
+        "OneHub AI backend is ready, but the AI provider connection is still pending."
+      );
+
+      pendingError.code = "PROVIDER_PENDING";
+
+      throw pendingError;
+    }
+
+    throw new Error(
+      result.message ||
+      "AI request failed. Please try again."
+    );
+  }
+
+  const answer =
+    result.answer ||
+    result.response ||
+    result.output;
+
+  if (typeof answer !== "string" || !answer.trim()) {
+    throw new Error(
+      "The AI server did not return a valid answer."
+    );
+  }
+
+  return answer;
+}
+
+/* =================================
+   SEND AI MESSAGE
+================================= */
+
+async function sendAIMessage({
+  prompt,
+  mode,
+  container,
+  button
+}) {
+
+  if (requestInProgress) {
+    showToast("Please wait for the current request.");
+    return;
+  }
+
+  prompt = prompt.trim();
+
+  if (!prompt) {
+    showToast("Please enter a prompt first.");
+    return;
+  }
+
+  if (prompt.length > 10000) {
+    showToast("Your prompt is too long. Maximum 10,000 characters.");
+    return;
+  }
+
+  if (!currentSession) {
+    redirectToLogin();
+    return;
+  }
+
+  requestInProgress = true;
+
+  button.disabled = true;
+
+  addMessage(container, prompt, "user");
+
+  const loadingMessage = addMessage(
+    container,
+    "OneHub AI is processing your request...",
+    "assistant"
+  );
+
+  addHistory(prompt, mode);
+
+  try {
+
+    const answer = await callOneHubAI(mode, prompt);
+
+    loadingMessage.textContent = answer;
+
+  } catch (error) {
+
+    console.error("OneHub AI error:", error);
+
+    loadingMessage.classList.add(
+      error.code === "PROVIDER_PENDING"
+        ? "pending"
+        : "error"
+    );
+
+    if (error.code === "PROVIDER_PENDING") {
+
+      loadingMessage.textContent =
+        "AI provider connection is pending. Your OneHub account and AI workspace are connected, but the AI service has not been activated yet. Please try again after provider setup.";
+
+    } else {
+
+      loadingMessage.textContent =
+        error.message || "Something went wrong. Please try again.";
+
+    }
+
+  } finally {
+
+    requestInProgress = false;
+    button.disabled = false;
+
+  }
+}
+
+/* =================================
+   HOME COMPOSER
+================================= */
+
+const mainPrompt = document.getElementById("mainPrompt");
+const sendBtn = document.getElementById("sendBtn");
+
+sendBtn.addEventListener("click", async () => {
+
+  const prompt = mainPrompt.value.trim();
+
+  if (!prompt) {
+    mainPrompt.focus();
+    showToast("Please enter a prompt first.");
+    return;
+  }
+
+  const mode = document.getElementById("homeMode").value;
+
+  mainPrompt.value = "";
+
+  openPage("chat");
+
+  chatMode.value = mode;
+  updateModeDescription();
+
+  await sendAIMessage({
+    prompt,
+    mode,
+    container: document.getElementById("chatMessages"),
+    button: document.getElementById("chatSendBtn")
+  });
+
 });
 
-// Voice input placeholder
+mainPrompt.addEventListener("keydown", event => {
 
-document.getElementById("voiceBtn").addEventListener("click",()=>{
-  alert("Voice input will be activated after speech service integration.");
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendBtn.click();
+  }
+
 });
 
-// Year
+/* =================================
+   CHAT COMPOSER
+================================= */
+
+const chatPrompt = document.getElementById("chatPrompt");
+const chatSendBtn = document.getElementById("chatSendBtn");
+
+chatSendBtn.addEventListener("click", async () => {
+
+  const prompt = chatPrompt.value.trim();
+
+  if (!prompt) {
+    chatPrompt.focus();
+    return;
+  }
+
+  chatPrompt.value = "";
+
+  await sendAIMessage({
+    prompt,
+    mode: chatMode.value,
+    container: document.getElementById("chatMessages"),
+    button: chatSendBtn
+  });
+
+});
+
+chatPrompt.addEventListener("keydown", event => {
+
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    chatSendBtn.click();
+  }
+
+});
+
+/* =================================
+   WRITING STUDIO
+================================= */
+
+const writingPrompt = document.getElementById("writingPrompt");
+const writingSendBtn = document.getElementById("writingSendBtn");
+
+writingSendBtn.addEventListener("click", async () => {
+
+  const prompt = writingPrompt.value.trim();
+
+  if (!prompt) {
+    writingPrompt.focus();
+    return;
+  }
+
+  writingPrompt.value = "";
+
+  await sendAIMessage({
+    prompt,
+    mode: "writing",
+    container: document.getElementById("writingMessages"),
+    button: writingSendBtn
+  });
+
+});
+
+writingPrompt.addEventListener("keydown", event => {
+
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    writingSendBtn.click();
+  }
+
+});
+
+/* =================================
+   LEARNING STUDIO
+================================= */
+
+const learningPrompt = document.getElementById("learningPrompt");
+const learningSendBtn = document.getElementById("learningSendBtn");
+
+learningSendBtn.addEventListener("click", async () => {
+
+  const prompt = learningPrompt.value.trim();
+
+  if (!prompt) {
+    learningPrompt.focus();
+    return;
+  }
+
+  learningPrompt.value = "";
+
+  await sendAIMessage({
+    prompt,
+    mode: "learning",
+    container: document.getElementById("learningMessages"),
+    button: learningSendBtn
+  });
+
+});
+
+learningPrompt.addEventListener("keydown", event => {
+
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    learningSendBtn.click();
+  }
+
+});
+
+/* =================================
+   INITIAL STATUS
+================================= */
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-// Initial page
+document.getElementById("backendStatus").textContent =
+  "Provider setup pending";
 
-openPage("home");
+async function initializeAIStudio() {
+
+  const authenticated = await checkAuthentication();
+
+  if (!authenticated) return;
+
+  openPage("home");
+
+  document.getElementById("composerNote").textContent =
+    "Signed in successfully. AI provider activation is still pending.";
+
+}
+
+initializeAIStudio();
+
 </script>
 
 </body>
