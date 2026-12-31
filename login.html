@@ -217,10 +217,24 @@
       message.textContent = text;
     }
 
+    // Safe redirect after login
     function goToDashboard() {
       if (redirecting) return;
+
       redirecting = true;
-      window.location.replace("dashboard.html");
+
+      const params = new URLSearchParams(
+        window.location.search
+      );
+
+      const returnTo = params.get("returnTo");
+
+      const destination =
+        returnTo === "ai-tools.html"
+          ? "ai-tools.html"
+          : "dashboard.html";
+
+      window.location.replace(destination);
     }
 
     function setMode(newMode) {
@@ -275,7 +289,7 @@
           if (error) throw error;
 
           if (data.session) {
-            showMessage("Account created! Opening dashboard...");
+            showMessage("Account created! Opening workspace...");
             goToDashboard();
           } else {
             showMessage(
@@ -292,7 +306,7 @@
 
           if (error) throw error;
 
-          showMessage("Login successful! Opening dashboard...");
+          showMessage("Login successful! Opening workspace...");
           goToDashboard();
         }
 
