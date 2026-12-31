@@ -38,6 +38,8 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
+    /* ACCOUNT BUTTON */
+
     .account-link {
       display:inline-flex;
       align-items:center;
@@ -58,6 +60,109 @@
       opacity:.9;
     }
 
+    /* TWO-ROW HEADER STRUCTURE */
+
+    .topbar {
+      height:auto;
+      min-height:0;
+      max-width:none;
+      padding:0;
+      display:block;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(8,13,27,.94);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(180,198,230,.13);
+    }
+
+    .header-row-one,
+    .header-row-two {
+      width:100%;
+      max-width:1440px;
+      margin:0 auto;
+      box-sizing:border-box;
+      display:flex;
+      align-items:center;
+      padding:12px 28px;
+    }
+
+    .header-row-one {
+      min-height:76px;
+      justify-content:space-between;
+      gap:22px;
+    }
+
+    .header-row-two {
+      min-height:48px;
+      justify-content:center;
+      gap:12px;
+      padding-top:8px;
+      padding-bottom:12px;
+      border-top:1px solid rgba(180,198,230,.08);
+    }
+
+    .header-main-nav {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:22px;
+      flex:1;
+    }
+
+    .header-main-nav .nav-link {
+      white-space:nowrap;
+    }
+
+    .header-right {
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:12px;
+      flex-shrink:0;
+    }
+
+    .header-note {
+      white-space:nowrap;
+    }
+
+    .header-row-two .secondary-nav-link,
+    .header-row-two .education-trigger {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:38px;
+      padding:9px 20px;
+      border-radius:10px;
+      color:#dce4ff;
+      font-size:13px;
+      font-weight:700;
+      text-decoration:none;
+      white-space:nowrap;
+      border:1px solid rgba(124,140,255,.18);
+      background:rgba(124,140,255,.07);
+      transition:background .2s,border-color .2s,transform .2s;
+    }
+
+    .header-row-two .secondary-nav-link:hover,
+    .header-row-two .education-trigger:hover,
+    .header-row-two .education-trigger[aria-expanded="true"] {
+      background:rgba(124,140,255,.19);
+      border-color:rgba(124,140,255,.5);
+      transform:translateY(-1px);
+    }
+
+    .header-row-two .secondary-nav-link.ai-nav-link {
+      color:#c5b9ff;
+      border-color:rgba(155,120,255,.28);
+      background:rgba(139,92,246,.10);
+    }
+
+    .header-row-two .secondary-nav-link.ai-nav-link:hover {
+      background:rgba(139,92,246,.22);
+    }
+
     /* EDUCATION HUB DROPDOWN */
 
     .education-menu {
@@ -67,11 +172,7 @@
     }
 
     .education-trigger {
-      display:inline-flex;
-      align-items:center;
       gap:8px;
-      padding:10px 16px;
-      border-radius:10px;
       border:1px solid rgba(124,140,255,.35);
       background:rgba(124,140,255,.12);
       color:#c5ccff;
@@ -81,13 +182,6 @@
       white-space:nowrap;
       cursor:pointer;
       transition:background .2s,border-color .2s,transform .2s;
-    }
-
-    .education-trigger:hover,
-    .education-trigger[aria-expanded="true"] {
-      background:rgba(124,140,255,.23);
-      border-color:rgba(124,140,255,.65);
-      transform:translateY(-2px);
     }
 
     .education-arrow {
@@ -110,7 +204,7 @@
       border-radius:16px;
       background:#151c32;
       box-shadow:0 18px 45px rgba(0,0,0,.4);
-      z-index:1000;
+      z-index:1100;
     }
 
     .education-dropdown.open {
@@ -190,6 +284,12 @@
       margin-left:auto;
       color:#929db8;
       font-size:17px;
+    }
+
+    /* MOBILE MENU BUTTON */
+
+    .mobile-menu {
+      display:none;
     }
 
     /* FEEDBACK */
@@ -478,15 +578,117 @@
       color:#aab5ff;
     }
 
-    @media(max-width:900px) {
-      .education-trigger {
-        padding:9px 11px;
+    @media(max-width:1100px) {
+      .header-row-one {
+        gap:14px;
+        padding-left:18px;
+        padding-right:18px;
+      }
+
+      .header-main-nav {
+        gap:13px;
+      }
+
+      .header-main-nav .nav-link {
         font-size:12px;
+      }
+
+      .header-note {
+        display:none;
+      }
+    }
+
+    @media(max-width:760px) {
+      .header-row-one {
+        min-height:65px;
+        flex-wrap:wrap;
+        gap:10px;
+        padding:10px 16px;
+      }
+
+      .header-main-nav {
+        display:none;
+        order:4;
+        flex:0 0 100%;
+        align-items:stretch;
+        flex-direction:column;
+        gap:0;
+        padding:8px 12px;
+        border:1px solid rgba(180,198,230,.13);
+        border-radius:13px;
+        background:#151e32;
+      }
+
+      .header-main-nav.open {
+        display:flex;
+      }
+
+      .header-main-nav .nav-link {
+        display:block;
+        padding:12px 8px;
+      }
+
+      .header-right {
+        margin-left:auto;
+        gap:8px;
+      }
+
+      .mobile-menu {
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+      }
+
+      .header-row-two {
+        justify-content:space-around;
+        gap:6px;
+        padding:8px 10px;
+      }
+
+      .header-row-two .secondary-nav-link,
+      .header-row-two .education-trigger {
+        min-height:36px;
+        padding:8px 10px;
+        font-size:11px;
+      }
+
+      .education-dropdown {
+        right:0;
+        width:260px;
       }
 
       .account-link {
         padding:9px 11px;
         font-size:11px;
+      }
+    }
+
+    @media(max-width:420px) {
+      .header-row-one {
+        padding-left:12px;
+        padding-right:12px;
+      }
+
+      .header-row-two {
+        gap:4px;
+        padding-left:6px;
+        padding-right:6px;
+      }
+
+      .header-row-two .secondary-nav-link,
+      .header-row-two .education-trigger {
+        padding:8px 7px;
+        font-size:10px;
+      }
+
+      .account-link {
+        padding:8px 9px;
+        font-size:10px;
+      }
+
+      .education-dropdown {
+        right:-5px;
+        width:250px;
       }
     }
 
@@ -504,25 +706,6 @@
         margin:45px 16px;
         padding:28px 20px;
       }
-
-      .header-note {
-        display:none;
-      }
-
-      .education-dropdown {
-        right:-75px;
-        width:260px;
-      }
-
-      .education-trigger {
-        padding:9px 10px;
-        font-size:11px;
-      }
-
-      .account-link {
-        padding:9px 10px;
-        font-size:11px;
-      }
     }
   </style>
 </head>
@@ -531,25 +714,53 @@
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
+  <!-- TWO-ROW STICKY HEADER -->
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="OneHub home">
-      <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
-      <span>one<span class="brand-accent">hub</span></span>
-    </a>
 
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="#explore">Explore</a>
-      <a class="nav-link" href="#categories">Categories</a>
-      <a class="nav-link" href="#favorites">My favourites</a>
-      <a class="nav-link" href="#about">About</a>
-      <a class="nav-link" href="#contact">Contact</a>
-    </nav>
+    <!-- ROW ONE: MAIN NAVIGATION -->
+    <div class="header-row-one">
 
-    <div class="header-right">
-      <span class="online-dot"></span>
-      <span class="header-note">Your internet, organised.</span>
+      <a class="brand" href="index.html" aria-label="OneHub home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span>one<span class="brand-accent">hub</span></span>
+      </a>
 
-      <!-- EDUCATION HUB BUTTON -->
+      <nav class="desktop-nav header-main-nav" id="mainNavigation" aria-label="Main navigation">
+        <a class="nav-link active" href="#explore">Explore</a>
+        <a class="nav-link" href="#categories">Categories</a>
+        <a class="nav-link" href="#favorites">My favourites</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="online-dot"></span>
+        <span class="header-note">Your internet, organised.</span>
+
+        <a href="login.html" class="account-link">Login / My Account</a>
+
+        <button
+          class="icon-button mobile-menu"
+          id="mobileMenu"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="mainNavigation"
+        >☰</button>
+      </div>
+    </div>
+
+    <!-- ROW TWO: ONEHUB DESTINATIONS -->
+    <nav class="header-row-two" aria-label="OneHub destinations">
+
+      <a href="#explore" class="secondary-nav-link">
+        Discover Apps
+      </a>
+
+      <a href="ai-tools.html" class="secondary-nav-link ai-nav-link">
+        ✦ AI &amp; Tools
+      </a>
+
       <div class="education-menu">
         <button
           type="button"
@@ -585,10 +796,7 @@
         </div>
       </div>
 
-      <a href="login.html" class="account-link">Login / My Account</a>
-
-      <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
-    </div>
+    </nav>
   </header>
 
   <main>
@@ -790,6 +998,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+  <!-- EXISTING FEEDBACK SYSTEM -->
   <script>
     (() => {
       const SUPABASE_URL = "https://gxrxeuslzqfjtpgqprpf.supabase.co";
@@ -1023,6 +1232,51 @@
         if (event.key === "Escape") {
           closeEducationHub();
           trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <!-- MOBILE NAVIGATION -->
+  <script>
+    (() => {
+      const menuButton = document.getElementById("mobileMenu");
+      const navigation = document.getElementById("mainNavigation");
+
+      if (!menuButton || !navigation) return;
+
+      function closeMenu() {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+      }
+
+      menuButton.addEventListener("click", event => {
+        event.stopPropagation();
+
+        const isOpen = navigation.classList.toggle("open");
+
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute(
+          "aria-label",
+          isOpen ? "Close navigation" : "Open navigation"
+        );
+      });
+
+      navigation.addEventListener("click", event => {
+        if (event.target.closest("a")) closeMenu();
+      });
+
+      document.addEventListener("click", event => {
+        if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          closeMenu();
+          menuButton.focus();
         }
       });
     })();
