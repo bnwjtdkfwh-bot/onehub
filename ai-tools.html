@@ -297,23 +297,43 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   margin-top:12px;
 }
 
-.composer-tools{display:flex;align-items:center;gap:13px}
-
-.tool-btn{
-  border:0;
-  background:transparent;
-  color:#aebbd3;
-  font-size:21px;
-  padding:5px;
+.composer-tools{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
 }
 
-.tool-btn:hover{color:white}
+.attachment-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1px solid var(--line);
+  background:rgba(149,132,255,.09);
+  color:#dce5f5;
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:12px;
+  transition:.2s;
+}
+
+.attachment-btn:hover{
+  border-color:var(--purple);
+  color:white;
+  background:rgba(149,132,255,.17);
+}
+
+.attachment-btn .attachment-icon{
+  font-size:17px;
+}
 
 .send-btn{
   border:0;
   border-radius:12px;
   width:51px;
   height:51px;
+  flex-shrink:0;
   color:white;
   background:var(--gradient);
   font-size:23px;
@@ -331,13 +351,61 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   margin-top:12px;
 }
 
-.mode-select{
+/* ATTACHMENTS */
+
+.attachment-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.attachment-chip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  max-width:100%;
+  padding:7px 9px;
   background:#0c1423;
   border:1px solid var(--line);
+  border-radius:11px;
   color:#dce5f5;
-  border-radius:9px;
-  padding:9px;
-  font-size:12px;
+  font-size:11px;
+}
+
+.attachment-chip .file-name{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width:170px;
+}
+
+.attachment-chip .file-icon{
+  flex-shrink:0;
+  font-size:16px;
+}
+
+.attachment-chip .remove-file{
+  flex-shrink:0;
+  border:0;
+  background:transparent;
+  color:#ff9d9d;
+  font-size:18px;
+  line-height:1;
+  padding:2px 4px;
+}
+
+.attachment-chip .remove-file:hover{
+  color:white;
+}
+
+.attachment-preview{
+  width:34px;
+  height:34px;
+  object-fit:cover;
+  border-radius:7px;
+  flex-shrink:0;
 }
 
 /* CAPABILITIES */
@@ -656,6 +724,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   .hero p{font-size:14px;line-height:1.6}
   .composer{padding:15px;border-radius:20px;margin-bottom:35px}
   .composer textarea{font-size:15px;min-height:70px}
+  .composer-tools{gap:7px}
+  .attachment-btn{padding:9px 10px;font-size:11px}
   .feature-grid{gap:11px}
   .feature-card{min-height:155px;padding:16px}
   .feature-card h3{font-size:15px}
@@ -706,6 +776,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
   .hero h1{font-size:32px}
   .feature-card{padding:13px}
   .feature-card h3{font-size:13px}
+  .attachment-btn{padding:8px;font-size:10px}
 }
 </style>
 </head>
@@ -815,20 +886,61 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{
       placeholder="Ask anything or describe what you want..."
       aria-label="Your AI prompt"></textarea>
 
+    <!-- Hidden file inputs -->
+
+    <input type="file"
+      id="imageInput"
+      accept="image/*"
+      multiple
+      hidden>
+
+    <input type="file"
+      id="cameraInput"
+      accept="image/*"
+      capture="environment"
+      hidden>
+
+    <input type="file"
+      id="fileInput"
+      accept=".pdf,.doc,.docx,.txt,.csv,.xlsx,.ppt,.pptx"
+      multiple
+      hidden>
+
+    <!-- Selected attachment previews -->
+
+    <div class="attachment-list" id="attachmentList"></div>
+
     <div class="composer-bottom">
 
       <div class="composer-tools">
-        <select class="mode-select" id="homeMode" aria-label="AI mode">
-          <option value="chat">AI Chat</option>
-          <option value="writing">AI Writing</option>
-          <option value="learning">AI Learning</option>
-          <option value="translation">Translation</option>
-          <option value="summarizer">Summarizer</option>
-          <option value="coding">Coding</option>
-        </select>
+
+        <button type="button"
+          class="attachment-btn"
+          id="uploadImageBtn">
+          <span class="attachment-icon">▧</span>
+          <span>Image</span>
+        </button>
+
+        <button type="button"
+          class="attachment-btn"
+          id="uploadFileBtn">
+          <span class="attachment-icon">📎</span>
+          <span>File</span>
+        </button>
+
+        <button type="button"
+          class="attachment-btn"
+          id="cameraBtn">
+          <span class="attachment-icon">📷</span>
+          <span>Camera</span>
+        </button>
+
       </div>
 
-      <button class="send-btn" id="sendBtn" aria-label="Send prompt">↑</button>
+      <button class="send-btn"
+        id="sendBtn"
+        aria-label="Send prompt">↑</button>
+
     </div>
   </div>
 
@@ -1131,9 +1243,7 @@ function redirectToLogin() {
 }
 
 async function checkAuthentication() {
-
   try {
-
     const { data, error } =
       await client.auth.getSession();
 
@@ -1152,7 +1262,6 @@ async function checkAuthentication() {
     return true;
 
   } catch (error) {
-
     console.error("Authentication error:", error);
 
     showToast("Unable to verify your account. Please login again.");
@@ -1198,7 +1307,6 @@ const toast = document.getElementById("toast");
 let toastTimer;
 
 function showToast(text) {
-
   toast.textContent = text;
   toast.style.display = "block";
 
@@ -1266,6 +1374,171 @@ document.querySelectorAll(".feature-card[data-page]").forEach(card => {
   card.addEventListener("click", () => {
     openPage(card.dataset.page);
   });
+});
+
+/* =================================
+   ATTACHMENT SYSTEM
+================================= */
+
+const selectedAttachments = [];
+
+const imageInput = document.getElementById("imageInput");
+const cameraInput = document.getElementById("cameraInput");
+const fileInput = document.getElementById("fileInput");
+const attachmentList = document.getElementById("attachmentList");
+
+document.getElementById("uploadImageBtn").addEventListener("click", () => {
+  imageInput.click();
+});
+
+document.getElementById("uploadFileBtn").addEventListener("click", () => {
+  fileInput.click();
+});
+
+document.getElementById("cameraBtn").addEventListener("click", () => {
+  cameraInput.click();
+});
+
+function addAttachments(files) {
+
+  Array.from(files).forEach(file => {
+
+    const duplicate = selectedAttachments.some(item =>
+      item.name === file.name &&
+      item.size === file.size &&
+      item.lastModified === file.lastModified
+    );
+
+    if (duplicate) return;
+
+    const isImage = file.type.startsWith("image/");
+
+    const allowedFileTypes = [
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "text/plain",
+      "text/csv",
+      "application/vnd.ms-excel",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "application/vnd.ms-powerpoint",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    ];
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    const allowedExtensions = [
+      "pdf", "doc", "docx", "txt", "csv",
+      "xls", "xlsx", "ppt", "pptx"
+    ];
+
+    if (!isImage &&
+        !allowedFileTypes.includes(file.type) &&
+        !allowedExtensions.includes(extension)) {
+
+      showToast("This file type is not supported.");
+      return;
+    }
+
+    selectedAttachments.push({
+      file,
+      previewUrl: isImage ? URL.createObjectURL(file) : null
+    });
+  });
+
+  renderAttachments();
+}
+
+function renderAttachments() {
+
+  attachmentList.replaceChildren();
+
+  selectedAttachments.forEach((attachment, index) => {
+
+    const file = attachment.file;
+
+    const chip = document.createElement("div");
+    chip.className = "attachment-chip";
+
+    if (attachment.previewUrl) {
+
+      const preview = document.createElement("img");
+
+      preview.src = attachment.previewUrl;
+      preview.alt = file.name;
+      preview.className = "attachment-preview";
+
+      chip.appendChild(preview);
+
+    } else {
+
+      const icon = document.createElement("span");
+      icon.className = "file-icon";
+      icon.textContent = "📎";
+
+      chip.appendChild(icon);
+    }
+
+    const name = document.createElement("span");
+    name.className = "file-name";
+    name.textContent = file.name;
+    name.title = file.name;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-file";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Remove " + file.name);
+
+    remove.addEventListener("click", () => {
+      removeAttachment(index);
+    });
+
+    chip.append(name, remove);
+
+    attachmentList.appendChild(chip);
+  });
+}
+
+function removeAttachment(index) {
+
+  const attachment = selectedAttachments[index];
+
+  if (attachment && attachment.previewUrl) {
+    URL.revokeObjectURL(attachment.previewUrl);
+  }
+
+  selectedAttachments.splice(index, 1);
+
+  renderAttachments();
+}
+
+function clearAttachments() {
+
+  selectedAttachments.forEach(attachment => {
+    if (attachment.previewUrl) {
+      URL.revokeObjectURL(attachment.previewUrl);
+    }
+  });
+
+  selectedAttachments.length = 0;
+
+  renderAttachments();
+}
+
+imageInput.addEventListener("change", event => {
+  addAttachments(event.target.files);
+  event.target.value = "";
+});
+
+cameraInput.addEventListener("change", event => {
+  addAttachments(event.target.files);
+  event.target.value = "";
+});
+
+fileInput.addEventListener("change", event => {
+  addAttachments(event.target.files);
+  event.target.value = "";
 });
 
 /* =================================
@@ -1534,24 +1807,34 @@ sendBtn.addEventListener("click", async () => {
 
   const prompt = mainPrompt.value.trim();
 
-  if (!prompt) {
+  if (!prompt && selectedAttachments.length === 0) {
     mainPrompt.focus();
-    showToast("Please enter a prompt first.");
+    showToast("Please enter a prompt or select a file.");
     return;
   }
 
-  const mode = document.getElementById("homeMode").value;
+  if (selectedAttachments.length > 0) {
+    showToast(
+      "Attachment selection is ready. AI file processing will be activated after backend integration."
+    );
+    return;
+  }
+
+  if (!prompt) {
+    mainPrompt.focus();
+    return;
+  }
 
   mainPrompt.value = "";
 
   openPage("chat");
 
-  chatMode.value = mode;
+  chatMode.value = "chat";
   updateModeDescription();
 
   await sendAIMessage({
     prompt,
-    mode,
+    mode: "chat",
     container: document.getElementById("chatMessages"),
     button: document.getElementById("chatSendBtn")
   });
