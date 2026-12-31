@@ -1,572 +1,918 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d1b">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e20">
 
-  <title>OneHub AI Studio | Create Without Limits</title>
-  <meta name="description" content="Explore OneHub AI Studio. Chat, generate images and videos, write content, learn and create voice.">
+<title>OneHub AI Studio | Your AI Workspace</title>
+<meta name="description" content="OneHub AI Studio – Chat, create, write, learn and explore AI in one workspace.">
+<link rel="canonical" href="https://bnwjtdkfwh-bot.github.io/onehub/ai-tools.html">
 
-  <link rel="canonical" href="https://bnwjtdkfwh-bot.github.io/onehub/ai-tools.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0b0e20;
+  --sidebar:#0d1124;
+  --panel:#17233b;
+  --panel2:#1b2944;
+  --line:rgba(180,198,230,.15);
+  --text:#f5f7ff;
+  --muted:#a2afc9;
+  --purple:#9880ff;
+  --cyan:#65d8e8;
+  --gradient:linear-gradient(120deg,#8974f5,#62d4e5);
+}
 
-  <style>
-    :root {
-      --bg:#080d1b;
-      --panel:#111a2d;
-      --panel2:#18243c;
-      --line:rgba(180,198,230,.13);
-      --text:#f4f7ff;
-      --muted:#9aa8c2;
-      --purple:#9584ff;
-      --cyan:#65d8e8;
-      --gradient:linear-gradient(110deg,#8875ff,#55d5e8);
-    }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+button:focus-visible,a:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--purple);
+  outline-offset:3px;
+}
 
-    * { box-sizing:border-box; }
+.app{
+  display:flex;
+  min-height:100vh;
+}
 
-    html { scroll-behavior:smooth; }
+/* SIDEBAR */
 
-    body {
-      margin:0;
-      min-height:100vh;
-      background:var(--bg);
-      color:var(--text);
-      font-family:'DM Sans',sans-serif;
-    }
+.sidebar{
+  width:255px;
+  flex-shrink:0;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:200;
+  display:flex;
+  flex-direction:column;
+  padding:23px 16px;
+  background:var(--sidebar);
+  border-right:1px solid var(--line);
+  transition:transform .3s ease;
+}
 
-    a {
-      color:inherit;
-      text-decoration:none;
-    }
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:4px 7px 25px;
+  border-bottom:1px solid var(--line);
+}
 
-    .ambient {
-      position:fixed;
-      width:400px;
-      height:400px;
-      border-radius:50%;
-      filter:blur(110px);
-      opacity:.12;
-      pointer-events:none;
-      z-index:-1;
-    }
+.brand-icon{
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#8067ef,#a08aff);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
 
-    .ambient.one {
-      background:#7655ff;
-      top:100px;
-      left:-200px;
-    }
+.brand-name{
+  font-family:'Manrope',sans-serif;
+  font-weight:800;
+  font-size:20px;
+}
+.brand-name span{color:var(--purple)}
 
-    .ambient.two {
-      background:#13cde0;
-      right:-200px;
-      top:500px;
-    }
+.sidebar-label{
+  color:#75839f;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.6px;
+  padding:25px 10px 10px;
+}
 
-    /* HEADER */
+.nav-list{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
 
-    .topbar {
-      position:sticky;
-      top:0;
-      z-index:100;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:16px 6%;
-      background:rgba(8,13,27,.92);
-      backdrop-filter:blur(18px);
-      border-bottom:1px solid var(--line);
-    }
+.nav-item{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:12px 13px;
+  border:0;
+  border-radius:11px;
+  color:#aab7d0;
+  background:transparent;
+  text-align:left;
+  font-size:13px;
+  transition:.2s;
+}
 
-    .brand {
-      font-family:'Manrope',sans-serif;
-      font-size:26px;
-      font-weight:800;
-    }
+.nav-item .nav-icon{
+  width:21px;
+  text-align:center;
+  font-size:17px;
+}
 
-    .brand span { color:var(--purple); }
+.nav-item:hover,
+.nav-item.active{
+  color:#fff;
+  background:rgba(145,119,255,.16);
+}
 
-    .header-right {
-      display:flex;
-      align-items:center;
-      gap:12px;
-    }
+.nav-item.active{
+  box-shadow:inset 3px 0 var(--purple);
+}
 
-    .studio-label {
-      color:var(--cyan);
-      font-size:12px;
-      font-weight:700;
-      letter-spacing:1px;
-    }
+.sidebar-bottom{
+  margin-top:auto;
+  border-top:1px solid var(--line);
+  padding-top:15px;
+}
 
-    .back-link {
-      border:1px solid var(--line);
-      padding:10px 15px;
-      border-radius:10px;
-      color:#c8d2ec;
-      font-size:13px;
-    }
+.back-home{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  color:#aab7d0;
+  font-size:13px;
+  border-radius:10px;
+}
+.back-home:hover{background:var(--panel)}
 
-    .back-link:hover { background:var(--panel2); }
+/* MAIN */
 
-    /* HERO */
+.main{
+  width:calc(100% - 255px);
+  min-height:100vh;
+  margin-left:255px;
+  position:relative;
+}
 
-    .hero {
-      max-width:1100px;
-      margin:auto;
-      padding:75px 22px 45px;
-      text-align:center;
-    }
+.topbar{
+  height:75px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:rgba(11,14,32,.88);
+  backdrop-filter:blur(18px);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
 
-    .eyebrow {
-      color:var(--cyan);
-      font-size:11px;
-      font-weight:800;
-      letter-spacing:2px;
-    }
+.topbar-left,.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
 
-    h1 {
-      font-family:'Manrope',sans-serif;
-      font-size:clamp(38px,7vw,68px);
-      line-height:1.12;
-      margin:18px 0;
-    }
+.menu-btn{
+  display:none;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:white;
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  font-size:19px;
+}
 
-    h1 span {
-      background:var(--gradient);
-      background-clip:text;
-      -webkit-background-clip:text;
-      color:transparent;
-    }
+.top-title{
+  font-family:'Manrope',sans-serif;
+  font-size:14px;
+  font-weight:800;
+}
 
-    .hero p {
-      max-width:620px;
-      margin:auto;
-      color:var(--muted);
-      font-size:15px;
-      line-height:1.8;
-    }
+.top-title span{
+  color:var(--muted);
+  font-weight:500;
+}
 
-    .status-pill {
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:9px 14px;
-      margin-top:23px;
-      border:1px solid var(--line);
-      background:var(--panel);
-      border-radius:30px;
-      color:#c8d2ec;
-      font-size:11px;
-    }
+.top-icon{
+  width:39px;
+  height:39px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:var(--panel);
+  font-size:17px;
+}
 
-    .status-dot {
-      width:7px;
-      height:7px;
-      background:#f5c66b;
-      border-radius:50%;
-    }
+/* HOME */
 
-    /* MAIN */
+.page{
+  max-width:1120px;
+  margin:auto;
+  padding:50px 5% 100px;
+}
 
-    .container {
-      max-width:1150px;
-      margin:auto;
-      padding:25px 22px 80px;
-    }
+.hero{
+  text-align:center;
+  padding:30px 0 35px;
+}
 
-    .section-title {
-      margin-bottom:23px;
-    }
+.hero h1{
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(35px,5vw,55px);
+  line-height:1.2;
+  letter-spacing:-1.8px;
+  margin:0 0 13px;
+}
 
-    .section-title h2 {
-      font-family:'Manrope',sans-serif;
-      font-size:25px;
-      margin:8px 0;
-    }
+.hero p{
+  color:var(--muted);
+  font-size:16px;
+  margin:0;
+}
 
-    .section-title p {
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.7;
-    }
+.gradient-text{
+  background:var(--gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
 
-    /* FEATURE CARDS */
+/* COMPOSER */
 
-    .feature-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:17px;
-    }
+.composer{
+  max-width:850px;
+  margin:15px auto 45px;
+  padding:17px 19px;
+  border:1px solid rgba(170,190,230,.3);
+  border-radius:23px;
+  background:linear-gradient(145deg,#1b2944,#152139);
+  box-shadow:0 12px 45px rgba(0,0,0,.18);
+  transition:.2s;
+}
 
-    .feature-card {
-      position:relative;
-      display:block;
-      text-align:left;
-      padding:23px;
-      min-height:205px;
-      border:1px solid var(--line);
-      border-radius:18px;
-      background:linear-gradient(
-        145deg,
-        rgba(24,36,60,.95),
-        rgba(17,26,45,.9)
-      );
-      color:var(--text);
-      transition:.25s;
-    }
+.composer:focus-within{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(149,132,255,.09);
+}
 
-    .feature-card:hover {
-      transform:translateY(-5px);
-      border-color:var(--purple);
-      background:linear-gradient(
-        145deg,
-        rgba(54,46,105,.65),
-        rgba(17,26,45,.95)
-      );
-      box-shadow:0 15px 40px rgba(0,0,0,.2);
-    }
+.composer textarea{
+  width:100%;
+  min-height:64px;
+  resize:vertical;
+  border:0;
+  outline:none;
+  background:transparent;
+  color:white;
+  font-size:16px;
+  line-height:1.6;
+}
 
-    .feature-icon {
-      display:grid;
-      place-items:center;
-      width:49px;
-      height:49px;
-      margin-bottom:18px;
-      border-radius:14px;
-      background:rgba(149,132,255,.15);
-      font-size:24px;
-    }
+.composer textarea::placeholder{color:#aab8d1}
 
-    .feature-card h3 {
-      font-family:'Manrope',sans-serif;
-      font-size:17px;
-      margin:0 0 8px;
-    }
+.composer-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-top:12px;
+}
 
-    .feature-card p {
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.7;
-      margin:0;
-      max-width:260px;
-    }
+.composer-tools{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
 
-    .feature-arrow {
-      position:absolute;
-      top:22px;
-      right:22px;
-      color:var(--cyan);
-      font-size:19px;
-      transition:.2s;
-    }
+.tool-btn{
+  border:0;
+  background:transparent;
+  color:#aebbd3;
+  font-size:21px;
+  padding:5px;
+}
+.tool-btn:hover{color:white}
 
-    .feature-card:hover .feature-arrow {
-      transform:translate(3px,-3px);
-    }
+.send-btn{
+  border:0;
+  border-radius:12px;
+  width:51px;
+  height:51px;
+  color:white;
+  background:var(--gradient);
+  font-size:23px;
+  font-weight:700;
+  transition:.2s;
+}
+.send-btn:hover{transform:translateY(-2px)}
 
-    .open-label {
-      display:inline-block;
-      margin-top:17px;
-      color:var(--cyan);
-      font-size:10px;
-      font-weight:700;
-      letter-spacing:1px;
-    }
+.composer-note{
+  text-align:center;
+  color:#74839f;
+  font-size:10px;
+  margin-top:12px;
+}
 
-    /* MORE FEATURES */
+/* CAPABILITIES */
 
-    .coming-section {
-      margin-top:60px;
-    }
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:19px;
+}
 
-    .coming-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:14px;
-    }
+.section-heading h2{
+  font-family:'Manrope',sans-serif;
+  font-size:21px;
+  margin:0;
+}
 
-    .coming-card {
-      padding:19px;
-      border:1px solid var(--line);
-      border-radius:14px;
-      background:rgba(17,26,45,.7);
-    }
+.section-heading p{
+  font-size:12px;
+  color:var(--muted);
+  margin:5px 0 0;
+}
 
-    .coming-card strong {
-      display:block;
-      margin-bottom:7px;
-      font-size:14px;
-    }
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
 
-    .coming-card p {
-      color:var(--muted);
-      font-size:11px;
-      line-height:1.7;
-      margin:0;
-    }
+.feature-card{
+  text-align:left;
+  min-height:160px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  color:white;
+  background:linear-gradient(145deg,#1b2944,#17233b);
+  transition:.25s;
+}
 
-    .coming-tag {
-      display:inline-block;
-      margin-top:12px;
-      color:#f4cb79;
-      font-size:9px;
-      letter-spacing:1px;
-      font-weight:700;
-    }
+.feature-card:hover,
+.feature-card.active{
+  transform:translateY(-3px);
+  border-color:var(--purple);
+  background:linear-gradient(145deg,#292b55,#19243e);
+}
 
-    /* FOOTER */
+.feature-icon{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  margin-bottom:15px;
+  border-radius:12px;
+  background:rgba(149,132,255,.14);
+  color:#ad98ff;
+  font-size:23px;
+}
 
-    footer {
-      border-top:1px solid var(--line);
-      text-align:center;
-      padding:27px 15px;
-      color:var(--muted);
-      font-size:12px;
-    }
+.feature-card h3{
+  font-family:'Manrope',sans-serif;
+  font-size:16px;
+  margin:0 0 7px;
+}
 
-    @media(max-width:800px) {
-      .feature-grid { grid-template-columns:repeat(2,1fr); }
-      .coming-grid { grid-template-columns:repeat(2,1fr); }
-    }
+.feature-card p{
+  color:var(--muted);
+  font-size:12px;
+  margin:0;
+  line-height:1.6;
+}
 
-    @media(max-width:550px) {
-      .topbar { padding:14px 17px; }
-      .brand { font-size:22px; }
-      .studio-label { display:none; }
-      .back-link { padding:9px 11px; font-size:11px; }
+/* SECONDARY PAGES */
 
-      .hero { padding:55px 18px 30px; }
-      .container { padding:20px 15px 60px; }
+.subpage{display:none}
+.subpage.show{display:block}
 
-      .feature-grid { gap:10px; }
-      .feature-card {
-        padding:16px;
-        min-height:190px;
-      }
+.subpage-heading{
+  margin-bottom:30px;
+}
+.subpage-heading h1{
+  font-family:'Manrope',sans-serif;
+  font-size:32px;
+  margin:0 0 10px;
+}
+.subpage-heading p{
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+}
 
-      .feature-card h3 { font-size:14px; }
-      .feature-card p { font-size:11px; }
-      .feature-icon {
-        width:42px;
-        height:42px;
-        font-size:21px;
-      }
+.empty-state{
+  padding:55px 20px;
+  text-align:center;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--panel);
+}
+.empty-state .big-icon{
+  font-size:38px;
+  margin-bottom:15px;
+}
+.empty-state h3{margin:0 0 10px}
+.empty-state p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  max-width:450px;
+  margin:auto;
+}
 
-      .coming-grid { grid-template-columns:1fr 1fr; }
-    }
+/* FOOTER */
 
-    @media(max-width:360px) {
-      .feature-grid { grid-template-columns:1fr; }
-      .feature-card { min-height:170px; }
-    }
-  </style>
+.footer{
+  text-align:center;
+  border-top:1px solid var(--line);
+  padding:23px;
+  color:#74839f;
+  font-size:11px;
+}
+
+/* MOBILE */
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:150;
+  background:rgba(0,0,0,.6);
+}
+
+@media(max-width:1000px){
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px){
+  .sidebar{
+    transform:translateX(-100%);
+    width:270px;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .overlay.show{display:block}
+  .main{
+    width:100%;
+    margin-left:0;
+    padding-bottom:75px;
+  }
+  .menu-btn{display:grid;place-items:center}
+  .topbar{height:65px;padding:0 17px}
+  .page{padding:35px 17px 70px}
+  .hero{padding:25px 0 25px}
+  .hero h1{font-size:37px;letter-spacing:-1.3px}
+  .hero p{font-size:14px;line-height:1.6}
+  .composer{padding:15px;border-radius:20px;margin-bottom:35px}
+  .composer textarea{font-size:15px;min-height:70px}
+  .feature-grid{gap:11px}
+  .feature-card{min-height:155px;padding:16px}
+  .feature-card h3{font-size:15px}
+  .feature-card p{font-size:11px}
+  .feature-icon{width:39px;height:39px;font-size:21px}
+  .section-heading h2{font-size:19px}
+  .mobile-bottom{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:70px;
+    z-index:120;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    background:rgba(13,17,36,.96);
+    backdrop-filter:blur(20px);
+    border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .mobile-bottom button{
+    border:0;
+    background:transparent;
+    color:#9aa8c2;
+    font-size:21px;
+    width:65px;
+    height:48px;
+    border-radius:15px;
+  }
+  .mobile-bottom button.active{
+    color:#fff;
+    background:rgba(149,132,255,.17);
+  }
+}
+
+@media(min-width:701px){
+  .mobile-bottom{display:none}
+}
+
+@media(max-width:370px){
+  .hero h1{font-size:32px}
+  .feature-card{padding:13px}
+  .feature-card h3{font-size:13px}
+}
+</style>
 </head>
 
 <body>
 
-  <div class="ambient one"></div>
-  <div class="ambient two"></div>
+<div class="overlay" id="overlay"></div>
 
-  <header class="topbar">
-    <a href="index.html" class="brand">one<span>hub</span></a>
+<div class="app">
 
-    <div class="header-right">
-      <span class="studio-label">AI STUDIO</span>
-      <a href="index.html" class="back-link">← Back to OneHub</a>
-    </div>
-  </header>
+<!-- SIDEBAR -->
 
-  <main>
+<aside class="sidebar" id="sidebar">
 
-    <!-- HERO -->
+  <a href="index.html" class="brand">
+    <div class="brand-icon">♧</div>
+    <div class="brand-name">one<span>hub</span></div>
+  </a>
 
-    <section class="hero">
-      <div class="eyebrow">✦ YOUR CREATIVE AI WORKSPACE</div>
+  <div class="sidebar-label">WORKSPACE</div>
 
-      <h1>
-        Welcome to<br>
-        <span>OneHub AI Studio.</span>
-      </h1>
+  <nav class="nav-list">
+    <button class="nav-item active" data-page="home">
+      <span class="nav-icon">⌂</span> Home
+    </button>
 
-      <p>
-        Imagine it. Create it. Learn it.
-        Your intelligent workspace for creativity,
-        productivity and learning.
-      </p>
+    <button class="nav-item" data-page="chat">
+      <span class="nav-icon">◉</span> New Chat
+    </button>
 
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        Explore your AI workspaces
+    <button class="nav-item" data-page="image">
+      <span class="nav-icon">▧</span> Image Studio
+    </button>
+
+    <button class="nav-item" data-page="video">
+      <span class="nav-icon">▷</span> Video Studio
+    </button>
+
+    <button class="nav-item" data-page="writing">
+      <span class="nav-icon">✎</span> Writing Studio
+    </button>
+
+    <button class="nav-item" data-page="learning">
+      <span class="nav-icon">⌑</span> Learning Studio
+    </button>
+
+    <button class="nav-item" data-page="voice">
+      <span class="nav-icon">♬</span> Voice Studio
+    </button>
+  </nav>
+
+  <div class="sidebar-label">YOUR CONTENT</div>
+
+  <nav class="nav-list">
+    <button class="nav-item" data-page="history">
+      <span class="nav-icon">◷</span> History
+    </button>
+
+    <button class="nav-item" data-page="library">
+      <span class="nav-icon">▣</span> My Library
+    </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <a href="index.html" class="back-home">
+      <span>←</span> Back to OneHub
+    </a>
+  </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="top-title">OneHub AI <span>/ Studio</span></div>
+  </div>
+
+  <div class="topbar-right">
+    <div class="top-icon" title="AI Studio">✦</div>
+  </div>
+</header>
+
+<div class="page">
+
+<!-- HOME PAGE -->
+
+<section id="page-home" class="page-content">
+
+  <div class="hero">
+    <h1>Your AI. Your <span class="gradient-text">Workspace.</span></h1>
+    <p>What would you like to create today?</p>
+  </div>
+
+  <div class="composer">
+    <textarea id="mainPrompt"
+      placeholder="Ask anything or describe what you want..."
+      aria-label="Your AI prompt"></textarea>
+
+    <div class="composer-bottom">
+      <div class="composer-tools">
+        <button class="tool-btn" id="attachBtn" title="Attach a file">♧</button>
+        <button class="tool-btn" id="voiceBtn" title="Voice input">♩</button>
+        <input type="file" id="fileInput" hidden>
       </div>
-    </section>
 
-    <div class="container">
-
-      <!-- AI TOOLS -->
-
-      <section>
-
-        <div class="section-title">
-          <div class="eyebrow">EXPLORE YOUR POSSIBILITIES</div>
-          <h2>What would you like to do?</h2>
-          <p>
-            Choose an AI tool. Every tool has its own dedicated workspace.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-
-          <!-- AI CHAT -->
-
-          <a href="ai-chat.html" class="feature-card">
-            <span class="feature-arrow">↗</span>
-            <div class="feature-icon">✦</div>
-            <h3>AI Chat</h3>
-            <p>
-              Ask questions, explore ideas and get assistance
-              through an AI conversation.
-            </p>
-            <span class="open-label">OPEN AI CHAT →</span>
-          </a>
-
-          <!-- AI IMAGE -->
-
-          <a href="ai-image.html" class="feature-card">
-            <span class="feature-arrow">↗</span>
-            <div class="feature-icon">🎨</div>
-            <h3>AI Image</h3>
-            <p>
-              Turn your imagination into beautiful
-              AI-generated images.
-            </p>
-            <span class="open-label">OPEN AI IMAGE →</span>
-          </a>
-
-          <!-- AI VIDEO -->
-
-          <a href="ai-video.html" class="feature-card">
-            <span class="feature-arrow">↗</span>
-            <div class="feature-icon">🎬</div>
-            <h3>AI Video</h3>
-            <p>
-              Bring your stories and creative ideas
-              to life with AI video.
-            </p>
-            <span class="open-label">OPEN AI VIDEO →</span>
-          </a>
-
-          <!-- AI WRITING -->
-
-          <a href="ai-writing.html" class="feature-card">
-            <span class="feature-arrow">↗</span>
-            <div class="feature-icon">📝</div>
-            <h3>AI Writing</h3>
-            <p>
-              Create articles, emails, stories,
-              scripts and professional content.
-            </p>
-            <span class="open-label">OPEN AI WRITING →</span>
-          </a>
-
-          <!-- AI LEARNING -->
-
-          <a href="ai-learning.html" class="feature-card">
-            <span class="feature-arrow">↗</span>
-            <div class="feature-icon">🎓</div>
-            <h3>AI Learning</h3>
-            <p>
-              Understand subjects, ask questions
-              and explore new knowledge.
-            </p>
-            <span class="open-label">OPEN AI LEARNING →</span>
-          </a>
-
-          <!-- AI VOICE -->
-
-          <a href="ai-voice.html" class="feature-card">
-            <span class="feature-arrow">↗</span>
-            <div class="feature-icon">🎙️</div>
-            <h3>AI Voice</h3>
-            <p>
-              Convert written text into
-              natural-sounding speech.
-            </p>
-            <span class="open-label">OPEN AI VOICE →</span>
-          </a>
-
-        </div>
-      </section>
-
-      <!-- MORE FEATURES -->
-
-      <section class="coming-section">
-
-        <div class="section-title">
-          <div class="eyebrow">MORE POSSIBILITIES</div>
-          <h2>More AI tools coming</h2>
-          <p>
-            We are planning even more useful tools
-            inside the OneHub ecosystem.
-          </p>
-        </div>
-
-        <div class="coming-grid">
-
-          <div class="coming-card">
-            <strong>📄 AI Document Assistant</strong>
-            <p>Understand, summarise and work with documents.</p>
-            <span class="coming-tag">PLANNED</span>
-          </div>
-
-          <div class="coming-card">
-            <strong>🌐 AI Translator</strong>
-            <p>Translate text between different languages.</p>
-            <span class="coming-tag">PLANNED</span>
-          </div>
-
-          <div class="coming-card">
-            <strong>💻 AI Coding</strong>
-            <p>Generate and understand programming code.</p>
-            <span class="coming-tag">PLANNED</span>
-          </div>
-
-          <div class="coming-card">
-            <strong>📊 AI Presentation</strong>
-            <p>Turn ideas into structured presentations.</p>
-            <span class="coming-tag">PLANNED</span>
-          </div>
-
-          <div class="coming-card">
-            <strong>📚 AI Summarizer</strong>
-            <p>Make long content easier to understand.</p>
-            <span class="coming-tag">PLANNED</span>
-          </div>
-
-          <div class="coming-card">
-            <strong>💡 AI Ideas Generator</strong>
-            <p>Explore new ideas for projects and creativity.</p>
-            <span class="coming-tag">PLANNED</span>
-          </div>
-
-        </div>
-      </section>
-
+      <button class="send-btn" id="sendBtn" aria-label="Send prompt">↑</button>
     </div>
-  </main>
+  </div>
 
-  <footer>
-    © <span id="year"></span> OneHub AI Studio. Create without limits.
-  </footer>
+  <div class="composer-note" id="composerNote">
+    AI integrations are being prepared. Your prompt is not sent yet.
+  </div>
 
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+  <div class="section-heading">
+    <div>
+      <h2>Explore AI capabilities</h2>
+      <p>Choose what you want to do.</p>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+
+    <button class="feature-card" data-page="chat">
+      <div class="feature-icon">◉</div>
+      <h3>AI Chat</h3>
+      <p>Ask anything</p>
+    </button>
+
+    <button class="feature-card" data-page="image">
+      <div class="feature-icon">▧</div>
+      <h3>AI Image</h3>
+      <p>Create images</p>
+    </button>
+
+    <button class="feature-card" data-page="video">
+      <div class="feature-icon">▷</div>
+      <h3>AI Video</h3>
+      <p>Generate videos</p>
+    </button>
+
+    <button class="feature-card" data-page="writing">
+      <div class="feature-icon">✎</div>
+      <h3>AI Writing</h3>
+      <p>Create content</p>
+    </button>
+
+    <button class="feature-card" data-page="learning">
+      <div class="feature-icon">⌑</div>
+      <h3>AI Learning</h3>
+      <p>Learn anything</p>
+    </button>
+
+    <button class="feature-card" data-page="voice">
+      <div class="feature-icon">♬</div>
+      <h3>AI Voice</h3>
+      <p>Work with audio</p>
+    </button>
+
+  </div>
+</section>
+
+<!-- INDIVIDUAL WORKSPACES -->
+
+<section id="page-chat" class="subpage page-content">
+  <div class="subpage-heading">
+    <h1>◉ AI Chat</h1>
+    <p>Your central OneHub AI assistant for questions, ideas and everyday help.</p>
+  </div>
+  <div class="empty-state">
+    <div class="big-icon">✦</div>
+    <h3>Your AI conversation workspace</h3>
+    <p>The central AI engine will power this workspace once its secure API integration is complete.</p>
+  </div>
+</section>
+
+<section id="page-image" class="subpage page-content">
+  <div class="subpage-heading">
+    <h1>▧ Image Studio</h1>
+    <p>Turn your imagination into images using text prompts.</p>
+  </div>
+  <div class="empty-state">
+    <div class="big-icon">🎨</div>
+    <h3>Create something amazing</h3>
+    <p>Image generation integration is planned. The image generation workspace will be activated after connecting a supported service.</p>
+  </div>
+</section>
+
+<section id="page-video" class="subpage page-content">
+  <div class="subpage-heading">
+    <h1>▷ Video Studio</h1>
+    <p>Explore video creation from text and images.</p>
+  </div>
+  <div class="empty-state">
+    <div class="big-icon">🎬</div>
+    <h3>Bring your ideas to life</h3>
+    <p>Video generation requires a specialised service. This workspace will be activated after integration.</p>
+  </div>
+</section>
+
+<section id="page-writing" class="subpage page-content">
+  <div class="subpage-heading">
+    <h1>✎ Writing Studio</h1>
+    <p>Create emails, articles, captions, scripts and more.</p>
+  </div>
+  <div class="empty-state">
+    <div class="big-icon">📝</div>
+    <h3>Your creative writing space</h3>
+    <p>Writing will use the central OneHub AI engine once the AI API is connected.</p>
+  </div>
+</section>
+
+<section id="page-learning" class="subpage page-content">
+  <div class="subpage-heading">
+    <h1>⌑ Learning Studio</h1>
+    <p>Understand topics, explore knowledge and improve your learning.</p>
+  </div>
+  <div class="empty-state">
+    <div class="big-icon">🎓</div>
+    <h3>Learn something new</h3>
+    <p>Your AI learning assistant will be available after the central AI integration.</p>
+  </div>
+</section>
+
+<section id="page-voice" class="subpage page-content">
+  <div class="subpage-heading">
+    <h1>♬ Voice Studio</h1>
+    <p>Explore speech-to-text, text-to-speech and audio tools.</p>
+  </div>
+  <div class="empty-state">
+    <div class="big-icon">🎙️</div>
+    <h3>Your audio workspace</h3>
+    <p>Voice capabilities will be added through supported audio services.</p>
+  </div>
+</section>
+
+<section id="page-history" class="subpage page-content">
+  <div class="subpage-heading">
+    <h1>◷ History</h1>
+    <p>Access your previous AI conversations and creations.</p>
+  </div>
+  <div class="empty-state">
+    <div class="big-icon">◷</div>
+    <h3>Your history will appear here</h3>
+    <p>Conversation history will be available after account and database integration.</p>
+  </div>
+</section>
+
+<section id="page-library" class="subpage page-content">
+  <div class="subpage-heading">
+    <h1>▣ My Library</h1>
+    <p>Keep your generated content organised in one place.</p>
+  </div>
+  <div class="empty-state">
+    <div class="big-icon">📁</div>
+    <h3>Your creative library</h3>
+    <p>Saved images, documents, audio and other creations will appear here after library integration.</p>
+  </div>
+</section>
+
+</div>
+
+<footer class="footer">
+  © <span id="year"></span> OneHub AI Studio. One AI. Multiple Capabilities.
+</footer>
+
+</main>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+
+<nav class="mobile-bottom">
+  <button class="active" data-page="home" aria-label="Home">⌂</button>
+  <button data-page="library" aria-label="Library">▧</button>
+  <button data-page="chat" aria-label="AI Chat">◉</button>
+</nav>
+
+<script>
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const menuBtn = document.getElementById("menuBtn");
+
+const pages = document.querySelectorAll(".page-content");
+const navItems = document.querySelectorAll("[data-page]");
+
+function closeMenu(){
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+}
+
+menuBtn.addEventListener("click",()=>{
+  sidebar.classList.toggle("open");
+  overlay.classList.toggle("show");
+});
+
+overlay.addEventListener("click",closeMenu);
+
+function openPage(page){
+  const target = document.getElementById("page-"+page);
+
+  if(!target) return;
+
+  pages.forEach(section=>{
+    section.style.display = "none";
+  });
+
+  target.style.display = "block";
+
+  navItems.forEach(item=>{
+    item.classList.toggle(
+      "active",
+      item.dataset.page === page
+    );
+  });
+
+  closeMenu();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+navItems.forEach(item=>{
+  item.addEventListener("click",()=>{
+    openPage(item.dataset.page);
+  });
+});
+
+// Prompt navigation
+
+const mainPrompt = document.getElementById("mainPrompt");
+
+document.getElementById("sendBtn").addEventListener("click",()=>{
+  const prompt = mainPrompt.value.trim();
+
+  if(!prompt){
+    mainPrompt.focus();
+    alert("Please enter a prompt first.");
+    return;
+  }
+
+  // AI backend is not connected yet.
+  alert(
+    "Your prompt is ready, but the OneHub AI engine is not connected yet. Your prompt has not been sent."
+  );
+});
+
+mainPrompt.addEventListener("keydown",event=>{
+  if(event.key==="Enter" && !event.shiftKey){
+    event.preventDefault();
+    document.getElementById("sendBtn").click();
+  }
+});
+
+// Feature cards
+
+document.querySelectorAll(".feature-card[data-page]").forEach(card=>{
+  card.addEventListener("click",()=>{
+    openPage(card.dataset.page);
+  });
+});
+
+// Attachment selection
+
+document.getElementById("attachBtn").addEventListener("click",()=>{
+  document.getElementById("fileInput").click();
+});
+
+document.getElementById("fileInput").addEventListener("change",event=>{
+  const file = event.target.files[0];
+
+  if(file){
+    document.getElementById("composerNote").textContent =
+      "Selected file: "+file.name+". File upload will be enabled after backend integration.";
+  }
+});
+
+// Voice input placeholder
+
+document.getElementById("voiceBtn").addEventListener("click",()=>{
+  alert("Voice input will be activated after speech service integration.");
+});
+
+// Year
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Initial page
+
+openPage("home");
+</script>
 
 </body>
 </html>
