@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#080d1b">
 
   <title>OneHub AI Studio | Create Without Limits</title>
-  <meta name="description" content="OneHub AI Studio – your all-in-one workspace for AI chat, image, video, writing, learning and voice creation.">
+  <meta name="description" content="Explore OneHub AI Studio. Chat, generate images and videos, write content, learn and create voice.">
 
   <link rel="canonical" href="https://bnwjtdkfwh-bot.github.io/onehub/ai-tools.html">
 
@@ -39,9 +39,10 @@
       font-family:'DM Sans',sans-serif;
     }
 
-    button, input, textarea { font:inherit; }
-    button { cursor:pointer; }
-    a { color:inherit; text-decoration:none; }
+    a {
+      color:inherit;
+      text-decoration:none;
+    }
 
     .ambient {
       position:fixed;
@@ -117,7 +118,7 @@
     .hero {
       max-width:1100px;
       margin:auto;
-      padding:75px 22px 40px;
+      padding:75px 22px 45px;
       text-align:center;
     }
 
@@ -153,8 +154,8 @@
     .status-pill {
       display:inline-flex;
       align-items:center;
-      gap:7px;
-      padding:8px 13px;
+      gap:8px;
+      padding:9px 14px;
       margin-top:23px;
       border:1px solid var(--line);
       background:var(--panel);
@@ -170,7 +171,7 @@
       border-radius:50%;
     }
 
-    /* MAIN LAYOUT */
+    /* MAIN */
 
     .container {
       max-width:1150px;
@@ -179,7 +180,7 @@
     }
 
     .section-title {
-      margin-bottom:22px;
+      margin-bottom:23px;
     }
 
     .section-title h2 {
@@ -204,28 +205,37 @@
 
     .feature-card {
       position:relative;
+      display:block;
       text-align:left;
       padding:23px;
-      min-height:190px;
+      min-height:205px;
       border:1px solid var(--line);
       border-radius:18px;
-      background:linear-gradient(145deg,rgba(24,36,60,.95),rgba(17,26,45,.9));
+      background:linear-gradient(
+        145deg,
+        rgba(24,36,60,.95),
+        rgba(17,26,45,.9)
+      );
       color:var(--text);
       transition:.25s;
     }
 
-    .feature-card:hover,
-    .feature-card.active {
-      transform:translateY(-4px);
+    .feature-card:hover {
+      transform:translateY(-5px);
       border-color:var(--purple);
-      background:linear-gradient(145deg,rgba(54,46,105,.65),rgba(17,26,45,.95));
+      background:linear-gradient(
+        145deg,
+        rgba(54,46,105,.65),
+        rgba(17,26,45,.95)
+      );
+      box-shadow:0 15px 40px rgba(0,0,0,.2);
     }
 
     .feature-icon {
       display:grid;
       place-items:center;
-      width:48px;
-      height:48px;
+      width:49px;
+      height:49px;
       margin-bottom:18px;
       border-radius:14px;
       background:rgba(149,132,255,.15);
@@ -243,6 +253,7 @@
       font-size:12px;
       line-height:1.7;
       margin:0;
+      max-width:260px;
     }
 
     .feature-arrow {
@@ -250,124 +261,27 @@
       top:22px;
       right:22px;
       color:var(--cyan);
-      font-size:18px;
-    }
-
-    /* WORKSPACE */
-
-    .workspace {
-      margin-top:55px;
-      padding:30px;
-      border:1px solid var(--line);
-      border-radius:22px;
-      background:linear-gradient(145deg,rgba(24,36,60,.85),rgba(13,21,38,.95));
-    }
-
-    .workspace-header {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:15px;
-      margin-bottom:25px;
-    }
-
-    .workspace-header h2 {
-      font-family:'Manrope',sans-serif;
-      font-size:23px;
-      margin:0 0 7px;
-    }
-
-    .workspace-header p {
-      color:var(--muted);
-      font-size:12px;
-      margin:0;
-    }
-
-    .preview-label {
-      font-size:10px;
-      color:#f4cb79;
-      background:rgba(244,203,121,.1);
-      padding:7px 10px;
-      border-radius:20px;
-      white-space:nowrap;
-    }
-
-    .prompt-label {
-      display:block;
-      font-size:13px;
-      font-weight:700;
-      margin-bottom:12px;
-    }
-
-    .prompt-box {
-      width:100%;
-      min-height:145px;
-      resize:vertical;
-      padding:18px;
-      color:white;
-      background:rgba(8,13,27,.75);
-      border:1px solid var(--line);
-      border-radius:13px;
-      outline:none;
-      font-size:14px;
-      line-height:1.7;
-    }
-
-    .prompt-box:focus {
-      border-color:var(--purple);
-    }
-
-    .prompt-box::placeholder {
-      color:#75839f;
-    }
-
-    .workspace-bottom {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:15px;
-      margin-top:17px;
-    }
-
-    .prompt-hint {
-      color:var(--muted);
-      font-size:11px;
-      line-height:1.6;
-    }
-
-    .generate-btn {
-      border:0;
-      border-radius:11px;
-      padding:13px 23px;
-      color:white;
-      background:linear-gradient(120deg,#7166ed,#8e61e9);
-      font-size:13px;
-      font-weight:700;
-      white-space:nowrap;
+      font-size:19px;
       transition:.2s;
     }
 
-    .generate-btn:hover {
-      transform:translateY(-2px);
-      opacity:.9;
+    .feature-card:hover .feature-arrow {
+      transform:translate(3px,-3px);
     }
 
-    .result-message {
-      display:none;
-      margin-top:18px;
-      padding:15px;
-      border:1px solid rgba(101,216,232,.2);
-      background:rgba(101,216,232,.06);
-      border-radius:12px;
-      color:#c8eaf0;
-      font-size:12px;
-      line-height:1.7;
+    .open-label {
+      display:inline-block;
+      margin-top:17px;
+      color:var(--cyan);
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1px;
     }
 
-    /* COMING SOON */
+    /* MORE FEATURES */
 
     .coming-section {
-      margin-top:55px;
+      margin-top:60px;
     }
 
     .coming-grid {
@@ -425,19 +339,30 @@
       .brand { font-size:22px; }
       .studio-label { display:none; }
       .back-link { padding:9px 11px; font-size:11px; }
+
       .hero { padding:55px 18px 30px; }
       .container { padding:20px 15px 60px; }
+
       .feature-grid { gap:10px; }
-      .feature-card { padding:16px; min-height:175px; }
+      .feature-card {
+        padding:16px;
+        min-height:190px;
+      }
+
       .feature-card h3 { font-size:14px; }
       .feature-card p { font-size:11px; }
-      .feature-icon { width:42px; height:42px; font-size:21px; }
-      .workspace { padding:19px; margin-top:38px; }
-      .workspace-header { align-items:flex-start; }
-      .workspace-header h2 { font-size:19px; }
-      .workspace-bottom { align-items:stretch; flex-direction:column; }
-      .generate-btn { width:100%; }
+      .feature-icon {
+        width:42px;
+        height:42px;
+        font-size:21px;
+      }
+
       .coming-grid { grid-template-columns:1fr 1fr; }
+    }
+
+    @media(max-width:360px) {
+      .feature-grid { grid-template-columns:1fr; }
+      .feature-card { min-height:170px; }
     }
   </style>
 </head>
@@ -463,125 +388,131 @@
     <section class="hero">
       <div class="eyebrow">✦ YOUR CREATIVE AI WORKSPACE</div>
 
-      <h1>Welcome to<br><span>OneHub AI Studio.</span></h1>
+      <h1>
+        Welcome to<br>
+        <span>OneHub AI Studio.</span>
+      </h1>
 
       <p>
         Imagine it. Create it. Learn it.
-        Your intelligent workspace for creativity, productivity and learning.
+        Your intelligent workspace for creativity,
+        productivity and learning.
       </p>
 
       <div class="status-pill">
         <span class="status-dot"></span>
-        AI workspace preview – integrations in development
+        Explore your AI workspaces
       </div>
     </section>
 
     <div class="container">
 
-      <!-- AI FEATURES -->
+      <!-- AI TOOLS -->
 
       <section>
+
         <div class="section-title">
           <div class="eyebrow">EXPLORE YOUR POSSIBILITIES</div>
           <h2>What would you like to do?</h2>
-          <p>Select an AI feature to open its workspace.</p>
+          <p>
+            Choose an AI tool. Every tool has its own dedicated workspace.
+          </p>
         </div>
 
         <div class="feature-grid">
 
-          <button class="feature-card active" data-mode="chat">
+          <!-- AI CHAT -->
+
+          <a href="ai-chat.html" class="feature-card">
             <span class="feature-arrow">↗</span>
             <div class="feature-icon">✦</div>
             <h3>AI Chat</h3>
-            <p>Ask questions, explore ideas and get assistance.</p>
-          </button>
+            <p>
+              Ask questions, explore ideas and get assistance
+              through an AI conversation.
+            </p>
+            <span class="open-label">OPEN AI CHAT →</span>
+          </a>
 
-          <button class="feature-card" data-mode="image">
+          <!-- AI IMAGE -->
+
+          <a href="ai-image.html" class="feature-card">
             <span class="feature-arrow">↗</span>
             <div class="feature-icon">🎨</div>
             <h3>AI Image</h3>
-            <p>Turn your imagination into beautiful images.</p>
-          </button>
+            <p>
+              Turn your imagination into beautiful
+              AI-generated images.
+            </p>
+            <span class="open-label">OPEN AI IMAGE →</span>
+          </a>
 
-          <button class="feature-card" data-mode="video">
+          <!-- AI VIDEO -->
+
+          <a href="ai-video.html" class="feature-card">
             <span class="feature-arrow">↗</span>
             <div class="feature-icon">🎬</div>
             <h3>AI Video</h3>
-            <p>Bring your stories and ideas to life with video.</p>
-          </button>
+            <p>
+              Bring your stories and creative ideas
+              to life with AI video.
+            </p>
+            <span class="open-label">OPEN AI VIDEO →</span>
+          </a>
 
-          <button class="feature-card" data-mode="writing">
-            <span class="feature-arrow">✎</span>
+          <!-- AI WRITING -->
+
+          <a href="ai-writing.html" class="feature-card">
+            <span class="feature-arrow">↗</span>
             <div class="feature-icon">📝</div>
             <h3>AI Writing</h3>
-            <p>Create articles, emails, stories and scripts.</p>
-          </button>
+            <p>
+              Create articles, emails, stories,
+              scripts and professional content.
+            </p>
+            <span class="open-label">OPEN AI WRITING →</span>
+          </a>
 
-          <button class="feature-card" data-mode="learning">
+          <!-- AI LEARNING -->
+
+          <a href="ai-learning.html" class="feature-card">
             <span class="feature-arrow">↗</span>
             <div class="feature-icon">🎓</div>
             <h3>AI Learning</h3>
-            <p>Understand subjects and explore new knowledge.</p>
-          </button>
+            <p>
+              Understand subjects, ask questions
+              and explore new knowledge.
+            </p>
+            <span class="open-label">OPEN AI LEARNING →</span>
+          </a>
 
-          <button class="feature-card" data-mode="voice">
+          <!-- AI VOICE -->
+
+          <a href="ai-voice.html" class="feature-card">
             <span class="feature-arrow">↗</span>
             <div class="feature-icon">🎙️</div>
             <h3>AI Voice</h3>
-            <p>Turn written text into natural-sounding speech.</p>
-          </button>
-
-        </div>
-      </section>
-
-      <!-- WORKSPACE -->
-
-      <section class="workspace" id="workspace">
-
-        <div class="workspace-header">
-          <div>
-            <div class="eyebrow">YOUR WORKSPACE</div>
-            <h2 id="workspaceTitle">✦ OneHub AI Chat</h2>
-            <p id="workspaceDescription">
-              What would you like to ask today?
+            <p>
+              Convert written text into
+              natural-sounding speech.
             </p>
-          </div>
+            <span class="open-label">OPEN AI VOICE →</span>
+          </a>
 
-          <span class="preview-label">PREVIEW MODE</span>
         </div>
-
-        <label class="prompt-label" for="userPrompt" id="promptLabel">
-          Enter your message
-        </label>
-
-        <textarea
-          class="prompt-box"
-          id="userPrompt"
-          placeholder="Ask OneHub AI anything..."
-        ></textarea>
-
-        <div class="workspace-bottom">
-          <span class="prompt-hint" id="promptHint">
-            Your AI workspace is being prepared.
-          </span>
-
-          <button class="generate-btn" id="generateBtn">
-            Start Creating →
-          </button>
-        </div>
-
-        <div class="result-message" id="resultMessage" role="status">
-        </div>
-
       </section>
 
       <!-- MORE FEATURES -->
 
       <section class="coming-section">
+
         <div class="section-title">
           <div class="eyebrow">MORE POSSIBILITIES</div>
           <h2>More AI tools coming</h2>
-          <p>We are planning more useful features inside OneHub.</p>
+          <p>
+            We are planning even more useful tools
+            inside the OneHub ecosystem.
+          </p>
         </div>
 
         <div class="coming-grid">
@@ -633,133 +564,8 @@
   </footer>
 
   <script>
-    const modes = {
-      chat: {
-        title: "✦ OneHub AI Chat",
-        description: "What would you like to ask today?",
-        label: "Enter your message",
-        placeholder: "Ask a question or share an idea...",
-        hint: "Ask questions and explore ideas with OneHub AI."
-      },
-
-      image: {
-        title: "🎨 OneHub AI Image",
-        description: "Describe the image you want to create.",
-        label: "Describe your image",
-        placeholder: "Example: A beautiful futuristic city at sunset...",
-        hint: "Describe your imagination in words."
-      },
-
-      video: {
-        title: "🎬 OneHub AI Video",
-        description: "Turn your idea into a video concept.",
-        label: "Describe your video",
-        placeholder: "Example: A cinematic nature video showing mountains...",
-        hint: "Describe the video you want to create."
-      },
-
-      writing: {
-        title: "📝 OneHub AI Writing",
-        description: "What would you like to write?",
-        label: "Enter your writing instructions",
-        placeholder: "Example: Write a professional school announcement...",
-        hint: "Tell us the topic, style and purpose."
-      },
-
-      learning: {
-        title: "🎓 OneHub AI Learning",
-        description: "What would you like to learn?",
-        label: "Enter your learning topic",
-        placeholder: "Example: Explain photosynthesis in simple language...",
-        hint: "Ask about any subject or learning topic."
-      },
-
-      voice: {
-        title: "🎙️ OneHub AI Voice",
-        description: "Prepare the text you want converted into speech.",
-        label: "Enter your text",
-        placeholder: "Type the text you want to turn into speech...",
-        hint: "Your text-to-speech workspace is being prepared."
-      }
-    };
-
-    const cards = document.querySelectorAll(".feature-card");
-    const workspaceTitle = document.getElementById("workspaceTitle");
-    const workspaceDescription = document.getElementById("workspaceDescription");
-    const promptLabel = document.getElementById("promptLabel");
-    const userPrompt = document.getElementById("userPrompt");
-    const promptHint = document.getElementById("promptHint");
-    const generateBtn = document.getElementById("generateBtn");
-    const resultMessage = document.getElementById("resultMessage");
-
-    let selectedMode = "chat";
-
-    function selectMode(mode) {
-      const data = modes[mode];
-
-      if (!data) return;
-
-      selectedMode = mode;
-
-      cards.forEach(card => {
-        card.classList.toggle(
-          "active",
-          card.dataset.mode === mode
-        );
-      });
-
-      workspaceTitle.textContent = data.title;
-      workspaceDescription.textContent = data.description;
-      promptLabel.textContent = data.label;
-      userPrompt.placeholder = data.placeholder;
-      promptHint.textContent = data.hint;
-
-      resultMessage.style.display = "none";
-
-      generateBtn.textContent =
-        mode === "image" ? "Generate Image →" :
-        mode === "video" ? "Create Video →" :
-        mode === "voice" ? "Generate Voice →" :
-        mode === "writing" ? "Start Writing →" :
-        mode === "learning" ? "Start Learning →" :
-        "Start Chatting →";
-
-      document.getElementById("workspace").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }
-
-    cards.forEach(card => {
-      card.addEventListener("click", () => {
-        selectMode(card.dataset.mode);
-      });
-    });
-
-    generateBtn.addEventListener("click", () => {
-      const prompt = userPrompt.value.trim();
-
-      if (!prompt) {
-        resultMessage.textContent =
-          "Please enter your instructions first.";
-        resultMessage.style.display = "block";
-        userPrompt.focus();
-        return;
-      }
-
-      resultMessage.textContent =
-        "Your request has been entered successfully. " +
-        "The OneHub AI " +
-        modes[selectedMode].title.replace(/^.+? /, "") +
-        " backend is not connected yet. We will activate this feature " +
-        "after setting up its secure AI integration. Your prompt has not been sent to an AI service.";
-
-      resultMessage.style.display = "block";
-    });
-
     document.getElementById("year").textContent =
       new Date().getFullYear();
-
   </script>
 
 </body>
